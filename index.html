@@ -1,0 +1,3433 @@
+```html
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ESCOD ENTERPRISE - Semak Gaji &amp; Portal Admin</title>
+<style>
+  :root {
+    --bg: #f1f5f9;
+    --card: #ffffff;
+    --text: #0f172a;
+    --muted: #64748b;
+    --border: #cbd5e1;
+    --border-soft: #e2e8f0;
+    --primary: #0284c7;
+    --primary-dark: #0369a1;
+    --navy: #0f172a;
+    --navy-soft: #1e293b;
+    --success: #059669;
+    --whatsapp: #16a34a;
+    --whatsapp-dark: #15803d;
+    --email-blue: #2563eb;
+    --email-blue-dark: #1d4ed8;
+    --danger: #dc2626;
+    --warning: #d97706;
+    --radius: 12px;
+  }
+  * {
+    box-sizing: border-box;
+    min-width: 0;
+  }
+  html, body {
+    margin: 0;
+    padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.45;
+    overflow-x: clip;
+    max-width: 100%;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: rgba(2, 132, 199, 0.16);
+  }
+  button, input, select, textarea, a {
+    font-family: inherit;
+    touch-action: manipulation;
+    max-width: 100%;
+  }
+  button, a.btn-link {
+    cursor: pointer;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    min-height: 42px;
+    padding: 8px 13px;
+    font-size: 13px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    text-decoration: none;
+    transition: background 0.15s ease, transform 0.05s ease, border-color 0.15s ease;
+  }
+  button:active, a.btn-link:active {
+    transform: scale(0.99);
+  }
+  .btn-primary { background: var(--primary); color: #ffffff; }
+  .btn-primary:hover { background: var(--primary-dark); }
+  .btn-success { background: var(--success); color: #ffffff; }
+  .btn-success:hover { background: #047857; }
+  .btn-whatsapp { background: var(--whatsapp); color: #ffffff; }
+  .btn-whatsapp:hover { background: var(--whatsapp-dark); }
+  .btn-email { background: var(--email-blue); color: #ffffff; }
+  .btn-email:hover { background: var(--email-blue-dark); }
+  .btn-danger { background: #fee2e2; color: var(--danger); border-color: #fecaca; }
+  .btn-danger:hover { background: #fecaca; }
+  .btn-outline { background: #ffffff; color: var(--text); border-color: var(--border); }
+  .btn-outline:hover { background: #f8fafc; }
+  .btn-dark { background: var(--navy-soft); color: #ffffff; border-color: #334155; }
+  .btn-dark:hover { background: #334155; }
+  .btn-sm { min-height: 36px; padding: 6px 10px; font-size: 12px; }
+  .btn-xs { min-height: 30px; padding: 4px 8px; font-size: 11px; border-radius: 7px; }
+  .format-pill-group {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+  }
+  .format-opt-btn.active {
+    background: var(--navy);
+    color: #ffffff;
+    border-color: var(--navy);
+  }
+  .modal-card-wide {
+    max-width: 560px;
+    max-height: 90vh;
+    overflow-y: auto;
+  }
+  .dispatch-box {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px;
+    font-size: 12px;
+    white-space: pre-wrap;
+    word-break: break-word;
+    max-height: 220px;
+    overflow-y: auto;
+    margin: 8px 0 12px;
+    color: #0f172a;
+  }
+  .topbar {
+    background: var(--navy);
+    color: #ffffff;
+    position: sticky;
+    top: 0;
+    z-index: 35;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.25);
+  }
+  .topbar-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 10px 14px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    flex: 1 1 220px;
+  }
+  .logo-box {
+    width: 46px;
+    height: 46px;
+    border-radius: 10px;
+    background: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    flex-shrink: 0;
+    border: 1px solid #334155;
+  }
+  .logo-box img, .logo-box svg {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+  }
+  .brand-title {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 800;
+    color: #ffffff;
+    overflow-wrap: break-word;
+  }
+  .mode-pill {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 9px;
+    border-radius: 999px;
+    margin-top: 2px;
+  }
+  .mode-pill.staff-mode {
+    background: rgba(56, 189, 248, 0.2);
+    color: #7dd3fc;
+    border: 1px solid rgba(56, 189, 248, 0.4);
+  }
+  .mode-pill.admin-mode {
+    background: rgba(16, 185, 129, 0.2);
+    color: #6ee7b7;
+    border: 1px solid rgba(16, 185, 129, 0.4);
+  }
+  .header-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+  }
+  .container {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 14px 14px 96px;
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border-soft);
+    border-radius: var(--radius);
+    padding: 14px;
+    margin-bottom: 14px;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+    overflow-wrap: break-word;
+  }
+  .card-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border-soft);
+  }
+  .card-title { margin: 0; font-size: 15px; font-weight: 700; color: var(--navy); }
+  .card-sub { margin: 2px 0 0; font-size: 12px; color: var(--muted); }
+  .mode-switch { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+  .mode-btn.active { background: var(--navy); color: #ffffff; border-color: var(--navy); }
+  .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+  @media (max-width: 820px) {
+    .grid-3, .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 560px) {
+    .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+  }
+  .field { display: flex; flex-direction: column; gap: 4px; }
+  .field label { font-size: 12px; font-weight: 600; color: #334155; }
+  .field input, .field select, .field textarea {
+    width: 100%;
+    min-height: 40px;
+    padding: 8px 10px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    font-size: 14px;
+    background: #ffffff;
+    color: var(--text);
+  }
+  .field textarea { min-height: 68px; resize: vertical; }
+  .field input:focus, .field select:focus, .field textarea:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.15);
+  }
+  .direct-send-bar {
+    background: #f0fdf4;
+    border: 1px solid #bbf7d0;
+    border-radius: 10px;
+    padding: 11px 12px;
+    margin-top: 12px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .direct-target-info {
+    font-size: 12px;
+    color: #1e293b;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+  .target-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 999px;
+    padding: 3px 10px;
+    font-size: 11px;
+    font-weight: 700;
+    color: #0f172a;
+  }
+  .target-chip.missing {
+    background: #fef2f2;
+    border-color: #fecaca;
+    color: #991b1b;
+  }
+  .stat-box {
+    background: #f8fafc;
+    border: 1px solid var(--border-soft);
+    border-radius: 10px;
+    padding: 11px;
+  }
+  .stat-label { font-size: 11px; color: var(--muted); font-weight: 700; }
+  .stat-val {
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--navy);
+    margin-top: 3px;
+    white-space: nowrap;
+  }
+  .table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--border-soft);
+    border-radius: 10px;
+    -webkit-overflow-scrolling: touch;
+  }
+  table {
+    width: 100%;
+    min-width: 520px;
+    border-collapse: collapse;
+    font-size: 13px;
+    background: #ffffff;
+  }
+  th, td {
+    padding: 8px 9px;
+    border-bottom: 1px solid var(--border-soft);
+    text-align: left;
+    vertical-align: middle;
+    word-break: normal;
+  }
+  th {
+    background: #f8fafc;
+    font-weight: 700;
+    color: #334155;
+    font-size: 12px;
+    white-space: nowrap;
+  }
+  tr:last-child td { border-bottom: none; }
+  .num {
+    text-align: right;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+  .item-input {
+    width: 100%;
+    min-height: 36px;
+    padding: 6px 8px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    font-size: 13px;
+  }
+  .pill { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; white-space: nowrap; }
+  .pill-paid { background: #dcfce7; color: #166534; }
+  .pill-unpaid { background: #fee2e2; color: #991b1b; }
+  .pill-partial { background: #fef3c7; color: #92400e; }
+  .pill-draft { background: #e2e8f0; color: #334155; }
+  .pill-sched { background: #e0f2fe; color: #075985; }
+  .client-card {
+    border: 1px solid var(--border-soft);
+    border-radius: 10px;
+    padding: 11px;
+    margin-bottom: 10px;
+    background: #ffffff;
+  }
+  .client-card.selected { border-color: var(--primary); background: #f0f9ff; }
+  .client-card-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .masked-val {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    letter-spacing: 1px;
+    color: #334155;
+  }
+  .staff-profile-banner {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+    background: #f8fafc;
+    border: 1px solid var(--border-soft);
+    border-radius: 10px;
+    padding: 12px;
+    margin-bottom: 12px;
+  }
+  .staff-avatar {
+    width: 56px;
+    height: 56px;
+    border-radius: 10px;
+    object-fit: cover;
+    border: 1px solid var(--border);
+    background: #e2e8f0;
+    flex-shrink: 0;
+  }
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.72);
+    z-index: 80;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-card {
+    background: #ffffff;
+    border-radius: 14px;
+    padding: 20px;
+    max-width: 440px;
+    width: 100%;
+    box-shadow: 0 16px 36px rgba(15, 23, 42, 0.35);
+  }
+  .bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: var(--navy);
+    border-top: 1px solid #334155;
+    z-index: 45;
+    padding: 6px 8px;
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .bnav-btn {
+    flex: 1 0 auto;
+    min-height: 46px;
+    padding: 6px 10px;
+    border-radius: 9px;
+    background: #1e293b;
+    color: #e2e8f0;
+    border: 1px solid #334155;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .bnav-btn:hover, .bnav-btn.active {
+    background: var(--primary);
+    color: #ffffff;
+    border-color: #38bdf8;
+  }
+  .drawer-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.55);
+    z-index: 60;
+    display: none;
+    justify-content: flex-end;
+  }
+  .drawer-backdrop.open { display: flex; }
+  .drawer-panel {
+    width: 100%;
+    max-width: 820px;
+    height: 100%;
+    background: #f8fafc;
+    overflow-y: auto;
+    padding: 14px 14px 36px;
+    box-shadow: -8px 0 28px rgba(15, 23, 42, 0.35);
+    animation: slideInRight 0.2s ease-out;
+  }
+  @keyframes slideInRight {
+    from { transform: translateX(100%); }
+    to { transform: translateX(0); }
+  }
+  .drawer-top {
+    position: sticky;
+    top: -14px;
+    background: var(--navy);
+    color: #ffffff;
+    margin: -14px -14px 14px;
+    padding: 12px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    z-index: 5;
+  }
+  .drawer-subtabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+  .subtab-btn.active { background: var(--primary); color: #ffffff; border-color: var(--primary); }
+  .preview-sheet {
+    background: #ffffff;
+    border: 2px solid #cbd5e1;
+    border-radius: 12px;
+    padding: 14px;
+    max-width: 860px;
+    margin: 0 auto;
+    overflow-wrap: break-word;
+  }
+  .preview-sheet .table-wrap table { min-width: 520px; }
+  .doc-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid var(--navy);
+  }
+  .doc-logo {
+    width: 60px;
+    height: 60px;
+    border: 1px solid var(--border-soft);
+    border-radius: 10px;
+    padding: 4px;
+    background: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+  .doc-logo img, .doc-logo svg { width: 100%; height: 100%; object-fit: contain; }
+  .toast-wrap {
+    position: fixed;
+    bottom: 66px;
+    right: 14px;
+    z-index: 95;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-width: 320px;
+  }
+  .toast {
+    background: var(--navy);
+    color: #ffffff;
+    padding: 10px 13px;
+    border-radius: 10px;
+    font-size: 13px;
+    box-shadow: 0 6px 18px rgba(15, 23, 42, 0.25);
+    overflow-wrap: break-word;
+  }
+  .toast.err { background: var(--danger); }
+  .toast.ok { background: var(--success); }
+  pre.code-box {
+    background: #0f172a;
+    color: #e2e8f0;
+    padding: 12px;
+    border-radius: 10px;
+    font-size: 12px;
+    overflow-x: auto;
+    max-height: 280px;
+    margin: 0;
+    white-space: pre;
+  }
+  .icon-svg {
+    width: 15px;
+    height: 15px;
+    flex-shrink: 0;
+    display: inline-block;
+  }
+  @media print {
+    .no-print { display: none !important; }
+    body { background: #ffffff; }
+    .container { padding: 0; max-width: 100%; }
+    .preview-sheet, .card { border: none; box-shadow: none; padding: 0; max-width: 100%; }
+    .preview-sheet .table-wrap table { min-width: 0; }
+  }
+</style>
+</head>
+<body>
+<div id="toast-wrap" class="toast-wrap no-print"></div>
+
+<!-- MODAL PENGESAHAN TOKEN & PASSWORD ADMIN -->
+<div id="admin-auth-modal" class="modal-backdrop no-print" role="dialog" aria-modal="true">
+  <div class="modal-card">
+    <h2 style="margin:0 0 6px;font-size:17px;">Pengesahan Keselamatan Admin</h2>
+    <p style="margin:0 0 12px;font-size:12px;color:#64748b;">Masukkan Token Keselamatan Admin dan Password Admin untuk membuka Mod Admin.</p>
+    <div class="field" style="margin-bottom:10px;">
+      <label for="admin-modal-token">Token Keselamatan Admin *</label>
+      <input type="password" id="admin-modal-token" placeholder="Masukkan token keselamatan admin..." autocomplete="off">
+    </div>
+    <div class="field" style="margin-bottom:10px;">
+      <label for="admin-modal-password">Password Admin *</label>
+      <input type="password" id="admin-modal-password" placeholder="Masukkan password admin..." autocomplete="off">
+    </div>
+    <p id="admin-modal-err" style="display:none;color:#dc2626;font-size:12px;font-weight:700;margin:0 0 10px;"></p>
+    <div style="display:flex;gap:8px;justify-content:flex-end;">
+      <button type="button" class="btn-outline" data-action="close-admin-modal">Batal</button>
+      <button type="button" class="btn-primary" data-action="confirm-admin-auth">Sahkan &amp; Masuk</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL PRAPAPAR & HANTAR TERUS (TANPA NAVIGASI AUTOMATIK CSP) -->
+<div id="dispatch-modal" class="modal-backdrop no-print" role="dialog" aria-modal="true" aria-labelledby="dispatch-modal-title">
+  <div class="modal-card modal-card-wide">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
+      <h2 id="dispatch-modal-title" style="margin:0;font-size:17px;">Prapapar &amp; Hantar Dokumen</h2>
+      <button type="button" class="btn-outline btn-xs" data-action="close-dispatch-modal">Tutup</button>
+    </div>
+    <p id="dispatch-modal-sub" style="margin:0 0 10px;font-size:12px;color:#64748b;"></p>
+
+    <div class="field" style="margin-bottom:10px;">
+      <label>Jenis Format / Fail Penghantaran</label>
+      <div class="format-pill-group">
+        <button type="button" class="btn-outline btn-sm format-opt-btn active" data-action="set-dispatch-format" data-fmt="TEXT">Teks Sahaja (TEXT)</button>
+        <button type="button" class="btn-outline btn-sm format-opt-btn" data-action="set-dispatch-format" data-fmt="PDF">PDF Sahaja (PDF)</button>
+      </div>
+    </div>
+
+    <div id="dispatch-recipient-info" style="background:#f0f9ff;border:1px solid #bae6fd;border-radius:9px;padding:9px 11px;font-size:12px;color:#0f172a;margin-bottom:10px;"></div>
+
+    <div id="dispatch-text-section">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px;">
+        <strong style="font-size:12px;color:#334155;">Prapapar Teks Sahaja (TEXT)</strong>
+        <div style="display:flex;flex-wrap:wrap;gap:6px;">
+          <button type="button" class="btn-outline btn-xs" data-action="copy-dispatch-recipient">Salin Penerima</button>
+          <button type="button" class="btn-outline btn-xs" data-action="copy-dispatch-subject">Salin Subjek</button>
+          <button type="button" class="btn-primary btn-xs" data-action="copy-dispatch-text">Salin Teks Sahaja</button>
+        </div>
+      </div>
+      <div id="dispatch-text-preview" class="dispatch-box"></div>
+    </div>
+
+    <div id="dispatch-pdf-section" style="display:none;background:#fefce8;border:1px solid #fde047;border-radius:10px;padding:11px;margin-bottom:12px;">
+      <div style="font-size:12px;font-weight:700;color:#854d0e;margin-bottom:4px;">Format PDF Sahaja Dipilih</div>
+      <p style="margin:0 0 8px;font-size:12px;color:#475569;">
+        Klik butang <strong>Cetak / Muat Turun PDF</strong> di bawah untuk membuka dialog cetak/simpan fail <strong>PDF</strong> bagi dokumen rasmi ini, kemudian lampirkan fail PDF tersebut pada mesej WhatsApp atau Email pelanggan.
+      </p>
+      <button type="button" class="btn-primary btn-sm" data-action="print-doc">Cetak / Muat Turun PDF</button>
+    </div>
+
+    <div id="dispatch-external-links" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px;"></div>
+
+    <div style="font-size:11px;color:#64748b;">
+      Nota: Pautan luaran hanya dibuka apabila anda menekannya secara langsung. Jika pratonton menyekat pautan luar, gunakan butang <strong>Salin Teks Sahaja</strong> dan tampal ke aplikasi WhatsApp atau Email anda.
+    </div>
+  </div>
+</div>
+
+<!-- HEADER UTAMA -->
+<header class="topbar no-print">
+  <div class="topbar-inner">
+    <div class="brand">
+      <div class="logo-box" id="header-logo-slot"></div>
+      <div>
+        <h1 class="brand-title" id="header-company-title">ESCOD ENTERPRISE</h1>
+        <span class="mode-pill staff-mode" id="active-mode-pill">MOD UTAMA: SEMAK GAJI</span>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button type="button" class="btn-outline btn-sm" data-action="switch-to-staff">Mode Semak Gaji</button>
+      <button type="button" class="btn-primary btn-sm" data-action="request-admin-mode">Mode Admin</button>
+      <span id="admin-header-tools" style="display:none;align-items:center;gap:6px;flex-wrap:wrap;">
+        <label class="btn-dark btn-sm btn-link" style="cursor:pointer;">
+          Muat Naik Logo
+          <input type="file" id="logo-file-input" accept="image/png,image/jpeg,image/webp" style="display:none;">
+        </label>
+        <button type="button" class="btn-dark btn-sm" data-action="reset-logo">Logo SVG</button>
+        <button type="button" class="btn-dark btn-sm" data-action="sync-now">Sync</button>
+        <button type="button" class="btn-success btn-sm" data-action="new-doc">+ Baru</button>
+      </span>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <!-- ===================================================================== -->
+  <!-- MODE 1 (UTAMA): PAPARAN SEMAK GAJI STAF (TANPA TOKEN KESELAMATAN)     -->
+  <!-- ===================================================================== -->
+  <section id="view-semak-gaji">
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <h2 class="card-title">Semakan Gaji &amp; Rekod Bayaran Staf</h2>
+          <p class="card-sub">Masukkan <strong>Nama Staf (sebahagian atau penuh)</strong> dan <strong>No. IC</strong> yang sepadan untuk menyemak rekod gaji. Medan sulit (No. IC, Alamat, No. Akaun Bank) dipaparkan sebagai <strong>***</strong>.</p>
+        </div>
+        <div class="no-print" style="display:flex;flex-wrap:wrap;gap:6px;">
+          <button type="button" class="btn-outline btn-sm" data-action="clear-staff-lookup">Kunci / Kosongkan Carian</button>
+          <button type="button" class="btn-primary btn-sm" data-action="print-staff-slip">Cetak / Muat Turun PDF</button>
+        </div>
+      </div>
+      <div class="grid-3" style="margin-bottom:12px;">
+        <div class="field">
+          <label for="staff-lookup-name">Nama Staf (Sebahagian atau Penuh) *</label>
+          <input type="text" id="staff-lookup-name" placeholder="Contoh: Ahmad atau Zairi">
+        </div>
+        <div class="field">
+          <label for="staff-lookup-ic">No. IC Staf *</label>
+          <input type="text" id="staff-lookup-ic" placeholder="Contoh: 900101-08-1234 atau 900101081234">
+        </div>
+        <div class="field" style="justify-content:flex-end;">
+          <label>&nbsp;</label>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button type="button" class="btn-primary" id="btn-verify-staff" data-action="verify-staff-identity">Semak Rekod Gaji</button>
+            <button type="button" class="btn-outline" data-action="clear-staff-lookup">Set Semula</button>
+          </div>
+        </div>
+      </div>
+      <p id="staff-lookup-err" style="display:none;color:#dc2626;font-size:12px;font-weight:700;margin:0 0 10px;"></p>
+      <div id="staff-matched-results" style="display:none;">
+        <div class="grid-4" style="margin-bottom:12px;">
+          <div class="field">
+            <label for="view-staff-select">Rekod Staf Sepadan</label>
+            <select id="view-staff-select"></select>
+          </div>
+          <div class="field">
+            <label for="view-payroll-year">Tapis Tahun</label>
+            <select id="view-payroll-year">
+              <option value="ALL">Semua Tahun</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="view-payroll-month">Tapis Bulan</label>
+            <select id="view-payroll-month">
+              <option value="ALL">Semua Bulan</option>
+              <option value="01">Januari</option>
+              <option value="02">Februari</option>
+              <option value="03">Mac</option>
+              <option value="04">April</option>
+              <option value="05">Mei</option>
+              <option value="06">Jun</option>
+              <option value="07">Julai</option>
+              <option value="08">Ogos</option>
+              <option value="09">September</option>
+              <option value="10">Oktober</option>
+              <option value="11">November</option>
+              <option value="12">Disember</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="view-payroll-filter">Tapis Jenis Rekod</label>
+            <select id="view-payroll-filter">
+              <option value="ALL">Semua Rekod</option>
+              <option value="Gaji & Bayaran">Gaji Perlu Dibayar &amp; Bayaran</option>
+              <option value="Gaji Sahaja">Gaji Perlu Dibayar Sahaja</option>
+              <option value="Bayaran Gaji">Bayaran Gaji Sahaja</option>
+              <option value="Pinjaman / Pendahuluan">Pinjaman / Pendahuluan</option>
+            </select>
+          </div>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;">
+          <div style="font-size:12px;color:#0369a1;font-weight:700;" id="view-period-badge">Tempoh Semakan: Semua Tahun &amp; Semua Bulan</div>
+          <div class="no-print" style="display:flex;flex-wrap:wrap;gap:6px;">
+            <button type="button" class="btn-outline btn-sm" data-action="reset-staff-period">Semua Tempoh</button>
+            <button type="button" class="btn-success btn-sm" data-action="print-staff-slip">Cetak / Muat Turun PDF</button>
+          </div>
+        </div>
+        <div class="staff-profile-banner" id="view-staff-profile"></div>
+        <div class="grid-4" style="margin-bottom:14px;">
+          <div class="stat-box">
+            <div class="stat-label">Jumlah Gaji Direkodkan</div>
+            <div class="stat-val" id="view-sum-earned">RM 0.00</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Jumlah Telah Dibayar</div>
+            <div class="stat-val" id="view-sum-paid" style="color:#059669;">RM 0.00</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Baki Tunggakan Gaji</div>
+            <div class="stat-val" id="view-sum-arrears" style="color:#dc2626;">RM 0.00</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Jumlah Pinjaman</div>
+            <div class="stat-val" id="view-sum-loan" style="color:#d97706;">RM 0.00</div>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Tarikh</th>
+                <th>Jenis Rekod</th>
+                <th>Catatan</th>
+                <th class="num">Gaji Perlu Dibayar (RM)</th>
+                <th class="num">Bayaran Gaji (RM)</th>
+              </tr>
+            </thead>
+            <tbody id="view-payroll-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- MODE 2: PAPARAN ADMIN                                                 -->
+  <!-- ===================================================================== -->
+  <section id="view-admin" style="display:none;">
+    <section class="card no-print">
+      <div class="card-header">
+        <div>
+          <h2 class="card-title">Borang Rekod Invois, Sebut Harga &amp; Jadual Tugasan</h2>
+          <p class="card-sub">Pilih mod di bawah. Pada mod <strong>Jadual Tugasan</strong>, nilai RM disembunyikan.</p>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:6px;">
+          <button type="button" class="btn-outline btn-sm" data-action="new-doc">Kosongkan</button>
+          <button type="button" class="btn-primary btn-sm" data-action="save-doc">Simpan Rekod</button>
+        </div>
+      </div>
+      <div class="mode-switch">
+        <button type="button" class="btn-outline btn-sm mode-btn active" data-action="set-doc-mode" data-mode="INVOICE">INVOICE</button>
+        <button type="button" class="btn-outline btn-sm mode-btn" data-action="set-doc-mode" data-mode="QUOTATION">QUOTATION</button>
+        <button type="button" class="btn-outline btn-sm mode-btn" data-action="set-doc-mode" data-mode="WORK_SCHEDULE">JADUAL TUGASAN</button>
+      </div>
+      <input type="hidden" id="doc-id">
+      <div class="grid-3" style="margin-bottom:12px;">
+        <div class="field">
+          <label for="doc-type">Jenis Dokumen</label>
+          <select id="doc-type">
+            <option value="INVOICE">INVOICE (Invois)</option>
+            <option value="QUOTATION">QUOTATION (Sebut Harga)</option>
+            <option value="WORK_SCHEDULE">JADUAL TUGASAN (Work Schedule)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="doc-number">No. Rujukan Dokumen (Auto Ikut Mod)</label>
+          <input type="text" id="doc-number" placeholder="INV-2026-001">
+        </div>
+        <div class="field">
+          <label for="doc-client-select">Panggil Nama Pelanggan Sedia Ada</label>
+          <select id="doc-client-select">
+            <option value="">-- Pilih daripada semua pelanggan --</option>
+          </select>
+        </div>
+      </div>
+      <div class="grid-3" style="margin-bottom:12px;">
+        <div class="field">
+          <label for="doc-client-name">Nama Pelanggan / Syarikat *</label>
+          <input type="text" id="doc-client-name" placeholder="Nama pelanggan atau syarikat">
+        </div>
+        <div class="field">
+          <label for="doc-client-phone">No. Telefon Pelanggan (WhatsApp)</label>
+          <input type="text" id="doc-client-phone" placeholder="Contoh: 0124765978">
+        </div>
+        <div class="field">
+          <label for="doc-client-email">Email Pelanggan</label>
+          <input type="email" id="doc-client-email" placeholder="Contoh: pelanggan@syarikat.com">
+        </div>
+      </div>
+      <div class="field" style="margin-bottom:12px;">
+        <label for="doc-client-address">Alamat Pelanggan / Lokasi Kerja</label>
+        <textarea id="doc-client-address" placeholder="Alamat penuh pelanggan atau lokasi tugasan"></textarea>
+      </div>
+      <div class="grid-3" style="margin-bottom:12px;">
+        <div class="field">
+          <label for="doc-issue-date" id="lbl-issue-date">Tarikh Terbitan</label>
+          <input type="date" id="doc-issue-date">
+        </div>
+        <div class="field">
+          <label for="doc-due-date" id="lbl-due-date">Tarikh Tamat / Jangka Siap</label>
+          <input type="date" id="doc-due-date">
+        </div>
+        <div class="field schedule-only" style="display:none;">
+          <label for="doc-work-time">Masa / Sesi Tugasan</label>
+          <input type="text" id="doc-work-time" placeholder="Contoh: 9.00 pagi - 5.00 petang">
+        </div>
+        <div class="field rm-only">
+          <label for="doc-status">Status Bayaran</label>
+          <select id="doc-status">
+            <option value="Unpaid">Unpaid (Belum Bayar)</option>
+            <option value="Paid">Paid (Sudah Bayar)</option>
+            <option value="Partial">Partial (Bayaran Separa)</option>
+            <option value="Draft">Draft (Draf / Sebut Harga)</option>
+          </select>
+        </div>
+      </div>
+      <div class="rm-only" style="border:1px solid #bae6fd;background:#f0f9ff;border-radius:10px;padding:12px;margin-bottom:12px;">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
+          <strong style="font-size:13px;color:#0369a1;">Tarikh Jaminan Perkhidmatan &amp; Semakan Berikutnya</strong>
+          <div style="display:flex;flex-wrap:wrap;gap:5px;">
+            <button type="button" class="btn-outline btn-sm" data-action="preset-warranty" data-months="3">+3 Bulan</button>
+            <button type="button" class="btn-outline btn-sm" data-action="preset-warranty" data-months="6">+6 Bulan</button>
+            <button type="button" class="btn-outline btn-sm" data-action="preset-warranty" data-months="12">+12 Bulan</button>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label for="doc-warranty-date">Tarikh Tamat Jaminan Perkhidmatan</label>
+            <input type="date" id="doc-warranty-date">
+          </div>
+          <div class="field">
+            <label for="doc-next-service-date">Tarikh Semakan Perkhidmatan Sama Berikutnya</label>
+            <input type="date" id="doc-next-service-date">
+          </div>
+        </div>
+      </div>
+      <div class="grid-2 rm-only" style="margin-bottom:12px;">
+        <div class="field">
+          <label for="doc-project-title">Tajuk Kerja / Skop Perkhidmatan</label>
+          <input type="text" id="doc-project-title" placeholder="Contoh: Pendawaian Elektrik, Solar, EV Charger, SPD">
+        </div>
+        <div class="field">
+          <label for="doc-paid-amount">Jumlah Telah Dibayar (RM)</label>
+          <input type="number" id="doc-paid-amount" step="0.01" min="0" value="0">
+        </div>
+      </div>
+      <div class="field schedule-only" style="display:none;margin-bottom:12px;">
+        <label for="doc-project-title-sched">Tajuk Jadual Tugasan</label>
+        <input type="text" id="doc-project-title-sched" placeholder="Contoh: Jadual Kerja Pendawaian & Pemasangan SPD">
+      </div>
+      <div style="border:1px solid var(--border-soft);border-radius:10px;padding:12px;background:#f8fafc;margin-bottom:12px;">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
+          <div>
+            <strong style="font-size:14px;" id="items-section-heading">Senarai Item Kerja / Alat Ganti</strong>
+            <span id="item-count-label" style="font-size:12px;color:#64748b;margin-left:6px;">(5 / 10 baris)</span>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;">
+            <button type="button" class="btn-primary btn-sm" data-action="add-item-row">+ Tambah Baris</button>
+            <button type="button" class="btn-outline btn-sm" id="btn-toggle-items" data-action="toggle-items">Tutup Senarai</button>
+          </div>
+        </div>
+        <div id="items-collapse-wrap">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width:44px;">#</th>
+                  <th id="th-item-desc">Keterangan Kerja / Item</th>
+                  <th id="th-item-qty" style="width:115px;">Kuantiti / Hari</th>
+                  <th id="th-item-price" class="rm-only" style="width:125px;">Harga (RM)</th>
+                  <th id="th-item-total" class="rm-only num" style="width:120px;">Jumlah (RM)</th>
+                  <th style="width:68px;">Padam</th>
+                </tr>
+              </thead>
+              <tbody id="items-tbody"></tbody>
+            </table>
+          </div>
+          <div class="rm-only" style="display:flex;flex-wrap:wrap;justify-content:flex-end;gap:16px;margin-top:10px;font-size:14px;">
+            <span>Jumlah: <strong id="form-grand-total">RM 0.00</strong></span>
+            <span>Baki: <strong id="form-balance-due" style="color:#dc2626;">RM 0.00</strong></span>
+          </div>
+        </div>
+      </div>
+      <div class="field" style="margin-bottom:12px;">
+        <label for="doc-notes">Catatan / Jadual Catatan Tambahan</label>
+        <textarea id="doc-notes" placeholder="Catatan kerja, jadual pelaksanaan, atau maklumat bayaran..."></textarea>
+      </div>
+
+      <!-- BAR HANTAR TERUS KE PELANGGAN (WHATSAPP & EMAIL + PILIHAN FORMAT PDF / TEXT) -->
+      <div class="direct-send-bar">
+        <div class="direct-target-info">
+          <strong>Hantar Terus ke Pelanggan:</strong>
+          <span class="target-chip" id="target-wa-badge">WhatsApp: -</span>
+          <span class="target-chip" id="target-email-badge">Email: -</span>
+          <div class="format-pill-group" role="group" aria-label="Pilih Jenis Format Penghantaran">
+            <span style="font-size:11px;font-weight:700;color:#334155;">Format:</span>
+            <select id="doc-send-format" style="min-height:34px;padding:4px 8px;font-size:12px;font-weight:700;border:1px solid var(--border);border-radius:8px;background:#ffffff;">
+              <option value="TEXT">Teks Sahaja (TEXT)</option>
+              <option value="PDF">PDF Sahaja (PDF)</option>
+            </select>
+            <button type="button" class="btn-outline btn-xs format-opt-btn active" id="fmt-btn-text" data-action="set-doc-format" data-fmt="TEXT">Teks Sahaja</button>
+            <button type="button" class="btn-outline btn-xs format-opt-btn" id="fmt-btn-pdf" data-action="set-doc-format" data-fmt="PDF">PDF Sahaja</button>
+          </div>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;">
+          <button type="button" class="btn-whatsapp" data-action="share-whatsapp">
+            <svg class="icon-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.01c-.24.68-1.41 1.3-1.96 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.91-1.26-4.81-4.19-4.96-4.38-.15-.19-1.19-1.58-1.19-3.02 0-1.44.75-2.14 1.02-2.43.27-.29.59-.36.79-.36.2 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.83 2.02.9 2.17.07.15.12.32.02.51-.1.19-.15.31-.29.48-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.35 1.46.29.15.46.12.63-.07.17-.19.73-.85.93-1.14.2-.29.39-.24.66-.15.27.1 1.71.81 2 .95.29.15.49.22.56.34.07.12.07.7-.17 1.38z"/></svg>
+            WhatsApp Terus
+          </button>
+          <button type="button" class="btn-email" data-action="share-email">
+            <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+            Email Terus
+          </button>
+        </div>
+      </div>
+
+      <div id="pdf-format-helper-banner" style="display:none;background:#fefce8;border:1px solid #fde047;border-radius:10px;padding:10px 12px;margin-top:10px;font-size:12px;color:#713f12;">
+        <strong>Mod PDF Sahaja Aktif:</strong> Tekan <strong>Cetak / Muat Turun PDF</strong> untuk menyimpan dokumen rasmi sebagai fail PDF, atau tekan <strong>WhatsApp Terus / Email Terus</strong> untuk membuka tetingkap panduan penghantaran PDF.
+      </div>
+
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;">
+        <button type="button" class="btn-success" data-action="save-doc">Simpan Rekod</button>
+        <button type="button" class="btn-outline" data-action="scroll-preview">Lihat Contoh di Bawah</button>
+        <button type="button" class="btn-primary" data-action="print-doc">Cetak / Muat Turun PDF</button>
+      </div>
+    </section>
+
+    <!-- RUANG SEMAKAN CONTOH DOKUMEN -->
+    <section id="preview-section" class="card">
+      <div class="card-header no-print">
+        <div>
+          <h2 class="card-title">Ruang Semakan Contoh Invoice / Quotation / Jadual Tugasan</h2>
+          <p class="card-sub">Pratonton langsung dokumen rasmi di bahagian bawah sebelum dicetak, disimpan sebagai PDF, atau dihantar terus kepada pelanggan.</p>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:6px;">
+          <button type="button" class="btn-primary btn-sm" data-action="print-doc">Cetak / PDF</button>
+          <button type="button" class="btn-whatsapp btn-sm" data-action="share-whatsapp">WhatsApp Terus</button>
+          <button type="button" class="btn-email btn-sm" data-action="share-email">Email Terus</button>
+        </div>
+      </div>
+      <div class="preview-sheet" id="print-area">
+        <div class="doc-head">
+          <div style="display:flex;gap:10px;align-items:flex-start;flex:1 1 260px;">
+            <div class="doc-logo" id="preview-logo-slot"></div>
+            <div>
+              <h3 id="prev-comp-name" style="margin:0;font-size:17px;font-weight:800;color:#0f172a;">ESCOD ENTERPRISE</h3>
+              <p id="prev-comp-ssm" style="margin:2px 0;font-size:11px;color:#475569;"></p>
+              <p id="prev-comp-addr" style="margin:2px 0;font-size:12px;color:#334155;"></p>
+              <p id="prev-comp-contact" style="margin:2px 0;font-size:12px;color:#334155;"></p>
+            </div>
+          </div>
+          <div style="flex:1 1 180px;">
+            <div id="prev-doc-type" style="font-size:20px;font-weight:900;color:#0284c7;">INVOICE</div>
+            <div style="font-size:13px;margin-top:3px;">No: <strong id="prev-doc-num">INV-2026-001</strong></div>
+            <div style="font-size:12px;color:#475569;" id="prev-line-issue">Tarikh: <span id="prev-issue-date">-</span></div>
+            <div style="font-size:12px;color:#475569;" id="prev-line-due">Tamat / Siap: <span id="prev-due-date">-</span></div>
+            <div style="font-size:12px;color:#475569;display:none;" id="prev-line-time">Masa Kerja: <span id="prev-work-time">-</span></div>
+            <div style="margin-top:4px;" class="rm-only"><span id="prev-status-pill" class="pill pill-unpaid">Unpaid</span></div>
+          </div>
+        </div>
+        <div class="grid-2" style="padding:10px 0;border-bottom:1px solid #e2e8f0;font-size:13px;">
+          <div>
+            <div style="font-size:11px;font-weight:700;color:#64748b;">KEPADA / PELANGGAN:</div>
+            <div id="prev-client-name" style="font-weight:700;font-size:14px;margin-top:2px;">-</div>
+            <div id="prev-client-phone" style="color:#475569;font-size:12px;">-</div>
+            <div id="prev-client-email" style="color:#0369a1;font-size:12px;"></div>
+            <div id="prev-client-address" style="color:#334155;font-size:12px;margin-top:2px;">-</div>
+          </div>
+          <div>
+            <div style="font-size:11px;font-weight:700;color:#64748b;">TAJUK / SKOP:</div>
+            <div id="prev-project-title" style="font-weight:600;margin-top:2px;">-</div>
+            <div class="rm-only" style="margin-top:6px;font-size:12px;color:#0369a1;">
+              <div>Jaminan Tamat: <strong id="prev-warranty-date">-</strong></div>
+              <div>Semakan Berikutnya: <strong id="prev-next-service-date">-</strong></div>
+            </div>
+          </div>
+        </div>
+        <div class="table-wrap" style="margin-top:10px;">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:46px;">Bil</th>
+                <th id="prev-th-desc">Keterangan</th>
+                <th id="prev-th-qty" class="num" style="width:84px;">Kuantiti</th>
+                <th id="prev-th-price" class="rm-only num" style="width:115px;">Harga (RM)</th>
+                <th id="prev-th-total" class="rm-only num" style="width:115px;">Jumlah (RM)</th>
+              </tr>
+            </thead>
+            <tbody id="prev-items-tbody"></tbody>
+          </table>
+        </div>
+        <div class="grid-2" style="margin-top:12px;font-size:13px;">
+          <div>
+            <div style="font-weight:700;font-size:12px;color:#334155;">Catatan:</div>
+            <p id="prev-notes" style="margin:4px 0;color:#475569;white-space:pre-line;">-</p>
+            <p id="prev-bank" class="rm-only" style="margin:4px 0;font-weight:600;color:#0f172a;"></p>
+          </div>
+          <div class="rm-only">
+            <div style="display:flex;justify-content:space-between;padding:3px 0;">
+              <span>Jumlah:</span>
+              <strong id="prev-grand-total">RM 0.00</strong>
+            </div>
+            <div style="display:flex;justify-content:space-between;padding:3px 0;color:#059669;">
+              <span>Telah Dibayar:</span>
+              <strong id="prev-paid">RM 0.00</strong>
+            </div>
+            <div style="display:flex;justify-content:space-between;padding:6px 0;border-top:2px solid #0f172a;font-size:15px;">
+              <strong>Baki:</strong>
+              <strong id="prev-balance">RM 0.00</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </section>
+</main>
+
+<!-- BAR NAVIGASI BAWAH (PAPAR DALAM MOD ADMIN) -->
+<nav class="bottom-nav no-print" id="admin-bottom-nav" style="display:none;" aria-label="Menu Admin">
+  <button type="button" class="bnav-btn active" data-drawer="docs">Rekod &amp; Jadual</button>
+  <button type="button" class="bnav-btn" data-drawer="clients">Pelanggan</button>
+  <button type="button" class="bnav-btn" data-drawer="staff">Staff &amp; Gaji</button>
+  <button type="button" class="bnav-btn" data-drawer="summary">Ringkasan</button>
+  <button type="button" class="bnav-btn" data-drawer="profile">Profil &amp; Logo</button>
+  <button type="button" class="bnav-btn" data-drawer="security">Keselamatan &amp; Password</button>
+  <button type="button" class="bnav-btn" data-drawer="sheets">Google Sheets &amp; Code.gs</button>
+</nav>
+
+<!-- LACI KELUAR DARI KANAN (MOD ADMIN) -->
+<div id="drawer-backdrop" class="drawer-backdrop no-print">
+  <div class="drawer-panel" role="dialog" aria-modal="true">
+    <div class="drawer-top">
+      <strong id="drawer-title" style="font-size:15px;">Menu</strong>
+      <button type="button" class="btn-danger btn-sm" data-action="close-drawer">Tutup (X)</button>
+    </div>
+    <div id="panel-docs" class="drawer-panel-content">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h3 class="card-title">Senarai Invois, Sebut Harga &amp; Jadual Tugasan</h3>
+            <p class="card-sub">Klik "Buka" untuk menyunting atau tekan butang WhatsApp / Email untuk hantar terus kepada pelanggan.</p>
+          </div>
+          <input type="text" id="doc-search-input" placeholder="Cari no. dokumen, pelanggan, tajuk..." style="min-height:38px;padding:6px 10px;border:1px solid var(--border);border-radius:8px;">
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Dokumen</th>
+                <th>Pelanggan</th>
+                <th>Tarikh</th>
+                <th class="num">Nilai / Info</th>
+                <th>Tindakan &amp; Hantar Terus</th>
+              </tr>
+            </thead>
+            <tbody id="drawer-docs-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <div id="panel-clients" class="drawer-panel-content" style="display:none;">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h3 class="card-title">Tambah / Kemas Kini Pelanggan</h3>
+            <p class="card-sub">Rekod nama pelanggan, nombor telefon, email, alamat, dan jenis perkhidmatan.</p>
+          </div>
+          <button type="button" class="btn-outline btn-sm" data-action="reset-client">Baru</button>
+        </div>
+        <input type="hidden" id="cli-id">
+        <div class="grid-2" style="margin-bottom:10px;">
+          <div class="field"><label for="cli-company">Nama Pelanggan / Syarikat *</label><input type="text" id="cli-company"></div>
+          <div class="field"><label for="cli-phone">No. Telefon *</label><input type="text" id="cli-phone"></div>
+        </div>
+        <div class="grid-2" style="margin-bottom:10px;">
+          <div class="field"><label for="cli-email">Email</label><input type="email" id="cli-email"></div>
+          <div class="field"><label for="cli-service">Jenis Perkhidmatan</label><input type="text" id="cli-service"></div>
+        </div>
+        <div class="field" style="margin-bottom:10px;"><label for="cli-address">Alamat Pelanggan</label><textarea id="cli-address"></textarea></div>
+        <div class="field" style="margin-bottom:10px;"><label for="cli-remarks">Catatan / Remarks</label><input type="text" id="cli-remarks"></div>
+        <button type="button" class="btn-primary" data-action="save-client">Simpan Pelanggan</button>
+      </div>
+      <div class="card">
+        <h3 class="card-title" style="margin-bottom:8px;">Cari Pelanggan</h3>
+        <div class="field" style="margin-bottom:10px;"><input type="text" id="client-search-input" placeholder="Taip nama atau nombor telefon..."></div>
+        <div id="clients-list-box"></div>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h3 class="card-title">Sejarah Dokumen &amp; Jaminan Pelanggan</h3>
+            <p class="card-sub" id="history-client-sub">Pilih pelanggan di atas.</p>
+          </div>
+          <button type="button" class="btn-success btn-sm" data-action="use-client-in-doc">+ Guna Dalam Dokumen</button>
+        </div>
+        <div id="client-history-box"></div>
+      </div>
+    </div>
+    <div id="panel-staff" class="drawer-panel-content" style="display:none;">
+      <div class="drawer-subtabs">
+        <button type="button" class="btn-outline btn-sm subtab-btn active" data-staff-tab="data">Menu 1: Data Staff</button>
+        <button type="button" class="btn-outline btn-sm subtab-btn" data-staff-tab="payroll">Menu 2: Rekod &amp; Bayaran Gaji</button>
+      </div>
+      <div id="staff-sub-data">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h3 class="card-title">Menu 1: Rekod Data Staff (Data_Staff)</h3>
+              <p class="card-sub">Pada paparan semak gaji, No. IC, Alamat &amp; No. Akaun dipaparkan sebagai ***.</p>
+            </div>
+            <button type="button" class="btn-outline btn-sm" data-action="reset-staff">Borang Baru</button>
+          </div>
+          <input type="hidden" id="stf-id">
+          <div class="grid-3" style="margin-bottom:10px;">
+            <div class="field"><label for="stf-name">Nama Penuh Staff *</label><input type="text" id="stf-name"></div>
+            <div class="field"><label for="stf-ic">No. IC *</label><input type="text" id="stf-ic"></div>
+            <div class="field"><label for="stf-role">Jawatan</label><input type="text" id="stf-role"></div>
+          </div>
+          <div class="grid-2" style="margin-bottom:10px;">
+            <div class="field"><label for="stf-phone">No. Telefon *</label><input type="text" id="stf-phone"></div>
+            <div class="field"><label for="stf-email">Email</label><input type="email" id="stf-email"></div>
+          </div>
+          <div class="grid-2" style="margin-bottom:10px;">
+            <div class="field"><label for="stf-bank">Nama Bank</label><input type="text" id="stf-bank"></div>
+            <div class="field"><label for="stf-account">No. Akaun Bank</label><input type="text" id="stf-account"></div>
+          </div>
+          <div class="field" style="margin-bottom:10px;"><label for="stf-address">Alamat Staff</label><textarea id="stf-address"></textarea></div>
+          <div class="field" style="margin-bottom:12px;">
+            <label for="stf-photo-file">Gambar Staff (PNG / JPG)</label>
+            <input type="file" id="stf-photo-file" accept="image/png,image/jpeg,image/webp">
+            <div id="stf-photo-preview-wrap" style="margin-top:6px;"></div>
+          </div>
+          <button type="button" class="btn-primary" data-action="save-staff">Simpan Data Staff</button>
+        </div>
+        <div class="card">
+          <h3 class="card-title" style="margin-bottom:10px;">Senarai Staff Berdaftar</h3>
+          <div id="staff-list-box"></div>
+        </div>
+      </div>
+      <div id="staff-sub-payroll" style="display:none;">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h3 class="card-title">Menu 2: Rekod Gaji &amp; Bayaran Gaji (Rekod_Gaji)</h3>
+              <p class="card-sub">Pilih nama staff daripada dropdown, masukkan tarikh, gaji perlu dibayar, dan jumlah bayaran gaji.</p>
+            </div>
+            <button type="button" class="btn-outline btn-sm" data-action="reset-payroll">Rekod Baru</button>
+          </div>
+          <input type="hidden" id="pay-id">
+          <div class="grid-3" style="margin-bottom:10px;">
+            <div class="field"><label for="pay-staff-select">Pilih Nama Staff *</label><select id="pay-staff-select"></select></div>
+            <div class="field">
+              <label for="pay-entry-type">Jenis Rekod</label>
+              <select id="pay-entry-type">
+                <option value="Gaji & Bayaran">Gaji Perlu Dibayar &amp; Bayaran</option>
+                <option value="Gaji Sahaja">Gaji Perlu Dibayar Sahaja</option>
+                <option value="Bayaran Gaji">Bayaran Gaji Sahaja</option>
+                <option value="Pinjaman / Pendahuluan">Pinjaman / Pendahuluan</option>
+              </select>
+            </div>
+            <div class="field"><label for="pay-date">Tarikh Rekod *</label><input type="date" id="pay-date"></div>
+          </div>
+          <div class="grid-2" style="margin-bottom:10px;">
+            <div class="field"><label for="pay-due-amount">Jumlah Gaji Perlu Dibayar (RM)</label><input type="number" id="pay-due-amount" step="0.01" min="0" value="0"></div>
+            <div class="field"><label for="pay-paid-amount">Jumlah Bayaran Gaji (RM)</label><input type="number" id="pay-paid-amount" step="0.01" min="0" value="0"></div>
+          </div>
+          <div class="field" style="margin-bottom:12px;"><label for="pay-notes">Catatan</label><input type="text" id="pay-notes"></div>
+          <button type="button" class="btn-success" data-action="save-payroll">Simpan Rekod Gaji</button>
+        </div>
+        <div class="card">
+          <h3 class="card-title" id="payroll-calc-title" style="margin-bottom:10px;">Kiraan Gaji Staff</h3>
+          <div class="grid-4" style="margin-bottom:12px;">
+            <div class="stat-box"><div class="stat-label">Jumlah Gaji Direkodkan</div><div class="stat-val" id="calc-total-earned">RM 0.00</div></div>
+            <div class="stat-box"><div class="stat-label">Jumlah Telah Dibayar</div><div class="stat-val" id="calc-total-paid" style="color:#059669;">RM 0.00</div></div>
+            <div class="stat-box"><div class="stat-label">Baki Tunggakan Gaji</div><div class="stat-val" id="calc-arrears" style="color:#dc2626;">RM 0.00</div></div>
+            <div class="stat-box"><div class="stat-label">Jumlah Pinjaman</div><div class="stat-val" id="calc-loan" style="color:#d97706;">RM 0.00</div></div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Tarikh</th>
+                  <th>Staff &amp; Jenis</th>
+                  <th class="num">Gaji (RM)</th>
+                  <th class="num">Bayaran (RM)</th>
+                  <th>Tindakan</th>
+                </tr>
+              </thead>
+              <tbody id="payroll-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div id="panel-summary" class="drawer-panel-content" style="display:none;">
+      <div class="card">
+        <h3 class="card-title" style="margin-bottom:10px;">Ringkasan Kewangan &amp; Rekod</h3>
+        <div class="grid-2">
+          <div class="stat-box"><div class="stat-label">Jumlah Nilai Invois</div><div class="stat-val" id="sum-inv-total">RM 0.00</div></div>
+          <div class="stat-box"><div class="stat-label">Telah Dibayar</div><div class="stat-val" id="sum-inv-paid" style="color:#059669;">RM 0.00</div></div>
+          <div class="stat-box"><div class="stat-label">Baki Belum Dibayar</div><div class="stat-val" id="sum-inv-unpaid" style="color:#dc2626;">RM 0.00</div></div>
+          <div class="stat-box"><div class="stat-label">Pelanggan / Staff</div><div class="stat-val" id="sum-counts">0 / 0</div></div>
+        </div>
+      </div>
+      <div class="card">
+        <h3 class="card-title" style="margin-bottom:8px;">Tarikh Jaminan &amp; Semakan Perkhidmatan Berikutnya</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Pelanggan</th>
+                <th>No. Dok</th>
+                <th>Tamat Jaminan</th>
+                <th>Semakan Berikutnya</th>
+              </tr>
+            </thead>
+            <tbody id="warranty-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <div id="panel-profile" class="drawer-panel-content" style="display:none;">
+      <div class="card">
+        <h3 class="card-title" style="margin-bottom:10px;">Profil Syarikat &amp; Logo</h3>
+        <div class="grid-2" style="margin-bottom:10px;">
+          <div class="field"><label for="prof-name">Nama Perniagaan</label><input type="text" id="prof-name"></div>
+          <div class="field"><label for="prof-phone">No. Telefon / WhatsApp</label><input type="text" id="prof-phone"></div>
+        </div>
+        <div class="grid-2" style="margin-bottom:10px;">
+          <div class="field"><label for="prof-email">Email</label><input type="email" id="prof-email"></div>
+          <div class="field"><label for="prof-ssm">Info / Pendaftaran</label><input type="text" id="prof-ssm"></div>
+        </div>
+        <div class="field" style="margin-bottom:10px;"><label for="prof-address">Alamat</label><textarea id="prof-address"></textarea></div>
+        <div class="field" style="margin-bottom:12px;"><label for="prof-bank">Maklumat Bank</label><input type="text" id="prof-bank"></div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;">
+          <button type="button" class="btn-primary" data-action="save-profile">Simpan Profil</button>
+          <label class="btn-outline btn-link" style="cursor:pointer;">
+            Muat Naik Logo (PNG/JPG)
+            <input type="file" id="logo-file-input-2" accept="image/png,image/jpeg,image/webp" style="display:none;">
+          </label>
+          <button type="button" class="btn-outline" data-action="reset-logo">Logo SVG Rasmi</button>
+        </div>
+      </div>
+    </div>
+    <div id="panel-security" class="drawer-panel-content" style="display:none;">
+      <div class="card">
+        <h3 class="card-title" style="margin-bottom:6px;">Keselamatan &amp; Tukar Password Admin</h3>
+        <p class="card-sub" style="margin-bottom:10px;">Apabila password ditukar, notifikasi akan dihantar secara automatik ke <strong>escodenterprise@gmail.com</strong> beserta password baharu tersebut.</p>
+        <div class="grid-3" style="margin-bottom:10px;">
+          <div class="field"><label for="pwd-current">Password Semasa *</label><input type="password" id="pwd-current" placeholder="Password semasa..." autocomplete="off"></div>
+          <div class="field"><label for="pwd-new">Password Baharu *</label><input type="password" id="pwd-new" placeholder="Minimum 6 aksara..." autocomplete="off"></div>
+          <div class="field"><label for="pwd-confirm">Sahkan Password Baharu *</label><input type="password" id="pwd-confirm" placeholder="Taip semula password baharu..." autocomplete="off"></div>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+          <button type="button" class="btn-primary" data-action="change-admin-password">Tukar Password &amp; Hantar Email</button>
+          <span style="font-size:11px;color:#64748b;">Password sementara lalai: <code>ESCOD-ADMIN-2026</code></span>
+        </div>
+      </div>
+    </div>
+    <div id="panel-sheets" class="drawer-panel-content" style="display:none;">
+      <div class="card">
+        <h3 class="card-title" style="margin-bottom:10px;">Google Sheets &amp; Kod Google Apps Script (Code.gs)</h3>
+        <p class="card-sub" style="margin-bottom:10px;">Mode Semak Gaji menggunakan <code>?action=lookupPayroll&amp;name=...&amp;ic=...</code> tanpa token. Tetapkan <code>SECRET_TOKEN</code> pada <em>Script Properties</em> Google Apps Script untuk akses Admin.</p>
+        <div class="grid-2" style="margin-bottom:10px;">
+          <div class="field"><label for="cfg-url">Web App URL</label><input type="url" id="cfg-url" placeholder="https://script.google.com/macros/s/.../exec"></div>
+          <div class="field"><label for="cfg-admin-token">Token Keselamatan Admin (Sesi)</label><input type="password" id="cfg-admin-token" placeholder="Masukkan token Admin..." autocomplete="off"></div>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
+          <button type="button" class="btn-primary" data-action="save-settings">Simpan Tetapan Admin</button>
+          <button type="button" class="btn-success" data-action="sync-now">Sync Sekarang</button>
+          <button type="button" class="btn-outline" data-action="copy-gas">Salin Kod Code.gs</button>
+        </div>
+        <pre class="code-box" id="gas-code-display"></pre>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  const STORAGE_KEY = "escod_enterprise_suite_v6";
+  const DEFAULT_TEMP_ADMIN_PASSWORD = "ESCOD-ADMIN-2026";
+  const ADMIN_NOTIFY_EMAIL = "escodenterprise@gmail.com";
+  const OFFICIAL_SVG_LOGO = `
+    <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Logo ESCOD ENTERPRISE">
+      <defs>
+        <linearGradient id="escodGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#0f172a"/>
+          <stop offset="100%" stop-color="#0284c7"/>
+        </linearGradient>
+      </defs>
+      <rect x="4" y="4" width="112" height="112" rx="22" fill="url(#escodGrad)"/>
+      <circle cx="60" cy="60" r="44" fill="none" stroke="#38bdf8" stroke-width="2.5" stroke-dasharray="6 4"/>
+      <path d="M66 24 L42 62 H58 L52 96 L78 56 H62 Z" fill="#facc15"/>
+      <text x="60" y="111" text-anchor="middle" font-family="Arial, sans-serif" font-weight="800" font-size="11" fill="#ffffff" letter-spacing="1.2">ESCOD</text>
+    </svg>
+  `;
+
+  const GAS_SOURCE = `function getConfig() {
+  const props = PropertiesService.getScriptProperties();
+  return {
+    adminToken: String(props.getProperty("SECRET_TOKEN") || "").trim(),
+    sheetId: String(props.getProperty("SPREADSHEET_ID") || "").trim(),
+    notifyEmail: String(props.getProperty("NOTIFY_EMAIL") || "escodenterprise@gmail.com").trim()
+  };
+}
+function getSpreadsheet() {
+  const { sheetId } = getConfig();
+  return sheetId ? SpreadsheetApp.openById(sheetId) : SpreadsheetApp.getActiveSpreadsheet();
+}
+function getOrCreateSheet(ss, name, headers) {
+  let sheet = ss.getSheetByName(name);
+  if (!sheet) {
+    sheet = ss.insertSheet(name);
+    if (headers && headers.length) sheet.appendRow(headers);
+  }
+  return sheet;
+}
+function jsonResponse(obj) {
+  return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);
+}
+function normalizeName(v) {
+  return String(v || "").toLowerCase().replace(/\\s+/g, " ").trim();
+}
+function normalizeIc(v) {
+  return String(v || "").replace(/\\D/g, "").trim();
+}
+function sheetToObjects(sheet) {
+  const r = sheet.getLastRow();
+  const c = sheet.getLastColumn();
+  if (r < 2 || c < 1) return [];
+  const h = sheet.getRange(1, 1, 1, c).getValues()[0];
+  return sheet.getRange(2, 1, r - 1, c).getValues().map(row => {
+    const o = {};
+    h.forEach((k, i) => {
+      if (k) o[String(k).trim()] = row[i];
+    });
+    return o;
+  });
+}
+function upsertById(sheet, rec) {
+  if (!rec || !rec.id) return;
+  const r = sheet.getLastRow();
+  const c = sheet.getLastColumn();
+  const h = sheet.getRange(1, 1, 1, c).getValues()[0].map(x => String(x).trim());
+  const idx = h.indexOf("id");
+  const vals = h.map(k => (rec[k] !== undefined ? rec[k] : ""));
+  if (r >= 2 && idx >= 0) {
+    const ids = sheet.getRange(2, idx + 1, r - 1, 1).getValues();
+    for (let i = 0; i < ids.length; i++) {
+      if (String(ids[i][0]).trim() === String(rec.id).trim()) {
+        sheet.getRange(i + 2, 1, 1, c).setValues([vals]);
+        return;
+      }
+    }
+  }
+  sheet.appendRow(vals);
+}
+function deleteById(sheet, id) {
+  const targetId = String(id || "").trim();
+  if (!targetId) return;
+  const r = sheet.getLastRow();
+  const c = sheet.getLastColumn();
+  if (r < 2 || c < 1) return;
+  const h = sheet.getRange(1, 1, 1, c).getValues()[0].map(x => String(x).trim());
+  const idx = h.indexOf("id");
+  if (idx < 0) return;
+  const ids = sheet.getRange(2, idx + 1, r - 1, 1).getValues();
+  for (let i = ids.length - 1; i >= 0; i--) {
+    if (String(ids[i][0]).trim() === targetId) {
+      sheet.deleteRow(i + 2);
+      return;
+    }
+  }
+}
+function doGet(e) {
+  try {
+    const p = (e && e.parameter) || {};
+    const action = String(p.action || "").trim();
+    const ss = getSpreadsheet();
+    const stfSheet = getOrCreateSheet(ss, "Data_Staff", ["id","name","icNo","role","phone","email","bank","accountNo","address","updatedAt"]);
+    const paySheet = getOrCreateSheet(ss, "Rekod_Gaji", ["id","staffId","staffName","entryType","recordDate","dueAmount","paidAmount","notes","updatedAt"]);
+    if (action === "lookupPayroll") {
+      const nameQuery = normalizeName(p.name || p.staffName || "");
+      const icQuery = normalizeIc(p.ic || p.icNo || "");
+      if (!nameQuery || !icQuery) {
+        return jsonResponse({ ok: false, error: "Nama (sebahagian/penuh) dan No. IC diperlukan." });
+      }
+      const allStaff = sheetToObjects(stfSheet);
+      const matchedStaff = allStaff.filter(st => {
+        const stName = normalizeName(st.name);
+        const stIc = normalizeIc(st.icNo);
+        return stName.indexOf(nameQuery) !== -1 && stIc !== "" && stIc === icQuery;
+      });
+      if (matchedStaff.length === 0) {
+        return jsonResponse({ ok: false, error: "Padanan nama dan No. IC tidak ditemui." });
+      }
+      const matchedIds = matchedStaff.map(st => String(st.id || "").trim());
+      const matchedNames = matchedStaff.map(st => normalizeName(st.name));
+      const allPayroll = sheetToObjects(paySheet).filter(row => {
+        const rId = String(row.staffId || "").trim();
+        const rName = normalizeName(row.staffName);
+        return (rId && matchedIds.indexOf(rId) !== -1) || (rName && matchedNames.indexOf(rName) !== -1);
+      });
+      const safeStaff = matchedStaff.map(st => ({
+        id: st.id,
+        name: st.name,
+        role: st.role,
+        phone: st.phone,
+        email: st.email,
+        bank: st.bank,
+        icNo: "***",
+        accountNo: "***",
+        address: "***"
+      }));
+      return jsonResponse({
+        ok: true,
+        role: "staff",
+        staff: safeStaff,
+        payroll: allPayroll
+      });
+    }
+    const token = String(p.token || "").trim();
+    const { adminToken } = getConfig();
+    if (!adminToken || token !== adminToken) {
+      return jsonResponse({ ok: false, error: "Token keselamatan Admin tidak sah." });
+    }
+    const invSheet = getOrCreateSheet(ss, "Invoices", ["id","docType","docNumber","clientId","clientName","clientPhone","clientEmail","clientAddress","projectTitle","issueDate","dueDate","workTime","warrantyDate","nextServiceDate","status","amount","paidAmount","notes","itemsJson","updatedAt"]);
+    const cliSheet = getOrCreateSheet(ss, "Clients", ["id","companyName","phone","email","address","serviceType","remarks","updatedAt"]);
+    return jsonResponse({
+      ok: true,
+      role: "admin",
+      invoices: sheetToObjects(invSheet),
+      clients: sheetToObjects(cliSheet),
+      staff: sheetToObjects(stfSheet),
+      payroll: sheetToObjects(paySheet)
+    });
+  } catch (err) {
+    return jsonResponse({ ok: false, error: String(err && err.message ? err.message : err) });
+  }
+}
+function doPost(e) {
+  try {
+    const body = JSON.parse((e && e.postData && e.postData.contents) || "{}");
+    const token = String(body.token || "").trim();
+    const { adminToken, notifyEmail } = getConfig();
+    if (!adminToken || token !== adminToken) {
+      return jsonResponse({ ok: false, error: "Akses ditolak: Token Admin diperlukan." });
+    }
+    const ss = getSpreadsheet();
+    if (body.action === "upsertInvoice") {
+      const s = getOrCreateSheet(ss, "Invoices", ["id","docType","docNumber","clientId","clientName","clientPhone","clientEmail","clientAddress","projectTitle","issueDate","dueDate","workTime","warrantyDate","nextServiceDate","status","amount","paidAmount","notes","itemsJson","updatedAt"]);
+      upsertById(s, body.invoice);
+    } else if (body.action === "deleteInvoice") {
+      const s = getOrCreateSheet(ss, "Invoices", ["id","docType","docNumber","clientId","clientName","clientPhone","clientEmail","clientAddress","projectTitle","issueDate","dueDate","workTime","warrantyDate","nextServiceDate","status","amount","paidAmount","notes","itemsJson","updatedAt"]);
+      deleteById(s, body.id);
+    } else if (body.action === "upsertClient") {
+      const s = getOrCreateSheet(ss, "Clients", ["id","companyName","phone","email","address","serviceType","remarks","updatedAt"]);
+      upsertById(s, body.client);
+    } else if (body.action === "deleteClient") {
+      const s = getOrCreateSheet(ss, "Clients", ["id","companyName","phone","email","address","serviceType","remarks","updatedAt"]);
+      deleteById(s, body.id);
+    } else if (body.action === "upsertStaff") {
+      const s = getOrCreateSheet(ss, "Data_Staff", ["id","name","icNo","role","phone","email","bank","accountNo","address","updatedAt"]);
+      upsertById(s, body.staff);
+    } else if (body.action === "deleteStaff") {
+      const s = getOrCreateSheet(ss, "Data_Staff", ["id","name","icNo","role","phone","email","bank","accountNo","address","updatedAt"]);
+      deleteById(s, body.id);
+    } else if (body.action === "upsertPayroll") {
+      const s = getOrCreateSheet(ss, "Rekod_Gaji", ["id","staffId","staffName","entryType","recordDate","dueAmount","paidAmount","notes","updatedAt"]);
+      upsertById(s, body.payroll);
+    } else if (body.action === "deletePayroll") {
+      const s = getOrCreateSheet(ss, "Rekod_Gaji", ["id","staffId","staffName","entryType","recordDate","dueAmount","paidAmount","notes","updatedAt"]);
+      deleteById(s, body.id);
+    } else if (body.action === "sendPasswordEmail") {
+      const targetEmail = String(body.email || notifyEmail || "escodenterprise@gmail.com").trim();
+      const newPwd = String(body.newPassword || "").trim();
+      const subject = "ESCOD ENTERPRISE - Notifikasi Pertukaran Password Admin";
+      const message =
+        "Salam sejahtera,\\n\\n" +
+        "Password Mode Admin bagi aplikasi ESCOD ENTERPRISE telah berjaya ditukar.\\n" +
+        "Password baharu anda adalah: " + newPwd + "\\n\\n" +
+        "Masa pertukaran: " + new Date().toLocaleString("ms-MY") + "\\n" +
+        "Sila simpan rekod ini dengan selamat.";
+      MailApp.sendEmail(targetEmail, subject, message);
+    }
+    return jsonResponse({ ok: true });
+  } catch (err) {
+    return jsonResponse({ ok: false, error: String(err && err.message ? err.message : err) });
+  }
+}`;
+
+  const MONTH_NAMES = {
+    "01": "Januari", "02": "Februari", "03": "Mac", "04": "April",
+    "05": "Mei", "06": "Jun", "07": "Julai", "08": "Ogos",
+    "09": "September", "10": "Oktober", "11": "November", "12": "Disember"
+  };
+
+  function todayStr(addDays) {
+    const d = new Date();
+    if (addDays) d.setDate(d.getDate() + addDays);
+    return d.toISOString().slice(0, 10);
+  }
+  function addMonthsStr(months) {
+    const d = new Date();
+    d.setMonth(d.getMonth() + Number(months || 0));
+    return d.toISOString().slice(0, 10);
+  }
+  function makeDefaultItems() {
+    return Array.from({ length: 5 }, () => ({ desc: "", qty: 1, price: 0 }));
+  }
+  function getDocPrefix(docType) {
+    if (docType === "WORK_SCHEDULE") return "JAD-";
+    if (docType === "QUOTATION") return "QT-";
+    return "INV-";
+  }
+  function generateDocNumber(docType) {
+    const prefix = getDocPrefix(docType || "INVOICE");
+    const year = new Date().getFullYear();
+    const nextSeq = String((state && Array.isArray(state.invoices) ? state.invoices.length : 0) + 1).padStart(3, "0");
+    return `${prefix}${year}-${nextSeq}`;
+  }
+  function syncDocNumberForNewForm(docType) {
+    const idEl = $("doc-id");
+    const numEl = $("doc-number");
+    if (!numEl) return;
+    const isNewDoc = !idEl || !idEl.value.trim();
+    const currentVal = numEl.value.trim();
+    const isAutoGenerated = !currentVal || /^(INV|QT|JAD)-\d{4}-\d+$/i.test(currentVal);
+    if (isNewDoc && isAutoGenerated) {
+      numEl.value = generateDocNumber(docType);
+    }
+  }
+
+  const defaultState = {
+    profile: {
+      name: "ESCOD ENTERPRISE",
+      ssm: "Berdaftar 2011 (Pembaharuan 2016) | Solar, EV Charger, SPD, Pendawaian & Alat Ganti",
+      phone: "60124765978",
+      email: "escodenterprise@gmail.com",
+      address: "No. 211, Kampung Jaya, Kuala Slim, 35800 Slim River, Perak",
+      bank: ""
+    },
+    customLogo: "",
+    sendFormat: "TEXT",
+    settings: {
+      webAppUrl: "",
+      adminPassword: DEFAULT_TEMP_ADMIN_PASSWORD
+    },
+    clients: [
+      {
+        id: "CLI-1001",
+        companyName: "Ladang Kelapa Sawit Kuala Slim",
+        phone: "0124765978",
+        email: "escodenterprise@gmail.com",
+        address: "Kuala Slim, 35800 Slim River, Perak",
+        serviceType: "Pendawaian Elektrik & Pemasangan SPD",
+        remarks: "Pemeriksaan kotak agihan & perlindungan kilat SPD."
+      }
+    ],
+    invoices: [
+      {
+        id: "INV-1001",
+        docType: "INVOICE",
+        docNumber: "INV-2026-001",
+        clientId: "CLI-1001",
+        clientName: "Ladang Kelapa Sawit Kuala Slim",
+        clientPhone: "0124765978",
+        clientEmail: "escodenterprise@gmail.com",
+        clientAddress: "Kuala Slim, 35800 Slim River, Perak",
+        projectTitle: "Kerja Pendawaian & Pemasangan SPD",
+        issueDate: todayStr(0),
+        dueDate: todayStr(14),
+        workTime: "9.00 pagi - 5.00 petang",
+        warrantyDate: addMonthsStr(6),
+        nextServiceDate: addMonthsStr(6),
+        status: "Unpaid",
+        paidAmount: 0,
+        notes: "Terima kasih atas sokongan anda kepada ESCOD ENTERPRISE.",
+        items: [
+          { desc: "Pemasangan Surge Protective Device (SPD)", qty: 1, price: 380 },
+          { desc: "Pemeriksaan Pendawaian & Pembumian", qty: 1, price: 150 },
+          { desc: "", qty: 1, price: 0 },
+          { desc: "", qty: 1, price: 0 },
+          { desc: "", qty: 1, price: 0 }
+        ]
+      }
+    ],
+    staff: [
+      {
+        id: "STF-1001",
+        name: "Ahmad Zairi Bin Razak",
+        icNo: "900101-08-1234",
+        role: "Juruteknik Elektrik",
+        phone: "0123456789",
+        email: "ahmad.zairi@escod.my",
+        bank: "Maybank",
+        accountNo: "158012345678",
+        address: "Kampung Jaya, Kuala Slim, 35800 Slim River, Perak",
+        photo: ""
+      }
+    ],
+    payroll: [
+      {
+        id: "PAY-1001",
+        staffId: "STF-1001",
+        staffName: "Ahmad Zairi Bin Razak",
+        entryType: "Gaji & Bayaran",
+        recordDate: "2026-10-31",
+        dueAmount: 2400,
+        paidAmount: 2400,
+        notes: "Gaji penuh bulan Oktober 2026",
+        updatedAt: "2026-10-31T10:00:00.000Z"
+      },
+      {
+        id: "PAY-1002",
+        staffId: "STF-1001",
+        staffName: "Ahmad Zairi Bin Razak",
+        entryType: "Gaji & Bayaran",
+        recordDate: "2026-11-26",
+        dueAmount: 2500,
+        paidAmount: 1800,
+        notes: "Gaji November 2026 & pendahuluan",
+        updatedAt: "2026-11-26T10:00:00.000Z"
+      }
+    ],
+    selectedClientId: "CLI-1001",
+    selectedPayrollStaffId: "STF-1001",
+    selectedViewStaffId: "",
+    itemsCollapsed: false
+  };
+
+  let state = loadState();
+  let currentItems = makeDefaultItems();
+  let draftStaffPhoto = "";
+  let activeAppMode = "STAFF";
+  let sessionAdminToken = "";
+  let adminAuthenticated = false;
+  let matchedStaffRecords = [];
+  let matchedPayrollRecords = [];
+  let dispatchContext = {
+    channel: "WHATSAPP",
+    format: state.sendFormat || "TEXT",
+    docData: null
+  };
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return JSON.parse(JSON.stringify(defaultState));
+      const parsed = JSON.parse(raw);
+      return {
+        ...JSON.parse(JSON.stringify(defaultState)),
+        ...parsed,
+        sendFormat: (parsed.sendFormat === "PDF" || parsed.sendFormat === "TEXT") ? parsed.sendFormat : "TEXT",
+        profile: { ...defaultState.profile, ...(parsed.profile || {}) },
+        settings: {
+          webAppUrl: (parsed.settings && parsed.settings.webAppUrl) || "",
+          adminPassword: (parsed.settings && parsed.settings.adminPassword) || DEFAULT_TEMP_ADMIN_PASSWORD
+        }
+      };
+    } catch (e) {
+      return JSON.parse(JSON.stringify(defaultState));
+    }
+  }
+  function saveState() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch (e) {
+      showToast("Ruang simpanan pelayar penuh.", "err");
+    }
+  }
+  function $(id) { return document.getElementById(id); }
+  function showToast(msg, type) {
+    const wrap = $("toast-wrap");
+    if (!wrap) return;
+    const el = document.createElement("div");
+    el.className = "toast " + (type || "");
+    el.textContent = msg;
+    wrap.appendChild(el);
+    setTimeout(() => { if (el.parentNode) el.parentNode.removeChild(el); }, 3200);
+  }
+  function fmtRM(v) { return "RM " + (Number(v) || 0).toFixed(2); }
+  function normPhone(p) {
+    const d = String(p || "").replace(/\D/g, "");
+    if (d.startsWith("60")) return d.slice(2);
+    if (d.startsWith("0")) return d.slice(1);
+    return d;
+  }
+  function formatWhatsAppNumber(rawPhone) {
+    const digits = String(rawPhone || "").replace(/\D/g, "");
+    if (!digits) return "";
+    if (digits.startsWith("60")) return digits;
+    if (digits.startsWith("0")) return "6" + digits;
+    return "60" + digits;
+  }
+  function normName(v) {
+    return String(v || "").toLowerCase().replace(/\s+/g, " ").trim();
+  }
+  function normIc(v) {
+    return String(v || "").replace(/\D/g, "").trim();
+  }
+  function escHtml(s) {
+    return String(s || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+  function maskSensitive(val) {
+    return String(val || "").trim() ? "***" : "-";
+  }
+  function copyTextSafe(text, successMsg) {
+    const val = String(text || "");
+    if (!val) {
+      showToast("Tiada teks untuk disalin.", "err");
+      return;
+    }
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(val).then(() => {
+          if (successMsg) showToast(successMsg, "ok");
+        }).catch(() => fallbackCopyPlain(val, successMsg));
+      } else {
+        fallbackCopyPlain(val, successMsg);
+      }
+    } catch (e) {
+      fallbackCopyPlain(val, successMsg);
+    }
+  }
+  function fallbackCopyPlain(text, successMsg) {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try {
+      document.execCommand("copy");
+      if (successMsg) showToast(successMsg, "ok");
+    } catch (e) {
+      showToast("Gagal menyalin teks secara automatik.", "err");
+    }
+    document.body.removeChild(ta);
+  }
+  function applySendFormatUI() {
+    const fmt = (state.sendFormat === "PDF") ? "PDF" : "TEXT";
+    const sel = $("doc-send-format");
+    if (sel && sel.value !== fmt) sel.value = fmt;
+    const btnText = $("fmt-btn-text");
+    const btnPdf = $("fmt-btn-pdf");
+    if (btnText) btnText.classList.toggle("active", fmt === "TEXT");
+    if (btnPdf) btnPdf.classList.toggle("active", fmt === "PDF");
+    const helper = $("pdf-format-helper-banner");
+    if (helper) helper.style.display = fmt === "PDF" ? "block" : "none";
+  }
+  function setSendFormat(fmt) {
+    state.sendFormat = (fmt === "PDF") ? "PDF" : "TEXT";
+    saveState();
+    applySendFormatUI();
+    if ($("dispatch-modal") && $("dispatch-modal").classList.contains("open")) {
+      dispatchContext.format = state.sendFormat;
+      renderDispatchModal();
+    }
+  }
+
+  // =========================================================================
+  // PENGESAHAN ADMIN & MOD PAPARAN
+  // =========================================================================
+  function openAdminAuthModal() {
+    $("admin-modal-token").value = sessionAdminToken || "";
+    $("admin-modal-password").value = "";
+    $("admin-modal-err").style.display = "none";
+    $("admin-auth-modal").classList.add("open");
+    setTimeout(() => $("admin-modal-token").focus(), 40);
+  }
+  function closeAdminAuthModal() {
+    $("admin-auth-modal").classList.remove("open");
+    $("admin-modal-err").style.display = "none";
+  }
+  function confirmAdminAuth() {
+    const tok = ($("admin-modal-token").value || "").trim();
+    const pwd = ($("admin-modal-password").value || "").trim();
+    const expectedPwd = String((state.settings && state.settings.adminPassword) || DEFAULT_TEMP_ADMIN_PASSWORD).trim();
+    if (!tok) {
+      $("admin-modal-err").textContent = "Sila masukkan Token Keselamatan Admin.";
+      $("admin-modal-err").style.display = "block";
+      return;
+    }
+    if (!pwd || pwd !== expectedPwd) {
+      $("admin-modal-err").textContent = "Password Admin tidak sah.";
+      $("admin-modal-err").style.display = "block";
+      return;
+    }
+    sessionAdminToken = tok;
+    adminAuthenticated = true;
+    activeAppMode = "ADMIN";
+    closeAdminAuthModal();
+    applyAppModeUI();
+    showToast("Mod Admin dibuka.", "ok");
+  }
+  function applyAppModeUI() {
+    const isAdmin = activeAppMode === "ADMIN" && adminAuthenticated;
+    const pill = $("active-mode-pill");
+    if (pill) {
+      pill.textContent = isAdmin ? "MOD KEDUA: ADMIN" : "MOD UTAMA: SEMAK GAJI";
+      pill.className = "mode-pill " + (isAdmin ? "admin-mode" : "staff-mode");
+    }
+    $("view-semak-gaji").style.display = isAdmin ? "none" : "block";
+    $("view-admin").style.display = isAdmin ? "block" : "none";
+    $("admin-header-tools").style.display = isAdmin ? "inline-flex" : "none";
+    $("admin-bottom-nav").style.display = isAdmin ? "flex" : "none";
+    if (!isAdmin) closeDrawer();
+    renderStaffCheckView();
+    if (isAdmin) {
+      updateTotalsAndPreview();
+      renderDrawerPanels();
+    }
+  }
+
+  // =========================================================================
+  // MOD 1: SEMAK GAJI STAF
+  // =========================================================================
+  async function verifyStaffNameAndIc() {
+    const rawName = ($("staff-lookup-name") && $("staff-lookup-name").value || "").trim();
+    const rawIc = ($("staff-lookup-ic") && $("staff-lookup-ic").value || "").trim();
+    const nameQ = normName(rawName);
+    const icQ = normIc(rawIc);
+    const errEl = $("staff-lookup-err");
+    if (!nameQ || !icQ) {
+      if (errEl) {
+        errEl.textContent = "Sila masukkan Nama (sebahagian atau penuh) dan No. IC staf.";
+        errEl.style.display = "block";
+      }
+      return;
+    }
+    const btn = $("btn-verify-staff");
+    if (btn) btn.disabled = true;
+    let remoteStaff = [];
+    let remotePayroll = [];
+    const url = (state.settings && state.settings.webAppUrl || "").trim();
+    if (url) {
+      try {
+        const sep = url.includes("?") ? "&" : "?";
+        const queryUrl = `${url}${sep}action=lookupPayroll&name=${encodeURIComponent(rawName)}&ic=${encodeURIComponent(rawIc)}`;
+        const res = await fetch(queryUrl);
+        const data = await res.json();
+        if (data && data.ok && Array.isArray(data.staff)) {
+          remoteStaff = data.staff.map(st => ({
+            ...st,
+            icNo: st.icNo || "***",
+            accountNo: st.accountNo || "***",
+            address: st.address || "***"
+          }));
+          remotePayroll = Array.isArray(data.payroll) ? data.payroll : [];
+        }
+      } catch (e) {}
+    }
+    if (btn) btn.disabled = false;
+    const localMatches = state.staff.filter(s => {
+      const sName = normName(s.name);
+      const sIc = normIc(s.icNo);
+      return sName.indexOf(nameQ) !== -1 && sIc !== "" && sIc === icQ;
+    });
+    const combinedStaffMap = new Map();
+    remoteStaff.forEach(s => combinedStaffMap.set(String(s.id || s.name), s));
+    localMatches.forEach(s => {
+      const key = String(s.id || s.name);
+      if (!combinedStaffMap.has(key)) combinedStaffMap.set(key, s);
+    });
+    const matches = Array.from(combinedStaffMap.values());
+    if (matches.length === 0) {
+      matchedStaffRecords = [];
+      matchedPayrollRecords = [];
+      state.selectedViewStaffId = "";
+      if (errEl) {
+        errEl.textContent = "Padanan nama dan No. IC tidak ditemui.";
+        errEl.style.display = "block";
+      }
+      renderStaffCheckView();
+      return;
+    }
+    const matchIds = matches.map(m => String(m.id || "").trim());
+    const matchNames = matches.map(m => normName(m.name));
+    const localPay = state.payroll.filter(p => {
+      const pId = String(p.staffId || "").trim();
+      const pName = normName(p.staffName);
+      return (pId && matchIds.indexOf(pId) !== -1) || (pName && matchNames.indexOf(pName) !== -1);
+    });
+    const combinedPayMap = new Map();
+    remotePayroll.forEach(p => combinedPayMap.set(String(p.id || JSON.stringify(p)), p));
+    localPay.forEach(p => {
+      const key = String(p.id || JSON.stringify(p));
+      if (!combinedPayMap.has(key)) combinedPayMap.set(key, p);
+    });
+    if (errEl) errEl.style.display = "none";
+    matchedStaffRecords = matches;
+    matchedPayrollRecords = Array.from(combinedPayMap.values());
+    state.selectedViewStaffId = matches[0].id;
+    renderStaffCheckView();
+    showToast("Rekod gaji staf ditemui.", "ok");
+  }
+  function clearStaffLookup() {
+    matchedStaffRecords = [];
+    matchedPayrollRecords = [];
+    state.selectedViewStaffId = "";
+    if ($("staff-lookup-name")) $("staff-lookup-name").value = "";
+    if ($("staff-lookup-ic")) $("staff-lookup-ic").value = "";
+    if ($("staff-lookup-err")) $("staff-lookup-err").style.display = "none";
+    renderStaffCheckView();
+  }
+  function extractYearMonth(dateVal) {
+    const raw = String(dateVal || "").trim();
+    const m = raw.match(/^(\d{4})-(\d{2})/);
+    if (m) return { year: m[1], month: m[2] };
+    const d = new Date(raw);
+    if (!isNaN(d.getTime())) {
+      return {
+        year: String(d.getFullYear()),
+        month: String(d.getMonth() + 1).padStart(2, "0")
+      };
+    }
+    return { year: "", month: "" };
+  }
+  function renderStaffCheckView() {
+    const resultsBox = $("staff-matched-results");
+    if (matchedStaffRecords.length === 0) {
+      if (resultsBox) resultsBox.style.display = "none";
+      return;
+    }
+    if (resultsBox) resultsBox.style.display = "block";
+    const sel = $("view-staff-select");
+    if (sel) {
+      const chosen = matchedStaffRecords.some(s => s.id === state.selectedViewStaffId)
+        ? state.selectedViewStaffId
+        : matchedStaffRecords[0].id;
+      state.selectedViewStaffId = chosen;
+      sel.innerHTML = matchedStaffRecords.map(s => `<option value="${escHtml(s.id)}">${escHtml(s.name)}</option>`).join("");
+      sel.value = chosen;
+    }
+    const currentStaff = matchedStaffRecords.find(s => s.id === state.selectedViewStaffId) || matchedStaffRecords[0];
+    const currentStaffId = String(currentStaff.id || "").trim();
+    const currentStaffName = normName(currentStaff.name);
+    const allStaffRows = matchedPayrollRecords.filter(p =>
+      String(p.staffId || "").trim() === currentStaffId || normName(p.staffName) === currentStaffName
+    );
+    const yearSel = $("view-payroll-year");
+    const currentYear = String(new Date().getFullYear());
+    const yearsSet = new Set([currentYear]);
+    allStaffRows.forEach(r => {
+      const ym = extractYearMonth(r.recordDate);
+      if (ym.year) yearsSet.add(ym.year);
+    });
+    const sortedYears = Array.from(yearsSet).sort((a, b) => b.localeCompare(a));
+    if (yearSel) {
+      const prevYear = yearSel.value || "ALL";
+      yearSel.innerHTML = `<option value="ALL">Semua Tahun</option>` +
+        sortedYears.map(y => `<option value="${escHtml(y)}">${escHtml(y)}</option>`).join("");
+      yearSel.value = (prevYear === "ALL" || sortedYears.includes(prevYear)) ? prevYear : "ALL";
+    }
+    const filterYear = (yearSel && yearSel.value) || "ALL";
+    const filterMonth = ($("view-payroll-month") && $("view-payroll-month").value) || "ALL";
+    const filterType = ($("view-payroll-filter") && $("view-payroll-filter").value) || "ALL";
+    const periodBadge = $("view-period-badge");
+    if (periodBadge) {
+      const yText = filterYear === "ALL" ? "Semua Tahun" : "Tahun " + filterYear;
+      const mText = filterMonth === "ALL" ? "Semua Bulan" : "Bulan " + (MONTH_NAMES[filterMonth] || filterMonth);
+      periodBadge.textContent = `Tempoh Semakan: ${yText} | ${mText}`;
+    }
+    const profBox = $("view-staff-profile");
+    if (profBox) {
+      profBox.innerHTML = `
+        ${currentStaff.photo
+          ? `<img src="${currentStaff.photo}" alt="Staf" class="staff-avatar">`
+          : `<div class="staff-avatar" style="display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px;">${escHtml((currentStaff.name || "S").charAt(0))}</div>`}
+        <div style="flex:1 1 240px;">
+          <div style="font-size:15px;font-weight:800;color:#0f172a;">${escHtml(currentStaff.name)}</div>
+          <div style="font-size:12px;color:#0369a1;font-weight:600;">${escHtml(currentStaff.role || "Staf ESCOD ENTERPRISE")}</div>
+          <div style="font-size:12px;color:#475569;margin-top:4px;">
+            No. IC: <span class="masked-val">${maskSensitive(currentStaff.icNo)}</span> &bull;
+            No. Akaun Bank: <span class="masked-val">${maskSensitive(currentStaff.accountNo)}</span> (${escHtml(currentStaff.bank || "-")}) &bull;
+            Alamat: <span class="masked-val">${maskSensitive(currentStaff.address)}</span>
+          </div>
+        </div>
+      `;
+    }
+    const filteredRows = allStaffRows.filter(r => {
+      const ym = extractYearMonth(r.recordDate);
+      if (filterYear !== "ALL" && ym.year !== filterYear) return false;
+      if (filterMonth !== "ALL" && ym.month !== filterMonth) return false;
+      if (filterType !== "ALL" && String(r.entryType || "") !== filterType) return false;
+      return true;
+    });
+    const totalEarned = filteredRows.reduce((sum, r) => sum + (Number(r.dueAmount) || 0), 0);
+    const totalPaid = filteredRows.reduce((sum, r) => sum + (Number(r.paidAmount) || 0), 0);
+    const diff = totalEarned - totalPaid;
+    const arrears = diff > 0 ? diff : 0;
+    const loan = diff < 0 ? Math.abs(diff) : 0;
+    if ($("view-sum-earned")) $("view-sum-earned").textContent = fmtRM(totalEarned);
+    if ($("view-sum-paid")) $("view-sum-paid").textContent = fmtRM(totalPaid);
+    if ($("view-sum-arrears")) $("view-sum-arrears").textContent = fmtRM(arrears);
+    if ($("view-sum-loan")) $("view-sum-loan").textContent = fmtRM(loan);
+    const tbody = $("view-payroll-tbody");
+    if (!tbody) return;
+    if (filteredRows.length === 0) {
+      tbody.innerHTML = `<tr><td colspan="5" style="text-align:center;color:#64748b;">Tiada rekod gaji ditemui untuk tempoh atau penapis yang dipilih.</td></tr>`;
+      return;
+    }
+    tbody.innerHTML = filteredRows.map(r => `
+      <tr>
+        <td>${escHtml(r.recordDate || "-")}</td>
+        <td><strong>${escHtml(r.entryType || "-")}</strong></td>
+        <td>${escHtml(r.notes || "-")}</td>
+        <td class="num">${fmtRM(r.dueAmount)}</td>
+        <td class="num" style="color:#059669;font-weight:700;">${fmtRM(r.paidAmount)}</td>
+      </tr>
+    `).join("");
+  }
+
+  // =========================================================================
+  // LOGO & UTILITI GAMBAR
+  // =========================================================================
+  function renderLogos() {
+    const html = state.customLogo
+      ? `<img src="${state.customLogo}" alt="Logo ESCOD ENTERPRISE">`
+      : OFFICIAL_SVG_LOGO;
+    if ($("header-logo-slot")) $("header-logo-slot").innerHTML = html;
+    if ($("preview-logo-slot")) $("preview-logo-slot").innerHTML = html;
+  }
+  function compressImage(file, maxDim, cb) {
+    const reader = new FileReader();
+    reader.onload = function (ev) {
+      const img = new Image();
+      img.onload = function () {
+        const ratio = Math.min(1, maxDim / Math.max(img.width, img.height));
+        const w = Math.max(1, Math.round(img.width * ratio));
+        const h = Math.max(1, Math.round(img.height * ratio));
+        const c = document.createElement("canvas");
+        c.width = w;
+        c.height = h;
+        const ctx = c.getContext("2d");
+        ctx.drawImage(img, 0, 0, w, h);
+        cb(c.toDataURL("image/png", 0.88));
+      };
+      img.src = ev.target.result;
+    };
+    reader.readAsDataURL(file);
+  }
+
+  // =========================================================================
+  // LACI MENU ADMIN & DOKUMEN (INVOICE / QUOTATION / JADUAL TUGASAN)
+  // =========================================================================
+  function openDrawer(name) {
+    const titles = {
+      docs: "Rekod Invois, Sebut Harga & Jadual Tugasan",
+      clients: "Pelanggan & Sejarah Jaminan",
+      staff: "Data Staff & Rekod Gaji",
+      summary: "Ringkasan Kewangan & Jaminan",
+      profile: "Profil Perniagaan & Logo",
+      security: "Keselamatan & Tukar Password Admin",
+      sheets: "Google Sheets & Kod Code.gs"
+    };
+    $("drawer-title").textContent = titles[name] || "Menu Admin";
+    document.querySelectorAll(".drawer-panel-content").forEach(p => p.style.display = "none");
+    const target = $("panel-" + name);
+    if (target) target.style.display = "block";
+    document.querySelectorAll(".bnav-btn").forEach(b => b.classList.toggle("active", b.getAttribute("data-drawer") === name));
+    $("drawer-backdrop").classList.add("open");
+    renderDrawerPanels();
+  }
+  function closeDrawer() {
+    $("drawer-backdrop").classList.remove("open");
+  }
+  function switchStaffSubtab(sub) {
+    document.querySelectorAll(".subtab-btn").forEach(b => b.classList.toggle("active", b.getAttribute("data-staff-tab") === sub));
+    $("staff-sub-data").style.display = sub === "data" ? "block" : "none";
+    $("staff-sub-payroll").style.display = sub === "payroll" ? "block" : "none";
+    if (sub === "payroll") {
+      populateStaffDropdown();
+      renderPayrollSection();
+    }
+  }
+  function isScheduleMode() {
+    return $("doc-type").value === "WORK_SCHEDULE";
+  }
+  function applyDocModeUI() {
+    const mode = $("doc-type").value;
+    const sched = mode === "WORK_SCHEDULE";
+    document.querySelectorAll(".mode-btn").forEach(b => {
+      b.classList.toggle("active", b.getAttribute("data-mode") === mode);
+    });
+    document.querySelectorAll(".rm-only").forEach(el => {
+      el.style.display = sched ? "none" : "";
+    });
+    document.querySelectorAll(".schedule-only").forEach(el => {
+      el.style.display = sched ? "" : "none";
+    });
+    $("lbl-issue-date").textContent = sched ? "Tarikh Mula Tugasan" : "Tarikh Terbitan";
+    $("lbl-due-date").textContent = sched ? "Tarikh Jangka Siap" : "Tarikh Tamat / Jangka Siap";
+    $("items-section-heading").textContent = sched ? "Senarai Jadual Tugasan / Aktiviti Kerja" : "Senarai Item Kerja / Alat Ganti";
+    $("th-item-desc").textContent = sched ? "Tugasan / Aktiviti Kerja" : "Keterangan Kerja / Item";
+    $("th-item-qty").textContent = sched ? "Anggaran Jam / Hari" : "Kuantiti";
+    $("prev-th-desc").textContent = sched ? "Tugasan / Aktiviti" : "Keterangan";
+    $("prev-th-qty").textContent = sched ? "Tempoh / Kuantiti" : "Kuantiti";
+    renderItemRows();
+    updateTotalsAndPreview();
+  }
+  function renderItemRows() {
+    const tbody = $("items-tbody");
+    const sched = isScheduleMode();
+    $("item-count-label").textContent = `(${currentItems.length} / 10 baris)`;
+    $("btn-toggle-items").textContent = state.itemsCollapsed ? "Buka Senarai" : "Tutup Senarai";
+    $("items-collapse-wrap").style.display = state.itemsCollapsed ? "none" : "block";
+    tbody.innerHTML = currentItems.map((item, idx) => {
+      const sub = (Number(item.qty) || 0) * (Number(item.price) || 0);
+      return `
+        <tr>
+          <td>${idx + 1}</td>
+          <td><input type="text" class="item-input" data-item-idx="${idx}" data-item-field="desc" value="${escHtml(item.desc)}" placeholder="${sched ? "Aktiviti / lokasi tugasan..." : "Keterangan kerja / alat ganti..."}"></td>
+          <td><input type="number" class="item-input" step="0.01" min="0" data-item-idx="${idx}" data-item-field="qty" value="${item.qty}"></td>
+          <td class="rm-only" style="${sched ? "display:none;" : ""}"><input type="number" class="item-input" step="0.01" min="0" data-item-idx="${idx}" data-item-field="price" value="${item.price}"></td>
+          <td class="rm-only num" id="item-total-${idx}" style="${sched ? "display:none;" : ""}"><strong>${sub.toFixed(2)}</strong></td>
+          <td><button type="button" class="btn-danger btn-sm" data-action="remove-item" data-idx="${idx}">X</button></td>
+        </tr>
+      `;
+    }).join("");
+  }
+  function calcTotal() {
+    return currentItems.reduce((sum, it) => sum + ((Number(it.qty) || 0) * (Number(it.price) || 0)), 0);
+  }
+  function resolveCustomerContact() {
+    const rawPhone = ($("doc-client-phone") && $("doc-client-phone").value || "").trim();
+    let email = ($("doc-client-email") && $("doc-client-email").value || "").trim();
+    const selClientId = ($("doc-client-select") && $("doc-client-select").value) || "";
+    const clientNameLow = ($("doc-client-name") && $("doc-client-name").value || "").trim().toLowerCase();
+    if (!email) {
+      const matchedClient = state.clients.find(c =>
+        (selClientId && c.id === selClientId) ||
+        (clientNameLow && String(c.companyName || "").trim().toLowerCase() === clientNameLow) ||
+        (rawPhone && normPhone(c.phone) === normPhone(rawPhone))
+      );
+      if (matchedClient && matchedClient.email) email = matchedClient.email.trim();
+    }
+    return {
+      rawPhone,
+      waPhone: formatWhatsAppNumber(rawPhone),
+      email
+    };
+  }
+  function updateTargetBadges() {
+    const { waPhone, email } = resolveCustomerContact();
+    const waBadge = $("target-wa-badge");
+    const emBadge = $("target-email-badge");
+    if (waBadge) {
+      if (waPhone) {
+        waBadge.textContent = `WhatsApp: +${waPhone}`;
+        waBadge.classList.remove("missing");
+      } else {
+        waBadge.textContent = "WhatsApp: Tiada No. Tel";
+        waBadge.classList.add("missing");
+      }
+    }
+    if (emBadge) {
+      if (email) {
+        emBadge.textContent = `Email: ${email}`;
+        emBadge.classList.remove("missing");
+      } else {
+        emBadge.textContent = "Email: Tiada Email";
+        emBadge.classList.add("missing");
+      }
+    }
+  }
+  function updateTotalsAndPreview() {
+    const sched = isScheduleMode();
+    const total = calcTotal();
+    const paid = Number($("doc-paid-amount").value) || 0;
+    const balance = Math.max(0, total - paid);
+    if ($("form-grand-total")) $("form-grand-total").textContent = fmtRM(total);
+    if ($("form-balance-due")) $("form-balance-due").textContent = fmtRM(balance);
+    const p = state.profile;
+    $("header-company-title").textContent = p.name || "ESCOD ENTERPRISE";
+    $("prev-comp-name").textContent = p.name || "ESCOD ENTERPRISE";
+    $("prev-comp-ssm").textContent = p.ssm || "";
+    $("prev-comp-addr").textContent = p.address || "";
+    $("prev-comp-contact").textContent = [p.phone ? "Tel/WhatsApp: " + p.phone : "", p.email ? "Email: " + p.email : ""].filter(Boolean).join(" | ");
+    const docType = $("doc-type").value;
+    $("prev-doc-type").textContent = docType === "WORK_SCHEDULE" ? "JADUAL TUGASAN" : docType;
+    $("prev-doc-num").textContent = $("doc-number").value || "-";
+    $("prev-line-issue").innerHTML = (sched ? "Tarikh Mula: " : "Tarikh: ") + `<span>${escHtml($("doc-issue-date").value || "-")}</span>`;
+    $("prev-line-due").innerHTML = (sched ? "Jangka Siap: " : "Tamat / Siap: ") + `<span>${escHtml($("doc-due-date").value || "-")}</span>`;
+    const timeLine = $("prev-line-time");
+    if (sched && $("doc-work-time") && $("doc-work-time").value.trim()) {
+      timeLine.style.display = "block";
+      $("prev-work-time").textContent = $("doc-work-time").value.trim();
+    } else {
+      timeLine.style.display = "none";
+    }
+    const st = $("doc-status").value;
+    const pill = $("prev-status-pill");
+    if (pill) {
+      pill.textContent = st;
+      pill.className = "pill " + (st === "Paid" ? "pill-paid" : st === "Partial" ? "pill-partial" : st === "Draft" ? "pill-draft" : "pill-unpaid");
+    }
+    $("prev-client-name").textContent = $("doc-client-name").value || "-";
+    $("prev-client-phone").textContent = $("doc-client-phone").value ? "Tel / WhatsApp: " + $("doc-client-phone").value : "";
+    const emailVal = ($("doc-client-email") && $("doc-client-email").value.trim()) || "";
+    if ($("prev-client-email")) {
+      $("prev-client-email").textContent = emailVal ? "Email: " + emailVal : "";
+    }
+    $("prev-client-address").textContent = $("doc-client-address").value ? "Alamat: " + $("doc-client-address").value : "";
+    const projTitle = sched
+      ? (($("doc-project-title-sched") && $("doc-project-title-sched").value) || $("doc-project-title").value)
+      : $("doc-project-title").value;
+    $("prev-project-title").textContent = projTitle || "-";
+    if ($("prev-warranty-date")) $("prev-warranty-date").textContent = ($("doc-warranty-date") && $("doc-warranty-date").value) || "-";
+    if ($("prev-next-service-date")) $("prev-next-service-date").textContent = ($("doc-next-service-date") && $("doc-next-service-date").value) || "-";
+    const activeItems = currentItems.filter(it => String(it.desc || "").trim() !== "" || (!sched && (Number(it.price) || 0) > 0));
+    const prevTbody = $("prev-items-tbody");
+    if (activeItems.length === 0) {
+      prevTbody.innerHTML = `<tr><td colspan="${sched ? 3 : 5}" style="text-align:center;color:#64748b;">Tiada rekod disenaraikan.</td></tr>`;
+    } else {
+      prevTbody.innerHTML = activeItems.map((it, i) => {
+        const sub = (Number(it.qty) || 0) * (Number(it.price) || 0);
+        return `
+          <tr>
+            <td>${i + 1}</td>
+            <td>${escHtml(it.desc || "-")}</td>
+            <td class="num">${Number(it.qty) || 0}</td>
+            <td class="rm-only num" style="${sched ? "display:none;" : ""}">${(Number(it.price) || 0).toFixed(2)}</td>
+            <td class="rm-only num" style="${sched ? "display:none;" : ""}"><strong>${sub.toFixed(2)}</strong></td>
+          </tr>
+        `;
+      }).join("");
+    }
+    $("prev-notes").textContent = $("doc-notes").value || "-";
+    if ($("prev-bank")) $("prev-bank").textContent = p.bank ? "Bank: " + p.bank : "";
+    if ($("prev-grand-total")) $("prev-grand-total").textContent = fmtRM(total);
+    if ($("prev-paid")) $("prev-paid").textContent = fmtRM(paid);
+    if ($("prev-balance")) $("prev-balance").textContent = fmtRM(balance);
+    updateTargetBadges();
+  }
+  function populateClientDropdown() {
+    const sel = $("doc-client-select");
+    if (!sel) return;
+    const prev = sel.value;
+    sel.innerHTML = `<option value="">-- Panggil daripada semua pelanggan (${state.clients.length}) --</option>` +
+      state.clients.map(c => `<option value="${escHtml(c.id)}">${escHtml(c.companyName)} (${escHtml(c.phone || "-")})</option>`).join("");
+    if (prev && state.clients.some(c => c.id === prev)) sel.value = prev;
+  }
+  function loadDocToForm(doc) {
+    $("doc-id").value = doc.id || "";
+    $("doc-type").value = doc.docType || "INVOICE";
+    $("doc-number").value = doc.docNumber || "";
+    $("doc-client-select").value = doc.clientId || "";
+    $("doc-client-name").value = doc.clientName || "";
+    $("doc-client-phone").value = doc.clientPhone || "";
+    if ($("doc-client-email")) {
+      let em = doc.clientEmail || "";
+      if (!em && doc.clientId) {
+        const cli = state.clients.find(c => c.id === doc.clientId);
+        if (cli && cli.email) em = cli.email;
+      }
+      $("doc-client-email").value = em;
+    }
+    $("doc-client-address").value = doc.clientAddress || "";
+    $("doc-issue-date").value = doc.issueDate || todayStr(0);
+    $("doc-due-date").value = doc.dueDate || todayStr(14);
+    if ($("doc-work-time")) $("doc-work-time").value = doc.workTime || "";
+    if ($("doc-warranty-date")) $("doc-warranty-date").value = doc.warrantyDate || "";
+    if ($("doc-next-service-date")) $("doc-next-service-date").value = doc.nextServiceDate || "";
+    $("doc-status").value = doc.status || "Unpaid";
+    $("doc-project-title").value = doc.projectTitle || "";
+    if ($("doc-project-title-sched")) $("doc-project-title-sched").value = doc.projectTitle || "";
+    $("doc-paid-amount").value = Number(doc.paidAmount) || 0;
+    $("doc-notes").value = doc.notes || "";
+    let items = Array.isArray(doc.items) ? JSON.parse(JSON.stringify(doc.items)) : [];
+    if (items.length === 0) items = makeDefaultItems();
+    currentItems = items.slice(0, 10);
+    applyDocModeUI();
+  }
+  function resetDocForm(prefillClient, forcedType) {
+    const type = forcedType || "INVOICE";
+    const num = generateDocNumber(type);
+    loadDocToForm({
+      id: "",
+      docType: type,
+      docNumber: num,
+      clientId: prefillClient ? prefillClient.id : "",
+      clientName: prefillClient ? prefillClient.companyName : "",
+      clientPhone: prefillClient ? prefillClient.phone : "",
+      clientEmail: prefillClient ? (prefillClient.email || "") : "",
+      clientAddress: prefillClient ? (prefillClient.address || "") : "",
+      projectTitle: prefillClient ? (prefillClient.serviceType || "") : "",
+      issueDate: todayStr(0),
+      dueDate: todayStr(14),
+      workTime: "9.00 pagi - 5.00 petang",
+      warrantyDate: type === "INVOICE" ? addMonthsStr(6) : "",
+      nextServiceDate: type === "INVOICE" ? addMonthsStr(6) : "",
+      status: "Unpaid",
+      paidAmount: 0,
+      notes: type === "WORK_SCHEDULE"
+        ? "Jadual tugasan pelanggan ESCOD ENTERPRISE."
+        : "Terima kasih atas sokongan anda kepada ESCOD ENTERPRISE.",
+      items: makeDefaultItems()
+    });
+  }
+  function saveCurrentDoc() {
+    const clientName = $("doc-client-name").value.trim();
+    if (!clientName) {
+      showToast("Sila masukkan Nama Pelanggan terlebih dahulu.", "err");
+      $("doc-client-name").focus();
+      return;
+    }
+    const sched = isScheduleMode();
+    const existingId = $("doc-id").value.trim();
+    const id = existingId || ("DOC-" + Date.now());
+    const projTitle = sched
+      ? (($("doc-project-title-sched") && $("doc-project-title-sched").value.trim()) || $("doc-project-title").value.trim())
+      : $("doc-project-title").value.trim();
+    const record = {
+      id,
+      docType: $("doc-type").value,
+      docNumber: $("doc-number").value.trim() || generateDocNumber($("doc-type").value),
+      clientId: $("doc-client-select").value || "",
+      clientName,
+      clientPhone: $("doc-client-phone").value.trim(),
+      clientEmail: ($("doc-client-email") && $("doc-client-email").value.trim()) || "",
+      clientAddress: $("doc-client-address").value.trim(),
+      projectTitle: projTitle,
+      issueDate: $("doc-issue-date").value || todayStr(0),
+      dueDate: $("doc-due-date").value || todayStr(14),
+      workTime: ($("doc-work-time") && $("doc-work-time").value.trim()) || "",
+      warrantyDate: sched ? "" : (($("doc-warranty-date") && $("doc-warranty-date").value) || ""),
+      nextServiceDate: sched ? "" : (($("doc-next-service-date") && $("doc-next-service-date").value) || ""),
+      status: sched ? "Schedule" : $("doc-status").value,
+      amount: sched ? 0 : calcTotal(),
+      paidAmount: sched ? 0 : (Number($("doc-paid-amount").value) || 0),
+      notes: $("doc-notes").value.trim(),
+      items: JSON.parse(JSON.stringify(currentItems)),
+      updatedAt: new Date().toISOString()
+    };
+    const idx = state.invoices.findIndex(x => x.id === id);
+    if (idx >= 0) state.invoices[idx] = record;
+    else state.invoices.unshift(record);
+    $("doc-id").value = id;
+    saveState();
+    renderDrawerPanels();
+    pushToGas("upsertInvoice", { invoice: { ...record, itemsJson: JSON.stringify(record.items) } });
+    showToast("Rekod " + record.docNumber + " disimpan!", "ok");
+  }
+
+  // =========================================================================
+  // PENGURUSAN PELANGGAN
+  // =========================================================================
+  function saveClient() {
+    const companyName = $("cli-company").value.trim();
+    const phone = $("cli-phone").value.trim();
+    if (!companyName || !phone) {
+      showToast("Sila isi Nama Pelanggan dan No. Telefon.", "err");
+      return;
+    }
+    const existingId = $("cli-id").value.trim();
+    const id = existingId || ("CLI-" + Date.now());
+    const rec = {
+      id,
+      companyName,
+      phone,
+      email: $("cli-email").value.trim(),
+      address: $("cli-address").value.trim(),
+      serviceType: $("cli-service").value.trim(),
+      remarks: $("cli-remarks").value.trim(),
+      updatedAt: new Date().toISOString()
+    };
+    const idx = state.clients.findIndex(c => c.id === id);
+    if (idx >= 0) state.clients[idx] = rec;
+    else state.clients.unshift(rec);
+    state.selectedClientId = id;
+    saveState();
+    populateClientDropdown();
+    renderClientsPanel();
+    pushToGas("upsertClient", { client: rec });
+    showToast("Maklumat pelanggan disimpan!", "ok");
+  }
+  function resetClientForm() {
+    ["cli-id","cli-company","cli-phone","cli-email","cli-address","cli-service","cli-remarks"]
+      .forEach(id => { if ($(id)) $(id).value = ""; });
+  }
+  function renderClientsPanel() {
+    const box = $("clients-list-box");
+    if (!box) return;
+    const rawQ = ($("client-search-input") && $("client-search-input").value || "").trim();
+    const qLow = rawQ.toLowerCase();
+    const qDig = normPhone(rawQ);
+    const list = state.clients.filter(c => {
+      if (!rawQ) return true;
+      const byText = [c.companyName, c.email, c.address, c.serviceType, c.remarks].some(v => String(v || "").toLowerCase().includes(qLow));
+      const byPhone = String(c.phone || "").toLowerCase().includes(qLow) || (qDig.length >= 3 && normPhone(c.phone).includes(qDig));
+      return byText || byPhone;
+    });
+    if (list.length === 0) {
+      box.innerHTML = `<p style="font-size:13px;color:#64748b;">Tiada pelanggan ditemui.</p>`;
+    } else {
+      box.innerHTML = list.map(c => `
+        <div class="client-card ${state.selectedClientId === c.id ? "selected" : ""}">
+          <div><strong>${escHtml(c.companyName)}</strong></div>
+          <div style="font-size:12px;color:#475569;">Tel: ${escHtml(c.phone || "-")} ${c.email ? "| Email: " + escHtml(c.email) : ""}</div>
+          ${c.address ? `<div style="font-size:12px;color:#475569;">Alamat: ${escHtml(c.address)}</div>` : ""}
+          ${c.serviceType ? `<div style="font-size:12px;color:#0369a1;">Skop: ${escHtml(c.serviceType)}</div>` : ""}
+          <div class="client-card-actions">
+            <button type="button" class="btn-primary btn-sm" data-action="select-client-history" data-id="${c.id}">Sejarah</button>
+            <button type="button" class="btn-outline btn-sm" data-action="edit-client" data-id="${c.id}">Edit</button>
+            <button type="button" class="btn-danger btn-sm" data-action="delete-client" data-id="${c.id}">Padam</button>
+          </div>
+        </div>
+      `).join("");
+    }
+    const histBox = $("client-history-box");
+    const sub = $("history-client-sub");
+    const client = state.clients.find(c => c.id === state.selectedClientId) || state.clients[0];
+    if (!client) {
+      sub.textContent = "Tiada pelanggan dipilih.";
+      histBox.innerHTML = "";
+      return;
+    }
+    state.selectedClientId = client.id;
+    sub.textContent = `Sejarah untuk: ${client.companyName} (${client.phone || "-"})`;
+    const cPh = normPhone(client.phone);
+    const cNm = String(client.companyName || "").toLowerCase().trim();
+    const matched = state.invoices.filter(inv =>
+      (inv.clientId && inv.clientId === client.id) ||
+      (cNm && String(inv.clientName || "").toLowerCase().trim() === cNm) ||
+      (cPh.length >= 6 && normPhone(inv.clientPhone) === cPh)
+    );
+    if (matched.length === 0) {
+      histBox.innerHTML = `<p style="font-size:13px;color:#64748b;">Belum ada rekod dokumen untuk pelanggan ini.</p>`;
+    } else {
+      histBox.innerHTML = `
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>No. Dok</th>
+                <th>Jenis</th>
+                <th>Tarikh</th>
+                <th>Jaminan / Semakan</th>
+                <th>Tindakan</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${matched.map(inv => `
+                <tr>
+                  <td><strong>${escHtml(inv.docNumber)}</strong></td>
+                  <td>${escHtml(inv.docType)}</td>
+                  <td>${escHtml(inv.issueDate || "-")}</td>
+                  <td style="font-size:11px;">
+                    ${inv.warrantyDate ? "Jaminan: " + escHtml(inv.warrantyDate) + "<br>" : ""}
+                    ${inv.nextServiceDate ? "Semakan: " + escHtml(inv.nextServiceDate) : "-"}
+                  </td>
+                  <td><button type="button" class="btn-primary btn-sm" data-action="open-doc" data-id="${inv.id}">Buka</button></td>
+                </tr>
+              `).join("")}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+  }
+
+  // =========================================================================
+  // PENGURUSAN STAFF & GAJI (ADMIN)
+  // =========================================================================
+  function saveStaff() {
+    const name = $("stf-name").value.trim();
+    const icNo = ($("stf-ic") && $("stf-ic").value.trim()) || "";
+    const phone = $("stf-phone").value.trim();
+    if (!name || !icNo || !phone) {
+      showToast("Sila masukkan Nama Staff, No. IC dan No. Telefon.", "err");
+      return;
+    }
+    const existingId = $("stf-id").value.trim();
+    const id = existingId || ("STF-" + Date.now());
+    const oldObj = state.staff.find(s => s.id === id);
+    const rec = {
+      id,
+      name,
+      icNo,
+      role: $("stf-role").value.trim(),
+      phone,
+      email: $("stf-email").value.trim(),
+      bank: $("stf-bank").value.trim(),
+      accountNo: $("stf-account").value.trim(),
+      address: $("stf-address").value.trim(),
+      photo: draftStaffPhoto || (oldObj && oldObj.photo) || "",
+      updatedAt: new Date().toISOString()
+    };
+    const idx = state.staff.findIndex(s => s.id === id);
+    if (idx >= 0) state.staff[idx] = rec;
+    else state.staff.unshift(rec);
+    if (!state.selectedPayrollStaffId) state.selectedPayrollStaffId = id;
+    saveState();
+    resetStaffForm();
+    populateStaffDropdown();
+    renderStaffPanel();
+    renderStaffCheckView();
+    pushToGas("upsertStaff", { staff: { ...rec, photo: "" } });
+    showToast("Data staff disimpan!", "ok");
+  }
+  function resetStaffForm() {
+    ["stf-id","stf-name","stf-ic","stf-role","stf-phone","stf-email","stf-bank","stf-account","stf-address"]
+      .forEach(id => { if ($(id)) $(id).value = ""; });
+    draftStaffPhoto = "";
+    if ($("stf-photo-preview-wrap")) $("stf-photo-preview-wrap").innerHTML = "";
+  }
+  function populateStaffDropdown() {
+    const sel = $("pay-staff-select");
+    if (!sel) return;
+    const targetId = state.selectedPayrollStaffId || sel.value;
+    sel.innerHTML = `<option value="">-- Pilih Nama Staff --</option>` +
+      state.staff.map(s => `<option value="${escHtml(s.id)}">${escHtml(s.name)}${s.role ? " (" + escHtml(s.role) + ")" : ""}</option>`).join("");
+    if (targetId && state.staff.some(s => s.id === targetId)) {
+      sel.value = targetId;
+      state.selectedPayrollStaffId = targetId;
+    } else if (state.staff[0]) {
+      sel.value = state.staff[0].id;
+      state.selectedPayrollStaffId = state.staff[0].id;
+    }
+  }
+  function savePayroll() {
+    const staffId = ($("pay-staff-select") && $("pay-staff-select").value) || "";
+    const staffObj = state.staff.find(s => s.id === staffId);
+    if (!staffId || !staffObj) {
+      showToast("Sila pilih Nama Staff daripada dropdown.", "err");
+      return;
+    }
+    const existingId = $("pay-id").value.trim();
+    const id = existingId || ("PAY-" + Date.now());
+    const rec = {
+      id,
+      staffId,
+      staffName: staffObj.name,
+      entryType: ($("pay-entry-type") && $("pay-entry-type").value) || "Gaji & Bayaran",
+      recordDate: ($("pay-date") && $("pay-date").value) || todayStr(0),
+      dueAmount: Number($("pay-due-amount") && $("pay-due-amount").value) || 0,
+      paidAmount: Number($("pay-paid-amount") && $("pay-paid-amount").value) || 0,
+      notes: ($("pay-notes") && $("pay-notes").value.trim()) || "",
+      updatedAt: new Date().toISOString()
+    };
+    const idx = state.payroll.findIndex(p => p.id === id);
+    if (idx >= 0) state.payroll[idx] = rec;
+    else state.payroll.unshift(rec);
+    state.selectedPayrollStaffId = staffId;
+    saveState();
+    resetPayrollForm();
+    renderPayrollSection();
+    renderStaffCheckView();
+    pushToGas("upsertPayroll", { payroll: rec });
+    showToast("Rekod gaji disimpan!", "ok");
+  }
+  function resetPayrollForm() {
+    if ($("pay-id")) $("pay-id").value = "";
+    if ($("pay-date")) $("pay-date").value = todayStr(0);
+    if ($("pay-due-amount")) $("pay-due-amount").value = "0";
+    if ($("pay-paid-amount")) $("pay-paid-amount").value = "0";
+    if ($("pay-notes")) $("pay-notes").value = "";
+  }
+  function renderPayrollSection() {
+    const selId = ($("pay-staff-select") && $("pay-staff-select").value) || state.selectedPayrollStaffId;
+    state.selectedPayrollStaffId = selId;
+    const staffObj = state.staff.find(s => s.id === selId);
+    const rows = selId
+      ? state.payroll.filter(p => p.staffId === selId)
+      : state.payroll;
+    const totalEarned = rows.reduce((sum, r) => sum + (Number(r.dueAmount) || 0), 0);
+    const totalPaid = rows.reduce((sum, r) => sum + (Number(r.paidAmount) || 0), 0);
+    const diff = totalEarned - totalPaid;
+    const arrears = diff > 0 ? diff : 0;
+    const loan = diff < 0 ? Math.abs(diff) : 0;
+    if ($("payroll-calc-title")) {
+      $("payroll-calc-title").textContent = staffObj ? ("Kiraan Gaji: " + staffObj.name) : "Kiraan Gaji (Semua Rekod)";
+    }
+    if ($("calc-total-earned")) $("calc-total-earned").textContent = fmtRM(totalEarned);
+    if ($("calc-total-paid")) $("calc-total-paid").textContent = fmtRM(totalPaid);
+    if ($("calc-arrears")) $("calc-arrears").textContent = fmtRM(arrears);
+    if ($("calc-loan")) $("calc-loan").textContent = fmtRM(loan);
+    const tbody = $("payroll-tbody");
+    if (!tbody) return;
+    if (rows.length === 0) {
+      tbody.innerHTML = `<tr><td colspan="5" style="text-align:center;color:#64748b;">Tiada rekod gaji.</td></tr>`;
+      return;
+    }
+    tbody.innerHTML = rows.map(r => `
+      <tr>
+        <td>${escHtml(r.recordDate || "-")}</td>
+        <td><strong>${escHtml(r.staffName || "-")}</strong><br><span style="font-size:11px;color:#64748b;">${escHtml(r.entryType || "")}</span></td>
+        <td class="num">${fmtRM(r.dueAmount)}</td>
+        <td class="num">${fmtRM(r.paidAmount)}</td>
+        <td>
+          <div style="display:flex;gap:4px;flex-wrap:wrap;">
+            <button type="button" class="btn-outline btn-sm" data-action="edit-payroll" data-id="${r.id}">Edit</button>
+            <button type="button" class="btn-danger btn-sm" data-action="delete-payroll" data-id="${r.id}">Padam</button>
+          </div>
+        </td>
+      </tr>
+    `).join("");
+  }
+  function renderStaffPanel() {
+    const box = $("staff-list-box");
+    if (box) {
+      if (state.staff.length === 0) {
+        box.innerHTML = `<p style="font-size:13px;color:#64748b;">Belum ada data staff direkodkan.</p>`;
+      } else {
+        box.innerHTML = state.staff.map(s => `
+          <div class="client-card">
+            <div style="display:flex;gap:10px;align-items:flex-start;">
+              ${s.photo ? `<img src="${s.photo}" alt="Staff" class="staff-avatar">` : `<div class="staff-avatar" style="display:flex;align-items:center;justify-content:center;font-weight:800;">${escHtml((s.name || "S").charAt(0))}</div>`}
+              <div>
+                <div><strong>${escHtml(s.name)}</strong> ${s.role ? "- <span style='font-size:12px;color:#0369a1;'>" + escHtml(s.role) + "</span>" : ""}</div>
+                <div style="font-size:12px;color:#475569;">No. IC: <span class="masked-val">${maskSensitive(s.icNo)}</span> | Tel: ${escHtml(s.phone || "-")} ${s.email ? "| " + escHtml(s.email) : ""}</div>
+                <div style="font-size:12px;color:#475569;">Bank: ${escHtml(s.bank || "-")} | No. Akaun: <span class="masked-val">${maskSensitive(s.accountNo)}</span></div>
+                <div style="font-size:12px;color:#64748b;">Alamat: <span class="masked-val">${maskSensitive(s.address)}</span></div>
+              </div>
+            </div>
+            <div class="client-card-actions">
+              <button type="button" class="btn-primary btn-sm" data-action="goto-staff-payroll" data-id="${s.id}">Rekod Gaji</button>
+              <button type="button" class="btn-outline btn-sm" data-action="edit-staff" data-id="${s.id}">Edit</button>
+              <button type="button" class="btn-danger btn-sm" data-action="delete-staff" data-id="${s.id}">Padam</button>
+            </div>
+          </div>
+        `).join("");
+      }
+    }
+    populateStaffDropdown();
+    renderPayrollSection();
+  }
+  function renderDrawerPanels() {
+    populateClientDropdown();
+    const docTbody = $("drawer-docs-tbody");
+    if (docTbody) {
+      const q = ($("doc-search-input") && $("doc-search-input").value || "").toLowerCase().trim();
+      const list = state.invoices.filter(inv => !q || [inv.docNumber, inv.docType, inv.clientName, inv.projectTitle].some(v => String(v || "").toLowerCase().includes(q)));
+      docTbody.innerHTML = list.length === 0
+        ? `<tr><td colspan="5" style="text-align:center;color:#64748b;">Tiada rekod.</td></tr>`
+        : list.map(inv => `
+          <tr>
+            <td><strong>${escHtml(inv.docNumber)}</strong><br><span style="font-size:11px;color:#64748b;">${escHtml(inv.docType)}</span></td>
+            <td>
+              <strong>${escHtml(inv.clientName)}</strong>
+              ${inv.clientPhone ? `<br><span style="font-size:11px;color:#475569;">Tel: ${escHtml(inv.clientPhone)}</span>` : ""}
+              ${inv.clientEmail ? `<br><span style="font-size:11px;color:#0369a1;">${escHtml(inv.clientEmail)}</span>` : ""}
+            </td>
+            <td>${escHtml(inv.issueDate || "-")}</td>
+            <td class="num">${inv.docType === "WORK_SCHEDULE" ? "<span class='pill pill-sched'>Jadual</span>" : fmtRM(inv.amount)}</td>
+            <td>
+              <div style="display:flex;gap:4px;flex-wrap:wrap;">
+                <button type="button" class="btn-primary btn-xs" data-action="open-doc" data-id="${inv.id}">Buka</button>
+                <button type="button" class="btn-whatsapp btn-xs" data-action="quick-wa-doc" data-id="${inv.id}">WA</button>
+                <button type="button" class="btn-email btn-xs" data-action="quick-email-doc" data-id="${inv.id}">Email</button>
+                <button type="button" class="btn-danger btn-xs" data-action="delete-doc" data-id="${inv.id}">Padam</button>
+              </div>
+            </td>
+          </tr>
+        `).join("");
+    }
+    renderClientsPanel();
+    renderStaffPanel();
+    const invOnly = state.invoices.filter(x => x.docType !== "WORK_SCHEDULE");
+    const tot = invOnly.reduce((s, x) => s + (Number(x.amount) || 0), 0);
+    const paid = invOnly.reduce((s, x) => s + (Number(x.paidAmount) || 0), 0);
+    if ($("sum-inv-total")) $("sum-inv-total").textContent = fmtRM(tot);
+    if ($("sum-inv-paid")) $("sum-inv-paid").textContent = fmtRM(paid);
+    if ($("sum-inv-unpaid")) $("sum-inv-unpaid").textContent = fmtRM(Math.max(0, tot - paid));
+    if ($("sum-counts")) $("sum-counts").textContent = `${state.clients.length} / ${state.staff.length}`;
+    const warTbody = $("warranty-tbody");
+    if (warTbody) {
+      const warRows = state.invoices.filter(x => x.warrantyDate || x.nextServiceDate);
+      warTbody.innerHTML = warRows.length === 0
+        ? `<tr><td colspan="4" style="text-align:center;color:#64748b;">Tiada tarikh jaminan atau semakan direkodkan.</td></tr>`
+        : warRows.map(x => `
+          <tr>
+            <td>${escHtml(x.clientName)}</td>
+            <td>${escHtml(x.docNumber)}</td>
+            <td>${escHtml(x.warrantyDate || "-")}</td>
+            <td><strong>${escHtml(x.nextServiceDate || "-")}</strong></td>
+          </tr>
+        `).join("");
+    }
+    if ($("prof-name")) $("prof-name").value = state.profile.name || "";
+    if ($("prof-phone")) $("prof-phone").value = state.profile.phone || "";
+    if ($("prof-email")) $("prof-email").value = state.profile.email || "";
+    if ($("prof-ssm")) $("prof-ssm").value = state.profile.ssm || "";
+    if ($("prof-address")) $("prof-address").value = state.profile.address || "";
+    if ($("prof-bank")) $("prof-bank").value = state.profile.bank || "";
+    if ($("cfg-url")) $("cfg-url").value = state.settings.webAppUrl || "";
+    if ($("cfg-admin-token")) $("cfg-admin-token").value = sessionAdminToken || "";
+    if ($("gas-code-display")) $("gas-code-display").textContent = GAS_SOURCE;
+  }
+
+  // =========================================================================
+  // TUKAR PASSWORD & NOTIFIKASI EMEL
+  // =========================================================================
+  async function changeAdminPassword() {
+    const cur = ($("pwd-current") && $("pwd-current").value || "").trim();
+    const next = ($("pwd-new") && $("pwd-new").value || "").trim();
+    const conf = ($("pwd-confirm") && $("pwd-confirm").value || "").trim();
+    const savedPwd = String((state.settings && state.settings.adminPassword) || DEFAULT_TEMP_ADMIN_PASSWORD).trim();
+    if (!cur || cur !== savedPwd) {
+      showToast("Password semasa tidak tepat.", "err");
+      return;
+    }
+    if (!next || next.length < 6) {
+      showToast("Password baharu mesti sekurang-kurangnya 6 aksara.", "err");
+      return;
+    }
+    if (next !== conf) {
+      showToast("Pengesahan password baharu tidak sepadan.", "err");
+      return;
+    }
+    state.settings.adminPassword = next;
+    saveState();
+    if ($("pwd-current")) $("pwd-current").value = "";
+    if ($("pwd-new")) $("pwd-new").value = "";
+    if ($("pwd-confirm")) $("pwd-confirm").value = "";
+    pushToGas("sendPasswordEmail", {
+      email: ADMIN_NOTIFY_EMAIL,
+      newPassword: next
+    });
+    const subject = "ESCOD ENTERPRISE - Notifikasi Pertukaran Password Admin";
+    const bodyText =
+      "Salam sejahtera,\n\n" +
+      "Password Mode Admin bagi aplikasi ESCOD ENTERPRISE telah berjaya ditukar.\n" +
+      "Password baharu anda adalah: " + next + "\n\n" +
+      "Masa pertukaran: " + new Date().toLocaleString("ms-MY") + "\n" +
+      "Sila simpan rekod ini dengan selamat.";
+    copyTextSafe(bodyText, "Password baharu disimpan & notifikasi disalin ke clipboard untuk " + ADMIN_NOTIFY_EMAIL);
+  }
+
+  // =========================================================================
+  // FUNGSI WHATSAPP TERUS & EMAIL TERUS BERDASARKAN MAKLUMAT PELANGGAN
+  // =========================================================================
+  function getEmailSubjectText(docData) {
+    const isSched = docData.docType === "WORK_SCHEDULE";
+    const docLabel = isSched ? "Jadual Tugasan" : (docData.docType === "QUOTATION" ? "Sebut Harga" : "Invois");
+    return `${docLabel} (${docData.docNumber}) - ${state.profile.name || "ESCOD ENTERPRISE"}`;
+  }
+  function resolveRecipientEmail(docData) {
+    let targetEmail = String(docData.clientEmail || "").trim();
+    if (!targetEmail && docData.clientName) {
+      const cli = state.clients.find(c =>
+        String(c.companyName || "").trim().toLowerCase() === docData.clientName.trim().toLowerCase() ||
+        (docData.clientPhone && normPhone(c.phone) === normPhone(docData.clientPhone))
+      );
+      if (cli && cli.email) targetEmail = cli.email.trim();
+    }
+    return targetEmail;
+  }
+  function buildDocumentMessage(docData, fmtMode) {
+    const p = state.profile;
+    const isSched = docData.docType === "WORK_SCHEDULE";
+    const docLabel = isSched ? "JADUAL TUGASAN" : (docData.docType === "QUOTATION" ? "SEBUT HARGA (QUOTATION)" : "INVOIS (INVOICE)");
+    const mode = fmtMode || state.sendFormat || "TEXT";
+
+    if (mode === "PDF") {
+      const pdfLines = [
+        `${p.name || "ESCOD ENTERPRISE"}`,
+        `${docLabel} - LAMPIRAN PDF (${docData.docNumber || "-"})`,
+        `Kepada: ${docData.clientName || "-"}`,
+        `No. Telefon: ${docData.clientPhone || "-"}`,
+        `Email: ${resolveRecipientEmail(docData) || "-"}`,
+        `Alamat / Lokasi: ${docData.clientAddress || "-"}`,
+        `Skop / Tajuk: ${docData.projectTitle || "-"}`,
+        `Tarikh: ${docData.issueDate || "-"} | Tamat / Siap: ${docData.dueDate || "-"}`
+      ];
+      if (!isSched) {
+        const total = (docData.items || []).reduce((sum, it) => sum + ((Number(it.qty) || 0) * (Number(it.price) || 0)), 0);
+        const paid = Number(docData.paidAmount) || 0;
+        const balance = Math.max(0, total - paid);
+        pdfLines.push(`Jumlah: ${fmtRM(total)} | Dibayar: ${fmtRM(paid)} | Baki: ${fmtRM(balance)}`);
+        if (docData.warrantyDate) pdfLines.push(`Tamat Jaminan: ${docData.warrantyDate}`);
+        if (docData.nextServiceDate) pdfLines.push(`Semakan Berikutnya: ${docData.nextServiceDate}`);
+      }
+      pdfLines.push(`Sila rujuk fail PDF rasmi ${docData.docNumber || "dokumen"} yang dilampirkan. Terima kasih.`);
+      return pdfLines.join("\n");
+    }
+
+    const lines = [
+      `*${p.name || "ESCOD ENTERPRISE"}*`,
+      `${docLabel}`,
+      `No. Rujukan: *${docData.docNumber || "-"}*`,
+      `--------------------------------`,
+      `Kepada: *${docData.clientName || "-"}*`
+    ];
+    if (docData.clientPhone) lines.push(`No. Tel: ${docData.clientPhone}`);
+    const resolvedEmail = resolveRecipientEmail(docData);
+    if (resolvedEmail) lines.push(`Email: ${resolvedEmail}`);
+    if (docData.clientAddress) lines.push(`Alamat / Lokasi: ${docData.clientAddress}`);
+    if (docData.projectTitle) lines.push(`Skop / Tajuk: ${docData.projectTitle}`);
+
+    if (isSched) {
+      lines.push(`Tarikh Mula: ${docData.issueDate || "-"}`);
+      lines.push(`Jangka Siap: ${docData.dueDate || "-"}`);
+      if (docData.workTime) lines.push(`Masa Tugasan: ${docData.workTime}`);
+    } else {
+      lines.push(`Tarikh Terbitan: ${docData.issueDate || "-"}`);
+      lines.push(`Tarikh Tamat / Siap: ${docData.dueDate || "-"}`);
+      lines.push(`Status Bayaran: ${docData.status || "Unpaid"}`);
+    }
+
+    const activeItems = (docData.items || []).filter(it => String(it.desc || "").trim() !== "" || (!isSched && (Number(it.price) || 0) > 0));
+    if (activeItems.length > 0) {
+      lines.push(`--------------------------------`);
+      lines.push(isSched ? `*Senarai Tugasan / Aktiviti:*` : `*Butiran Kerja / Item:*`);
+      activeItems.forEach((it, idx) => {
+        if (isSched) {
+          lines.push(`${idx + 1}. ${it.desc || "-"} (${Number(it.qty) || 0} jam/hari)`);
+        } else {
+          const sub = (Number(it.qty) || 0) * (Number(it.price) || 0);
+          lines.push(`${idx + 1}. ${it.desc || "-"} x${Number(it.qty) || 0} = ${fmtRM(sub)}`);
+        }
+      });
+    }
+
+    if (!isSched) {
+      const total = activeItems.reduce((sum, it) => sum + ((Number(it.qty) || 0) * (Number(it.price) || 0)), 0);
+      const paid = Number(docData.paidAmount) || 0;
+      const balance = Math.max(0, total - paid);
+      lines.push(`--------------------------------`);
+      lines.push(`Jumlah Keseluruhan: *${fmtRM(total)}*`);
+      lines.push(`Telah Dibayar: ${fmtRM(paid)}`);
+      lines.push(`Baki Perlu Dibayar: *${fmtRM(balance)}*`);
+      if (docData.warrantyDate) lines.push(`Tamat Jaminan: ${docData.warrantyDate}`);
+      if (docData.nextServiceDate) lines.push(`Semakan Berikutnya: ${docData.nextServiceDate}`);
+      if (p.bank) lines.push(`Maklumat Bank: ${p.bank}`);
+    }
+
+    if (docData.notes) {
+      lines.push(`--------------------------------`);
+      lines.push(`Catatan: ${docData.notes}`);
+    }
+    lines.push(`--------------------------------`);
+    lines.push(`Terima kasih,\n${p.name || "ESCOD ENTERPRISE"}\nTel: ${p.phone || "-"}${p.email ? "\nEmail: " + p.email : ""}`);
+    return lines.join("\n");
+  }
+
+  function getCurrentFormDocSnapshot() {
+    const sched = isScheduleMode();
+    const { email } = resolveCustomerContact();
+    return {
+      docType: $("doc-type").value,
+      docNumber: $("doc-number").value.trim() || "-",
+      clientName: $("doc-client-name").value.trim(),
+      clientPhone: $("doc-client-phone").value.trim(),
+      clientEmail: email,
+      clientAddress: $("doc-client-address").value.trim(),
+      projectTitle: sched
+        ? (($("doc-project-title-sched") && $("doc-project-title-sched").value.trim()) || $("doc-project-title").value.trim())
+        : $("doc-project-title").value.trim(),
+      issueDate: $("doc-issue-date").value,
+      dueDate: $("doc-due-date").value,
+      workTime: ($("doc-work-time") && $("doc-work-time").value.trim()) || "",
+      warrantyDate: ($("doc-warranty-date") && $("doc-warranty-date").value) || "",
+      nextServiceDate: ($("doc-next-service-date") && $("doc-next-service-date").value) || "",
+      status: $("doc-status").value,
+      paidAmount: Number($("doc-paid-amount").value) || 0,
+      notes: $("doc-notes").value.trim(),
+      items: currentItems
+    };
+  }
+
+  function openDispatchModal(channel, docData) {
+    const fmt = (state.sendFormat === "PDF") ? "PDF" : "TEXT";
+    if (channel === "WHATSAPP") {
+      const waPhone = formatWhatsAppNumber(docData.clientPhone);
+      if (!waPhone) {
+        showToast("Sila masukkan No. Telefon Pelanggan untuk WhatsApp terus.", "err");
+        if ($("doc-client-phone")) $("doc-client-phone").focus();
+        return;
+      }
+    } else {
+      const targetEmail = resolveRecipientEmail(docData);
+      if (!targetEmail) {
+        showToast("Sila masukkan Email Pelanggan untuk hantar email terus.", "err");
+        if ($("doc-client-email")) $("doc-client-email").focus();
+        return;
+      }
+    }
+    dispatchContext = {
+      channel,
+      format: fmt,
+      docData
+    };
+    renderDispatchModal();
+    $("dispatch-modal").classList.add("open");
+
+    if (fmt === "TEXT") {
+      const plainMsg = buildDocumentMessage(docData, "TEXT").replace(/\*/g, "");
+      copyTextSafe(plainMsg, "Teks dokumen disalin ke clipboard. Sedia dihantar!");
+    } else {
+      showToast("Format PDF Sahaja dipilih. Gunakan Cetak / Muat Turun PDF untuk menjana fail PDF.", "ok");
+    }
+  }
+
+  function closeDispatchModal() {
+    const m = $("dispatch-modal");
+    if (m) m.classList.remove("open");
+  }
+
+  function renderDispatchModal() {
+    const { channel, format, docData } = dispatchContext;
+    if (!docData) return;
+    const isWa = channel === "WHATSAPP";
+    const isPdf = format === "PDF";
+    const waPhone = formatWhatsAppNumber(docData.clientPhone);
+    const targetEmail = resolveRecipientEmail(docData);
+    const subject = getEmailSubjectText(docData);
+    const bodyText = buildDocumentMessage(docData, format);
+    const plainBody = bodyText.replace(/\*/g, "");
+
+    document.querySelectorAll("#dispatch-modal .format-opt-btn").forEach(btn => {
+      btn.classList.toggle("active", btn.getAttribute("data-fmt") === format);
+    });
+
+    if ($("dispatch-modal-title")) {
+      $("dispatch-modal-title").textContent = isWa ? "Hantar Terus ke WhatsApp Pelanggan" : "Hantar Terus ke Email Pelanggan";
+    }
+    if ($("dispatch-modal-sub")) {
+      $("dispatch-modal-sub").textContent = `Dokumen: ${docData.docNumber || "-"} | Format Semasa: ${isPdf ? "PDF Sahaja (PDF)" : "Teks Sahaja (TEXT)"}`;
+    }
+    if ($("dispatch-recipient-info")) {
+      $("dispatch-recipient-info").innerHTML = `
+        <div><strong>Pelanggan:</strong> ${escHtml(docData.clientName || "-")}</div>
+        <div><strong>No. WhatsApp:</strong> ${waPhone ? "+" + escHtml(waPhone) : "-"}</div>
+        <div><strong>Email Pelanggan:</strong> ${targetEmail ? escHtml(targetEmail) : "-"}</div>
+        ${!isWa ? `<div><strong>Subjek Email:</strong> ${escHtml(subject)}</div>` : ""}
+      `;
+    }
+    if ($("dispatch-text-section")) {
+      $("dispatch-text-section").style.display = isPdf ? "none" : "block";
+    }
+    if ($("dispatch-pdf-section")) {
+      $("dispatch-pdf-section").style.display = isPdf ? "block" : "none";
+    }
+    if ($("dispatch-text-preview")) {
+      $("dispatch-text-preview").textContent = plainBody;
+    }
+
+    const linksBox = $("dispatch-external-links");
+    if (linksBox) {
+      if (isWa) {
+        const waHref = `https://wa.me/${waPhone}?text=${encodeURIComponent(bodyText)}`;
+        linksBox.innerHTML = `
+          <a href="${escHtml(waHref)}" target="_blank" rel="noopener noreferrer" class="btn-whatsapp btn-sm">Buka WhatsApp (Tab Baru)</a>
+        `;
+      } else {
+        const gmailHref = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(targetEmail)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(plainBody)}`;
+        const mailtoHref = `mailto:${encodeURIComponent(targetEmail)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(plainBody)}`;
+        linksBox.innerHTML = `
+          <a href="${escHtml(gmailHref)}" target="_blank" rel="noopener noreferrer" class="btn-email btn-sm">Buka Gmail Web (Tab Baru)</a>
+          <a href="${escHtml(mailtoHref)}" target="_blank" rel="noopener noreferrer" class="btn-outline btn-sm">Buka Aplikasi Email (mailto)</a>
+        `;
+      }
+    }
+  }
+
+  function sendDirectWhatsApp(docData) {
+    openDispatchModal("WHATSAPP", docData);
+  }
+
+  function sendDirectEmail(docData) {
+    openDispatchModal("EMAIL", docData);
+  }
+
+  // =========================================================================
+  // PENYEGERAKAN GOOGLE APPS SCRIPT
+  // =========================================================================
+  async function pushToGas(action, payload) {
+    const url = (state.settings.webAppUrl || "").trim();
+    const token = sessionAdminToken.trim();
+    if (!url || !token) return;
+    try {
+      await fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({ action, token, ...payload })
+      });
+    } catch (e) {}
+  }
+  async function syncWithGas() {
+    const url = ($("cfg-url") && $("cfg-url").value.trim()) || state.settings.webAppUrl;
+    const token = sessionAdminToken.trim();
+    if (!url) {
+      showToast("Masukkan Web App URL di menu Google Sheets & Code.gs.", "err");
+      openDrawer("sheets");
+      return;
+    }
+    if (!token) {
+      showToast("Sahkan Token Admin terlebih dahulu untuk menyegerak.", "err");
+      return;
+    }
+    showToast("Menyegerak dengan Google Sheets...");
+    try {
+      const sep = url.includes("?") ? "&" : "?";
+      const res = await fetch(`${url}${sep}action=getAll&token=${encodeURIComponent(token)}`);
+      const data = await res.json();
+      if (!data.ok) {
+        showToast(data.error || "Token tidak sah.", "err");
+        return;
+      }
+      if (Array.isArray(data.clients) && data.clients.length) state.clients = data.clients;
+      if (Array.isArray(data.invoices) && data.invoices.length) {
+        state.invoices = data.invoices.map(inv => {
+          let items = [];
+          try { items = JSON.parse(inv.itemsJson || "[]"); } catch (e) {}
+          return { ...inv, items };
+        });
+      }
+      if (Array.isArray(data.staff) && data.staff.length) state.staff = data.staff;
+      if (Array.isArray(data.payroll) && data.payroll.length) state.payroll = data.payroll;
+      saveState();
+      renderDrawerPanels();
+      renderStaffCheckView();
+      updateTotalsAndPreview();
+      showToast("Data berjaya disegerakkan!", "ok");
+    } catch (e) {
+      showToast("Gagal menyegerak. Semak URL & akses deploy.", "err");
+    }
+  }
+  function copyGasCode() {
+    copyTextSafe(GAS_SOURCE, "Kod Code.gs disalin!");
+  }
+
+  // =========================================================================
+  // EVENT LISTENERS
+  // =========================================================================
+  document.addEventListener("click", function (e) {
+    const drawerBtn = e.target.closest("[data-drawer]");
+    if (drawerBtn) {
+      openDrawer(drawerBtn.getAttribute("data-drawer"));
+      return;
+    }
+    const staffSubBtn = e.target.closest("[data-staff-tab]");
+    if (staffSubBtn) {
+      switchStaffSubtab(staffSubBtn.getAttribute("data-staff-tab"));
+      return;
+    }
+    const actBtn = e.target.closest("[data-action]");
+    if (!actBtn) return;
+    const action = actBtn.getAttribute("data-action");
+    if (action === "switch-to-staff") {
+      activeAppMode = "STAFF";
+      applyAppModeUI();
+    } else if (action === "request-admin-mode") {
+      if (activeAppMode === "ADMIN" && adminAuthenticated) {
+        applyAppModeUI();
+        return;
+      }
+      openAdminAuthModal();
+    } else if (action === "close-admin-modal") {
+      closeAdminAuthModal();
+    } else if (action === "confirm-admin-auth") {
+      confirmAdminAuth();
+    } else if (action === "close-dispatch-modal") {
+      closeDispatchModal();
+    } else if (action === "set-doc-format" || action === "set-dispatch-format") {
+      setSendFormat(actBtn.getAttribute("data-fmt") || "TEXT");
+    } else if (action === "copy-dispatch-recipient") {
+      const d = dispatchContext.docData || {};
+      const val = dispatchContext.channel === "WHATSAPP"
+        ? (formatWhatsAppNumber(d.clientPhone) || d.clientPhone || "")
+        : (resolveRecipientEmail(d) || "");
+      copyTextSafe(val, "Maklumat penerima disalin!");
+    } else if (action === "copy-dispatch-subject") {
+      const subj = getEmailSubjectText(dispatchContext.docData || {});
+      copyTextSafe(subj, "Subjek email disalin!");
+    } else if (action === "copy-dispatch-text") {
+      const txt = buildDocumentMessage(dispatchContext.docData || {}, "TEXT").replace(/\*/g, "");
+      copyTextSafe(txt, "Teks sahaja disalin ke clipboard!");
+    } else if (action === "verify-staff-identity") {
+      verifyStaffNameAndIc();
+    } else if (action === "clear-staff-lookup") {
+      clearStaffLookup();
+    } else if (action === "reset-staff-period") {
+      if ($("view-payroll-year")) $("view-payroll-year").value = "ALL";
+      if ($("view-payroll-month")) $("view-payroll-month").value = "ALL";
+      if ($("view-payroll-filter")) $("view-payroll-filter").value = "ALL";
+      renderStaffCheckView();
+    } else if (action === "print-staff-slip") {
+      if (matchedStaffRecords.length === 0) {
+        showToast("Sila semak Nama Staf dan No. IC terlebih dahulu.", "err");
+        return;
+      }
+      renderStaffCheckView();
+      const currentStaff = matchedStaffRecords.find(s => s.id === state.selectedViewStaffId) || matchedStaffRecords[0];
+      const yVal = ($("view-payroll-year") && $("view-payroll-year").value) || "ALL";
+      const mVal = ($("view-payroll-month") && $("view-payroll-month").value) || "ALL";
+      const origTitle = document.title;
+      const safeName = (currentStaff ? currentStaff.name : "Staf").replace(/[^a-zA-Z0-9_-]+/g, "_");
+      document.title = `Slip_Gaji_${safeName}_${yVal}_${mVal}`;
+      window.print();
+      setTimeout(() => { document.title = origTitle; }, 1000);
+    } else if (action === "close-drawer") {
+      closeDrawer();
+    } else if (action === "set-doc-mode") {
+      const nextMode = actBtn.getAttribute("data-mode") || "INVOICE";
+      $("doc-type").value = nextMode;
+      syncDocNumberForNewForm(nextMode);
+      applyDocModeUI();
+    } else if (action === "new-doc") {
+      resetDocForm(null, "INVOICE");
+      closeDrawer();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      showToast("Borang baharu disediakan.");
+    } else if (action === "save-doc") {
+      saveCurrentDoc();
+    } else if (action === "open-doc") {
+      const doc = state.invoices.find(x => x.id === actBtn.getAttribute("data-id"));
+      if (doc) {
+        loadDocToForm(doc);
+        closeDrawer();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        showToast("Rekod " + doc.docNumber + " dimuatkan.");
+      }
+    } else if (action === "quick-wa-doc") {
+      const doc = state.invoices.find(x => x.id === actBtn.getAttribute("data-id"));
+      if (doc) sendDirectWhatsApp(doc);
+    } else if (action === "quick-email-doc") {
+      const doc = state.invoices.find(x => x.id === actBtn.getAttribute("data-id"));
+      if (doc) sendDirectEmail(doc);
+    } else if (action === "delete-doc") {
+      const id = actBtn.getAttribute("data-id");
+      state.invoices = state.invoices.filter(x => x.id !== id);
+      saveState();
+      renderDrawerPanels();
+      pushToGas("deleteInvoice", { id });
+      showToast("Rekod dipadam.");
+    } else if (action === "add-item-row") {
+      if (currentItems.length >= 10) {
+        showToast("Maksimum 10 baris sahaja.", "err");
+        return;
+      }
+      currentItems.push({ desc: "", qty: 1, price: 0 });
+      state.itemsCollapsed = false;
+      renderItemRows();
+    } else if (action === "remove-item") {
+      const idx = Number(actBtn.getAttribute("data-idx"));
+      if (currentItems.length <= 1) currentItems[0] = { desc: "", qty: 1, price: 0 };
+      else currentItems.splice(idx, 1);
+      renderItemRows();
+      updateTotalsAndPreview();
+    } else if (action === "toggle-items") {
+      state.itemsCollapsed = !state.itemsCollapsed;
+      saveState();
+      renderItemRows();
+    } else if (action === "preset-warranty") {
+      const m = Number(actBtn.getAttribute("data-months")) || 6;
+      const dt = addMonthsStr(m);
+      if ($("doc-warranty-date")) $("doc-warranty-date").value = dt;
+      if ($("doc-next-service-date")) $("doc-next-service-date").value = dt;
+      updateTotalsAndPreview();
+      showToast(`Tarikh jaminan & semakan ditetapkan +${m} bulan.`);
+    } else if (action === "scroll-preview") {
+      $("preview-section").scrollIntoView({ behavior: "smooth" });
+    } else if (action === "print-doc") {
+      updateTotalsAndPreview();
+      window.print();
+    } else if (action === "share-whatsapp") {
+      sendDirectWhatsApp(getCurrentFormDocSnapshot());
+    } else if (action === "share-email") {
+      sendDirectEmail(getCurrentFormDocSnapshot());
+    } else if (action === "save-client") {
+      saveClient();
+    } else if (action === "reset-client") {
+      resetClientForm();
+    } else if (action === "select-client-history") {
+      state.selectedClientId = actBtn.getAttribute("data-id");
+      saveState();
+      renderClientsPanel();
+    } else if (action === "edit-client") {
+      const c = state.clients.find(x => x.id === actBtn.getAttribute("data-id"));
+      if (c) {
+        $("cli-id").value = c.id;
+        $("cli-company").value = c.companyName || "";
+        $("cli-phone").value = c.phone || "";
+        $("cli-email").value = c.email || "";
+        $("cli-address").value = c.address || "";
+        $("cli-service").value = c.serviceType || "";
+        $("cli-remarks").value = c.remarks || "";
+      }
+    } else if (action === "delete-client") {
+      const id = actBtn.getAttribute("data-id");
+      state.clients = state.clients.filter(x => x.id !== id);
+      if (state.selectedClientId === id) state.selectedClientId = state.clients[0] ? state.clients[0].id : "";
+      saveState();
+      populateClientDropdown();
+      renderClientsPanel();
+      pushToGas("deleteClient", { id });
+      showToast("Pelanggan dipadam.");
+    } else if (action === "use-client-in-doc") {
+      const c = state.clients.find(x => x.id === state.selectedClientId);
+      if (c) {
+        $("doc-client-select").value = c.id;
+        $("doc-client-name").value = c.companyName || "";
+        $("doc-client-phone").value = c.phone || "";
+        if ($("doc-client-email")) $("doc-client-email").value = c.email || "";
+        $("doc-client-address").value = c.address || "";
+        if (!$("doc-project-title").value.trim() && c.serviceType) {
+          $("doc-project-title").value = c.serviceType;
+          if ($("doc-project-title-sched")) $("doc-project-title-sched").value = c.serviceType;
+        }
+        updateTotalsAndPreview();
+        closeDrawer();
+        showToast("Maklumat pelanggan dimasukkan ke borang.");
+      }
+    } else if (action === "save-staff") {
+      saveStaff();
+    } else if (action === "reset-staff") {
+      resetStaffForm();
+    } else if (action === "edit-staff") {
+      const s = state.staff.find(x => x.id === actBtn.getAttribute("data-id"));
+      if (s) {
+        $("stf-id").value = s.id;
+        $("stf-name").value = s.name || "";
+        if ($("stf-ic")) $("stf-ic").value = s.icNo || "";
+        $("stf-role").value = s.role || "";
+        $("stf-phone").value = s.phone || "";
+        $("stf-email").value = s.email || "";
+        $("stf-bank").value = s.bank || "";
+        $("stf-account").value = s.accountNo || "";
+        $("stf-address").value = s.address || "";
+        draftStaffPhoto = s.photo || "";
+        $("stf-photo-preview-wrap").innerHTML = s.photo ? `<img src="${s.photo}" class="staff-avatar" alt="Preview">` : "";
+      }
+    } else if (action === "delete-staff") {
+      const id = actBtn.getAttribute("data-id");
+      state.staff = state.staff.filter(x => x.id !== id);
+      matchedStaffRecords = matchedStaffRecords.filter(x => x.id !== id);
+      if (state.selectedPayrollStaffId === id) state.selectedPayrollStaffId = state.staff[0] ? state.staff[0].id : "";
+      if (state.selectedViewStaffId === id) state.selectedViewStaffId = matchedStaffRecords[0] ? matchedStaffRecords[0].id : "";
+      saveState();
+      renderStaffPanel();
+      renderStaffCheckView();
+      pushToGas("deleteStaff", { id });
+      showToast("Data staff dipadam.");
+    } else if (action === "goto-staff-payroll") {
+      state.selectedPayrollStaffId = actBtn.getAttribute("data-id");
+      saveState();
+      switchStaffSubtab("payroll");
+    } else if (action === "save-payroll") {
+      savePayroll();
+    } else if (action === "reset-payroll") {
+      resetPayrollForm();
+    } else if (action === "edit-payroll") {
+      const p = state.payroll.find(x => x.id === actBtn.getAttribute("data-id"));
+      if (p) {
+        $("pay-id").value = p.id;
+        $("pay-staff-select").value = p.staffId || "";
+        $("pay-entry-type").value = p.entryType || "Gaji & Bayaran";
+        $("pay-date").value = p.recordDate || todayStr(0);
+        $("pay-due-amount").value = Number(p.dueAmount) || 0;
+        $("pay-paid-amount").value = Number(p.paidAmount) || 0;
+        $("pay-notes").value = p.notes || "";
+      }
+    } else if (action === "delete-payroll") {
+      const id = actBtn.getAttribute("data-id");
+      state.payroll = state.payroll.filter(x => x.id !== id);
+      saveState();
+      renderPayrollSection();
+      renderStaffCheckView();
+      pushToGas("deletePayroll", { id });
+      showToast("Rekod gaji dipadam.");
+    } else if (action === "save-profile") {
+      state.profile = {
+        name: $("prof-name").value.trim() || "ESCOD ENTERPRISE",
+        phone: $("prof-phone").value.trim(),
+        email: $("prof-email").value.trim(),
+        ssm: $("prof-ssm").value.trim(),
+        address: $("prof-address").value.trim(),
+        bank: $("prof-bank").value.trim()
+      };
+      saveState();
+      updateTotalsAndPreview();
+      showToast("Profil syarikat disimpan!", "ok");
+    } else if (action === "reset-logo") {
+      state.customLogo = "";
+      saveState();
+      renderLogos();
+      showToast("Logo SVG rasmi dipaparkan.", "ok");
+    } else if (action === "change-admin-password") {
+      changeAdminPassword();
+    } else if (action === "save-settings") {
+      const newAdminTok = ($("cfg-admin-token").value || "").trim();
+      if (newAdminTok) {
+        sessionAdminToken = newAdminTok;
+        adminAuthenticated = true;
+      }
+      state.settings.webAppUrl = $("cfg-url").value.trim();
+      saveState();
+      showToast("Tetapan URL & token Admin disimpan.", "ok");
+    } else if (action === "sync-now") {
+      syncWithGas();
+    } else if (action === "copy-gas") {
+      copyGasCode();
+    }
+  });
+
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Enter" && $("admin-auth-modal") && $("admin-auth-modal").classList.contains("open")) {
+      e.preventDefault();
+      confirmAdminAuth();
+    } else if (e.key === "Enter" && activeAppMode === "STAFF" && (document.activeElement === $("staff-lookup-name") || document.activeElement === $("staff-lookup-ic"))) {
+      e.preventDefault();
+      verifyStaffNameAndIc();
+    }
+  });
+
+  document.addEventListener("input", function (e) {
+    const t = e.target;
+    if (t.hasAttribute("data-item-idx")) {
+      const idx = Number(t.getAttribute("data-item-idx"));
+      const field = t.getAttribute("data-item-field");
+      if (currentItems[idx]) {
+        currentItems[idx][field] = field === "desc" ? t.value : (Number(t.value) || 0);
+        const sub = (Number(currentItems[idx].qty) || 0) * (Number(currentItems[idx].price) || 0);
+        const cell = $("item-total-" + idx);
+        if (cell) cell.innerHTML = `<strong>${sub.toFixed(2)}</strong>`;
+        updateTotalsAndPreview();
+      }
+      return;
+    }
+    if (["doc-number","doc-client-name","doc-client-phone","doc-client-email","doc-client-address","doc-project-title","doc-project-title-sched","doc-work-time","doc-paid-amount","doc-notes"].includes(t.id)) {
+      if (t.id === "doc-project-title" && $("doc-project-title-sched")) $("doc-project-title-sched").value = t.value;
+      if (t.id === "doc-project-title-sched" && $("doc-project-title")) $("doc-project-title").value = t.value;
+      updateTotalsAndPreview();
+    } else if (t.id === "doc-search-input") {
+      renderDrawerPanels();
+    } else if (t.id === "client-search-input") {
+      renderClientsPanel();
+    }
+  });
+
+  document.addEventListener("change", function (e) {
+    const t = e.target;
+    if (t.id === "doc-send-format") {
+      setSendFormat(t.value);
+    } else if (t.id === "view-staff-select") {
+      state.selectedViewStaffId = t.value;
+      renderStaffCheckView();
+    } else if (t.id === "view-payroll-year" || t.id === "view-payroll-month" || t.id === "view-payroll-filter") {
+      renderStaffCheckView();
+    } else if (t.id === "logo-file-input" || t.id === "logo-file-input-2") {
+      if (t.files && t.files[0]) {
+        compressImage(t.files[0], 260, function (dataUrl) {
+          state.customLogo = dataUrl;
+          saveState();
+          renderLogos();
+          showToast("Logo dimuat naik!", "ok");
+        });
+      }
+      t.value = "";
+    } else if (t.id === "stf-photo-file") {
+      if (t.files && t.files[0]) {
+        compressImage(t.files[0], 200, function (dataUrl) {
+          draftStaffPhoto = dataUrl;
+          if ($("stf-photo-preview-wrap")) $("stf-photo-preview-wrap").innerHTML = `<img src="${dataUrl}" class="staff-avatar" alt="Preview">`;
+        });
+      }
+    } else if (t.id === "doc-type") {
+      syncDocNumberForNewForm(t.value);
+      applyDocModeUI();
+    } else if (t.id === "doc-client-select") {
+      const c = state.clients.find(x => x.id === t.value);
+      if (c) {
+        $("doc-client-name").value = c.companyName || "";
+        $("doc-client-phone").value = c.phone || "";
+        if ($("doc-client-email")) $("doc-client-email").value = c.email || "";
+        $("doc-client-address").value = c.address || "";
+        if (!$("doc-project-title").value.trim() && c.serviceType) {
+          $("doc-project-title").value = c.serviceType;
+          if ($("doc-project-title-sched")) $("doc-project-title-sched").value = c.serviceType;
+        }
+        state.selectedClientId = c.id;
+      }
+      updateTotalsAndPreview();
+    } else if (t.id === "pay-staff-select") {
+      state.selectedPayrollStaffId = t.value;
+      saveState();
+      renderPayrollSection();
+    } else if (["doc-issue-date","doc-due-date","doc-warranty-date","doc-next-service-date","doc-status"].includes(t.id)) {
+      updateTotalsAndPreview();
+    }
+  });
+
+  renderLogos();
+  applySendFormatUI();
+  populateClientDropdown();
+  if ($("pay-date")) $("pay-date").value = todayStr(0);
+  if (state.invoices.length > 0) loadDocToForm(state.invoices[0]);
+  else resetDocForm(null, "INVOICE");
+  applyAppModeUI();
+})();
+</script>
+</body>
+</html>
+```
