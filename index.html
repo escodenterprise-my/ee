@@ -708,10 +708,10 @@
           </select>
         </div>
       </div>
-      <details class="rm-only warranty-collapse" style="border:1px solid #bae6fd;background:#f0f9ff;border-radius:10px;padding:12px;margin-bottom:12px;">
+      <details id="warranty-collapse-box" class="rm-only warranty-collapse" style="border:1px solid #bae6fd;background:#f0f9ff;border-radius:10px;padding:12px;margin-bottom:12px;">
         <summary style="cursor:pointer;font-size:13px;font-weight:700;color:#0369a1;list-style:none;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;">
           <span>Tarikh Jaminan Perkhidmatan &amp; Semakan Berikutnya</span>
-          <span style="font-size:11px;font-weight:600;color:#0284c7;">Klik untuk Buka / Tutup</span>
+          <span id="warranty-toggle-status" style="font-size:11px;font-weight:600;color:#0284c7;">Klik untuk Buka</span>
         </summary>
         <div style="margin-top:10px;">
           <div style="display:flex;flex-wrap:wrap;justify-content:flex-end;gap:5px;margin-bottom:10px;">
@@ -832,7 +832,7 @@
           <div>
             <div style="font-size:11px;font-weight:700;color:#64748b;">TAJUK / SKOP:</div>
             <div id="prev-project-title" style="font-weight:600;margin-top:2px;">-</div>
-            <div class="rm-only" style="margin-top:6px;font-size:12px;color:#0369a1;">
+            <div id="prev-warranty-block" class="rm-only" style="margin-top:6px;font-size:12px;color:#0369a1;display:none;">
               <div>Jaminan Tamat: <strong id="prev-warranty-date">-</strong></div>
               <div>Semakan Berikutnya: <strong id="prev-next-service-date">-</strong></div>
             </div>
@@ -1441,8 +1441,8 @@ function doPost(e) {
         issueDate: todayStr(0),
         dueDate: todayStr(14),
         workTime: "9.00 pagi - 5.00 petang",
-        warrantyDate: addMonthsStr(1),
-        nextServiceDate: addMonthsStr(1),
+        warrantyDate: "",
+        nextServiceDate: "",
         status: "Unpaid",
         paidAmount: 0,
         notes: "Terima kasih atas sokongan anda kepada ESCOD ENTERPRISE.",
@@ -1563,6 +1563,18 @@ function doPost(e) {
   }
   function maskSensitive(val) {
     return String(val || "").trim() ? "***" : "-";
+  }
+  function isWarrantyOpen() {
+    const box = $("warranty-collapse-box");
+    return Boolean(box && box.open && !isScheduleMode());
+  }
+  function syncWarrantyCollapseUI() {
+    const box = $("warranty-collapse-box");
+    const statusLabel = $("warranty-toggle-status");
+    if (!box) return;
+    if (statusLabel) {
+      statusLabel.textContent = box.open ? "Klik untuk Tutup (Sembunyi dari Invois)" : "Klik untuk Buka";
+    }
   }
   function openAdminAuthModal() {
     $("admin-modal-token").value = sessionAdminToken || "";
@@ -1951,8 +1963,19 @@ function doPost(e) {
       ? (($("doc-project-title-sched") && $("doc-project-title-sched").value) || $("doc-project-title").value)
       : $("doc-project-title").value;
     $("prev-project-title").textContent = projTitle || "-";
-    if ($("prev-warranty-date")) $("prev-warranty-date").textContent = ($("doc-warranty-date") && $("doc-warranty-date").value) || "-";
-    if ($("prev-next-service-date")) $("prev-next-service-date").textContent = ($("doc-next-service-date") && $("doc-next-service-date").value) || "-";
+
+    // Paparkan ruangan Jaminan & Semakan pada invois hanya jika kotak dibuka (open)
+    syncWarrantyCollapseUI();
+    const warrantyBlock = $("prev-warranty-block");
+    const wDateVal = ($("doc-warranty-date") && $("doc-warranty-date").value) || "";
+    const nDateVal = ($("doc-next-service-date") && $("doc-next-service-date").value) || "";
+    const showWarranty = isWarrantyOpen();
+    if (warrantyBlock) {
+      warrantyBlock.style.display = showWarranty ? "block" : "none";
+    }
+    if ($("prev-warranty-date")) $("prev-warranty-date").textContent = showWarranty ? (wDateVal || "-") : "-";
+    if ($("prev-next-service-date")) $("prev-next-service-date").textContent = showWarranty ? (nDateVal || "-") : "-";
+
     const activeItems = currentItems.filter(it => String(it.desc || "").trim() !== "" || (!sched && (Number(it.price) || 0) > 0));
     const prevTbody = $("prev-items-tbody");
     if (activeItems.length === 0) {
@@ -1996,8 +2019,14 @@ function doPost(e) {
     $("doc-issue-date").value = doc.issueDate || todayStr(0);
     $("doc-due-date").value = doc.dueDate || todayStr(14);
     if ($("doc-work-time")) $("doc-work-time").value = doc.workTime || "";
-    if ($("doc-warranty-date")) $("doc-warranty-date").value = doc.warrantyDate || "";
-    if ($("doc-next-service-date")) $("doc-next-service-date").value = doc.nextServiceDate || "";
+    const wVal = doc.warrantyDate || "";
+    const nVal = doc.nextServiceDate || "";
+    if ($("doc-warranty-date")) $("doc-warranty-date").value = wVal;
+    if ($("doc-next-service-date")) $("doc-next-service-date").value = nVal;
+    const wBox = $("warranty-collapse-box");
+    if (wBox) {
+      wBox.open = Boolean(wVal || nVal);
+    }
     $("doc-status").value = doc.status || "Unpaid";
     $("doc-project-title").value = doc.projectTitle || "";
     if ($("doc-project-title-sched")) $("doc-project-title-sched").value = doc.projectTitle || "";
@@ -2023,8 +2052,8 @@ function doPost(e) {
       issueDate: todayStr(0),
       dueDate: todayStr(14),
       workTime: "9.00 pagi - 5.00 petang",
-      warrantyDate: type === "INVOICE" ? addMonthsStr(1) : "",
-      nextServiceDate: type === "INVOICE" ? addMonthsStr(1) : "",
+      warrantyDate: "",
+      nextServiceDate: "",
       status: "Unpaid",
       paidAmount: 0,
       notes: type === "WORK_SCHEDULE"
@@ -2041,6 +2070,7 @@ function doPost(e) {
       return;
     }
     const sched = isScheduleMode();
+    const includeWarranty = isWarrantyOpen();
     const existingId = $("doc-id").value.trim();
     const id = existingId || ("DOC-" + Date.now());
     const projTitle = sched
@@ -2058,8 +2088,8 @@ function doPost(e) {
       issueDate: $("doc-issue-date").value || todayStr(0),
       dueDate: $("doc-due-date").value || todayStr(14),
       workTime: ($("doc-work-time") && $("doc-work-time").value.trim()) || "",
-      warrantyDate: sched ? "" : (($("doc-warranty-date") && $("doc-warranty-date").value) || ""),
-      nextServiceDate: sched ? "" : (($("doc-next-service-date") && $("doc-next-service-date").value) || ""),
+      warrantyDate: includeWarranty ? (($("doc-warranty-date") && $("doc-warranty-date").value) || "") : "",
+      nextServiceDate: includeWarranty ? (($("doc-next-service-date") && $("doc-next-service-date").value) || "") : "",
       status: sched ? "Schedule" : $("doc-status").value,
       amount: sched ? 0 : calcTotal(),
       paidAmount: sched ? 0 : (Number($("doc-paid-amount").value) || 0),
@@ -2447,6 +2477,7 @@ function doPost(e) {
   }
   function buildShareText() {
     const sched = isScheduleMode();
+    const showWarranty = isWarrantyOpen();
     const p = state.profile;
     const lines = [
       `*${p.name || "ESCOD ENTERPRISE"}*`,
@@ -2461,8 +2492,8 @@ function doPost(e) {
     } else {
       lines.push(`Tarikh: ${$("doc-issue-date").value || "-"}`);
       lines.push(`Jumlah: ${fmtRM(calcTotal())} | Dibayar: ${fmtRM(Number($("doc-paid-amount").value) || 0)} | Baki: ${fmtRM(Math.max(0, calcTotal() - (Number($("doc-paid-amount").value) || 0)))}`);
-      if ($("doc-warranty-date") && $("doc-warranty-date").value) lines.push(`Tamat Jaminan: ${$("doc-warranty-date").value}`);
-      if ($("doc-next-service-date") && $("doc-next-service-date").value) lines.push(`Semakan Berikutnya: ${$("doc-next-service-date").value}`);
+      if (showWarranty && $("doc-warranty-date") && $("doc-warranty-date").value) lines.push(`Tamat Jaminan: ${$("doc-warranty-date").value}`);
+      if (showWarranty && $("doc-next-service-date") && $("doc-next-service-date").value) lines.push(`Semakan Berikutnya: ${$("doc-next-service-date").value}`);
     }
     lines.push(`Hubungi: ${p.phone || ""}`);
     return lines.join("\n");
@@ -2540,6 +2571,12 @@ function doPost(e) {
     document.execCommand("copy");
     document.body.removeChild(ta);
     showToast("Kod Code.gs disalin!", "ok");
+  }
+  const warrantyBoxEl = $("warranty-collapse-box");
+  if (warrantyBoxEl) {
+    warrantyBoxEl.addEventListener("toggle", function () {
+      updateTotalsAndPreview();
+    });
   }
   document.addEventListener("click", function (e) {
     const drawerBtn = e.target.closest("[data-drawer]");
@@ -2638,6 +2675,7 @@ function doPost(e) {
       saveState();
       renderItemRows();
     } else if (action === "preset-warranty") {
+      if ($("warranty-collapse-box")) $("warranty-collapse-box").open = true;
       if (actBtn.hasAttribute("data-days")) {
         const days = Number(actBtn.getAttribute("data-days")) || 0;
         const dt = addDaysStr(days);
