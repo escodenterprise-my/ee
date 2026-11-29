@@ -17,10 +17,6 @@
     --navy: #0f172a;
     --navy-soft: #1e293b;
     --success: #059669;
-    --whatsapp: #16a34a;
-    --whatsapp-dark: #15803d;
-    --email-blue: #2563eb;
-    --email-blue-dark: #1d4ed8;
     --danger: #dc2626;
     --warning: #d97706;
     --radius: 12px;
@@ -68,10 +64,6 @@
   .btn-primary:hover { background: var(--primary-dark); }
   .btn-success { background: var(--success); color: #ffffff; }
   .btn-success:hover { background: #047857; }
-  .btn-whatsapp { background: var(--whatsapp); color: #ffffff; }
-  .btn-whatsapp:hover { background: var(--whatsapp-dark); }
-  .btn-email { background: var(--email-blue); color: #ffffff; }
-  .btn-email:hover { background: var(--email-blue-dark); }
   .btn-danger { background: #fee2e2; color: var(--danger); border-color: #fecaca; }
   .btn-danger:hover { background: #fecaca; }
   .btn-outline { background: #ffffff; color: var(--text); border-color: var(--border); }
@@ -79,36 +71,6 @@
   .btn-dark { background: var(--navy-soft); color: #ffffff; border-color: #334155; }
   .btn-dark:hover { background: #334155; }
   .btn-sm { min-height: 36px; padding: 6px 10px; font-size: 12px; }
-  .btn-xs { min-height: 30px; padding: 4px 8px; font-size: 11px; border-radius: 7px; }
-  .format-pill-group {
-    display: inline-flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    align-items: center;
-  }
-  .format-opt-btn.active {
-    background: var(--navy);
-    color: #ffffff;
-    border-color: var(--navy);
-  }
-  .modal-card-wide {
-    max-width: 560px;
-    max-height: 90vh;
-    overflow-y: auto;
-  }
-  .dispatch-box {
-    background: #f8fafc;
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 10px;
-    font-size: 12px;
-    white-space: pre-wrap;
-    word-break: break-word;
-    max-height: 220px;
-    overflow-y: auto;
-    margin: 8px 0 12px;
-    color: #0f172a;
-  }
   .topbar {
     background: var(--navy);
     color: #ffffff;
@@ -238,42 +200,8 @@
     border-color: var(--primary);
     box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.15);
   }
-  .direct-send-bar {
-    background: #f0fdf4;
-    border: 1px solid #bbf7d0;
-    border-radius: 10px;
-    padding: 11px 12px;
-    margin-top: 12px;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-  }
-  .direct-target-info {
-    font-size: 12px;
-    color: #1e293b;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    align-items: center;
-  }
-  .target-chip {
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-    background: #ffffff;
-    border: 1px solid #cbd5e1;
-    border-radius: 999px;
-    padding: 3px 10px;
-    font-size: 11px;
-    font-weight: 700;
-    color: #0f172a;
-  }
-  .target-chip.missing {
-    background: #fef2f2;
-    border-color: #fecaca;
-    color: #991b1b;
+  details.warranty-collapse summary::-webkit-details-marker {
+    display: none;
   }
   .stat-box {
     background: #f8fafc;
@@ -436,7 +364,7 @@
   .drawer-backdrop.open { display: flex; }
   .drawer-panel {
     width: 100%;
-    max-width: 820px;
+    max-width: 780px;
     height: 100%;
     background: #f8fafc;
     overflow-y: auto;
@@ -528,12 +456,6 @@
     margin: 0;
     white-space: pre;
   }
-  .icon-svg {
-    width: 15px;
-    height: 15px;
-    flex-shrink: 0;
-    display: inline-block;
-  }
   @media print {
     .no-print { display: none !important; }
     body { background: #ffffff; }
@@ -545,7 +467,6 @@
 </head>
 <body>
 <div id="toast-wrap" class="toast-wrap no-print"></div>
-
 <!-- MODAL PENGESAHAN TOKEN & PASSWORD ADMIN -->
 <div id="admin-auth-modal" class="modal-backdrop no-print" role="dialog" aria-modal="true">
   <div class="modal-card">
@@ -566,54 +487,6 @@
     </div>
   </div>
 </div>
-
-<!-- MODAL PRAPAPAR & HANTAR TERUS (TANPA NAVIGASI AUTOMATIK CSP) -->
-<div id="dispatch-modal" class="modal-backdrop no-print" role="dialog" aria-modal="true" aria-labelledby="dispatch-modal-title">
-  <div class="modal-card modal-card-wide">
-    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
-      <h2 id="dispatch-modal-title" style="margin:0;font-size:17px;">Prapapar &amp; Hantar Dokumen</h2>
-      <button type="button" class="btn-outline btn-xs" data-action="close-dispatch-modal">Tutup</button>
-    </div>
-    <p id="dispatch-modal-sub" style="margin:0 0 10px;font-size:12px;color:#64748b;"></p>
-
-    <div class="field" style="margin-bottom:10px;">
-      <label>Jenis Format / Fail Penghantaran</label>
-      <div class="format-pill-group">
-        <button type="button" class="btn-outline btn-sm format-opt-btn active" data-action="set-dispatch-format" data-fmt="TEXT">Teks Sahaja (TEXT)</button>
-        <button type="button" class="btn-outline btn-sm format-opt-btn" data-action="set-dispatch-format" data-fmt="PDF">PDF Sahaja (PDF)</button>
-      </div>
-    </div>
-
-    <div id="dispatch-recipient-info" style="background:#f0f9ff;border:1px solid #bae6fd;border-radius:9px;padding:9px 11px;font-size:12px;color:#0f172a;margin-bottom:10px;"></div>
-
-    <div id="dispatch-text-section">
-      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px;">
-        <strong style="font-size:12px;color:#334155;">Prapapar Teks Sahaja (TEXT)</strong>
-        <div style="display:flex;flex-wrap:wrap;gap:6px;">
-          <button type="button" class="btn-outline btn-xs" data-action="copy-dispatch-recipient">Salin Penerima</button>
-          <button type="button" class="btn-outline btn-xs" data-action="copy-dispatch-subject">Salin Subjek</button>
-          <button type="button" class="btn-primary btn-xs" data-action="copy-dispatch-text">Salin Teks Sahaja</button>
-        </div>
-      </div>
-      <div id="dispatch-text-preview" class="dispatch-box"></div>
-    </div>
-
-    <div id="dispatch-pdf-section" style="display:none;background:#fefce8;border:1px solid #fde047;border-radius:10px;padding:11px;margin-bottom:12px;">
-      <div style="font-size:12px;font-weight:700;color:#854d0e;margin-bottom:4px;">Format PDF Sahaja Dipilih</div>
-      <p style="margin:0 0 8px;font-size:12px;color:#475569;">
-        Klik butang <strong>Cetak / Muat Turun PDF</strong> di bawah untuk membuka dialog cetak/simpan fail <strong>PDF</strong> bagi dokumen rasmi ini, kemudian lampirkan fail PDF tersebut pada mesej WhatsApp atau Email pelanggan.
-      </p>
-      <button type="button" class="btn-primary btn-sm" data-action="print-doc">Cetak / Muat Turun PDF</button>
-    </div>
-
-    <div id="dispatch-external-links" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px;"></div>
-
-    <div style="font-size:11px;color:#64748b;">
-      Nota: Pautan luaran hanya dibuka apabila anda menekannya secara langsung. Jika pratonton menyekat pautan luar, gunakan butang <strong>Salin Teks Sahaja</strong> dan tampal ke aplikasi WhatsApp atau Email anda.
-    </div>
-  </div>
-</div>
-
 <!-- HEADER UTAMA -->
 <header class="topbar no-print">
   <div class="topbar-inner">
@@ -639,7 +512,6 @@
     </div>
   </div>
 </header>
-
 <main class="container">
   <!-- ===================================================================== -->
   <!-- MODE 1 (UTAMA): PAPARAN SEMAK GAJI STAF (TANPA TOKEN KESELAMATAN)     -->
@@ -758,7 +630,6 @@
       </div>
     </div>
   </section>
-
   <!-- ===================================================================== -->
   <!-- MODE 2: PAPARAN ADMIN                                                 -->
   <!-- ===================================================================== -->
@@ -800,18 +671,14 @@
           </select>
         </div>
       </div>
-      <div class="grid-3" style="margin-bottom:12px;">
+      <div class="grid-2" style="margin-bottom:12px;">
         <div class="field">
           <label for="doc-client-name">Nama Pelanggan / Syarikat *</label>
           <input type="text" id="doc-client-name" placeholder="Nama pelanggan atau syarikat">
         </div>
         <div class="field">
-          <label for="doc-client-phone">No. Telefon Pelanggan (WhatsApp)</label>
+          <label for="doc-client-phone">No. Telefon Pelanggan</label>
           <input type="text" id="doc-client-phone" placeholder="Contoh: 0124765978">
-        </div>
-        <div class="field">
-          <label for="doc-client-email">Email Pelanggan</label>
-          <input type="email" id="doc-client-email" placeholder="Contoh: pelanggan@syarikat.com">
         </div>
       </div>
       <div class="field" style="margin-bottom:12px;">
@@ -841,26 +708,29 @@
           </select>
         </div>
       </div>
-      <div class="rm-only" style="border:1px solid #bae6fd;background:#f0f9ff;border-radius:10px;padding:12px;margin-bottom:12px;">
-        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
-          <strong style="font-size:13px;color:#0369a1;">Tarikh Jaminan Perkhidmatan &amp; Semakan Berikutnya</strong>
-          <div style="display:flex;flex-wrap:wrap;gap:5px;">
-            <button type="button" class="btn-outline btn-sm" data-action="preset-warranty" data-days="1">+1 Hari</button>
+      <details class="rm-only warranty-collapse" style="border:1px solid #bae6fd;background:#f0f9ff;border-radius:10px;padding:12px;margin-bottom:12px;">
+        <summary style="cursor:pointer;font-size:13px;font-weight:700;color:#0369a1;list-style:none;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;">
+          <span>Tarikh Jaminan Perkhidmatan &amp; Semakan Berikutnya</span>
+          <span style="font-size:11px;font-weight:600;color:#0284c7;">Klik untuk Buka / Tutup</span>
+        </summary>
+        <div style="margin-top:10px;">
+          <div style="display:flex;flex-wrap:wrap;justify-content:flex-end;gap:5px;margin-bottom:10px;">
+            <button type="button" class="btn-outline btn-sm" data-action="preset-warranty" data-days="3">+3 Hari</button>
+            <button type="button" class="btn-outline btn-sm" data-action="preset-warranty" data-days="7">+1 Minggu</button>
             <button type="button" class="btn-outline btn-sm" data-action="preset-warranty" data-months="1">+1 Bulan</button>
-            <button type="button" class="btn-outline btn-sm" data-action="preset-warranty" data-months="3">+3 Bulan</button>
+          </div>
+          <div class="grid-2">
+            <div class="field">
+              <label for="doc-warranty-date">Tarikh Tamat Jaminan Perkhidmatan</label>
+              <input type="date" id="doc-warranty-date">
+            </div>
+            <div class="field">
+              <label for="doc-next-service-date">Tarikh Semakan Perkhidmatan Sama Berikutnya</label>
+              <input type="date" id="doc-next-service-date">
+            </div>
           </div>
         </div>
-        <div class="grid-2">
-          <div class="field">
-            <label for="doc-warranty-date">Tarikh Tamat Jaminan Perkhidmatan</label>
-            <input type="date" id="doc-warranty-date">
-          </div>
-          <div class="field">
-            <label for="doc-next-service-date">Tarikh Semakan Perkhidmatan Sama Berikutnya</label>
-            <input type="date" id="doc-next-service-date">
-          </div>
-        </div>
-      </div>
+      </details>
       <div class="grid-2 rm-only" style="margin-bottom:12px;">
         <div class="field">
           <label for="doc-project-title">Tajuk Kerja / Skop Perkhidmatan</label>
@@ -912,57 +782,24 @@
         <label for="doc-notes">Catatan / Jadual Catatan Tambahan</label>
         <textarea id="doc-notes" placeholder="Catatan kerja, jadual pelaksanaan, atau maklumat bayaran..."></textarea>
       </div>
-
-      <!-- BAR HANTAR TERUS KE PELANGGAN (WHATSAPP & EMAIL + PILIHAN FORMAT PDF / TEXT) -->
-      <div class="direct-send-bar">
-        <div class="direct-target-info">
-          <strong>Hantar Terus ke Pelanggan:</strong>
-          <span class="target-chip" id="target-wa-badge">WhatsApp: -</span>
-          <span class="target-chip" id="target-email-badge">Email: -</span>
-          <div class="format-pill-group" role="group" aria-label="Pilih Jenis Format Penghantaran">
-            <span style="font-size:11px;font-weight:700;color:#334155;">Format:</span>
-            <select id="doc-send-format" style="min-height:34px;padding:4px 8px;font-size:12px;font-weight:700;border:1px solid var(--border);border-radius:8px;background:#ffffff;">
-              <option value="TEXT">Teks Sahaja (TEXT)</option>
-              <option value="PDF">PDF Sahaja (PDF)</option>
-            </select>
-            <button type="button" class="btn-outline btn-xs format-opt-btn active" id="fmt-btn-text" data-action="set-doc-format" data-fmt="TEXT">Teks Sahaja</button>
-            <button type="button" class="btn-outline btn-xs format-opt-btn" id="fmt-btn-pdf" data-action="set-doc-format" data-fmt="PDF">PDF Sahaja</button>
-          </div>
-        </div>
-        <div style="display:flex;flex-wrap:wrap;gap:8px;">
-          <button type="button" class="btn-whatsapp" data-action="share-whatsapp">
-            <svg class="icon-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.01c-.24.68-1.41 1.3-1.96 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.91-1.26-4.81-4.19-4.96-4.38-.15-.19-1.19-1.58-1.19-3.02 0-1.44.75-2.14 1.02-2.43.27-.29.59-.36.79-.36.2 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.83 2.02.9 2.17.07.15.12.32.02.51-.1.19-.15.31-.29.48-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.35 1.46.29.15.46.12.63-.07.17-.19.73-.85.93-1.14.2-.29.39-.24.66-.15.27.1 1.71.81 2 .95.29.15.49.22.56.34.07.12.07.7-.17 1.38z"/></svg>
-            WhatsApp Terus
-          </button>
-          <button type="button" class="btn-email" data-action="share-email">
-            <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-            Email Terus
-          </button>
-        </div>
-      </div>
-
-      <div id="pdf-format-helper-banner" style="display:none;background:#fefce8;border:1px solid #fde047;border-radius:10px;padding:10px 12px;margin-top:10px;font-size:12px;color:#713f12;">
-        <strong>Mod PDF Sahaja Aktif:</strong> Tekan <strong>Cetak / Muat Turun PDF</strong> untuk menyimpan dokumen rasmi sebagai fail PDF, atau tekan <strong>WhatsApp Terus / Email Terus</strong> untuk membuka tetingkap panduan penghantaran PDF.
-      </div>
-
-      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;">
+      <div style="display:flex;flex-wrap:wrap;gap:8px;">
         <button type="button" class="btn-success" data-action="save-doc">Simpan Rekod</button>
         <button type="button" class="btn-outline" data-action="scroll-preview">Lihat Contoh di Bawah</button>
-        <button type="button" class="btn-primary" data-action="print-doc">Cetak / Muat Turun PDF</button>
+        <button type="button" class="btn-outline" data-action="print-doc">Cetak / PDF</button>
+        <button type="button" class="btn-outline" data-action="share-whatsapp">WhatsApp</button>
+        <button type="button" class="btn-outline" data-action="share-email">Email</button>
       </div>
     </section>
-
-    <!-- RUANG SEMAKAN CONTOH DOKUMEN -->
     <section id="preview-section" class="card">
       <div class="card-header no-print">
         <div>
           <h2 class="card-title">Ruang Semakan Contoh Invoice / Quotation / Jadual Tugasan</h2>
-          <p class="card-sub">Pratonton langsung dokumen rasmi di bahagian bawah sebelum dicetak, disimpan sebagai PDF, atau dihantar terus kepada pelanggan.</p>
+          <p class="card-sub">Pratonton langsung dokumen rasmi di bahagian bawah sebelum dicetak, disimpan sebagai PDF, atau dikongsi.</p>
         </div>
         <div style="display:flex;flex-wrap:wrap;gap:6px;">
           <button type="button" class="btn-primary btn-sm" data-action="print-doc">Cetak / PDF</button>
-          <button type="button" class="btn-whatsapp btn-sm" data-action="share-whatsapp">WhatsApp Terus</button>
-          <button type="button" class="btn-email btn-sm" data-action="share-email">Email Terus</button>
+          <button type="button" class="btn-outline btn-sm" data-action="share-whatsapp">WhatsApp</button>
+          <button type="button" class="btn-outline btn-sm" data-action="share-email">Email</button>
         </div>
       </div>
       <div class="preview-sheet" id="print-area">
@@ -990,7 +827,6 @@
             <div style="font-size:11px;font-weight:700;color:#64748b;">KEPADA / PELANGGAN:</div>
             <div id="prev-client-name" style="font-weight:700;font-size:14px;margin-top:2px;">-</div>
             <div id="prev-client-phone" style="color:#475569;font-size:12px;">-</div>
-            <div id="prev-client-email" style="color:#0369a1;font-size:12px;"></div>
             <div id="prev-client-address" style="color:#334155;font-size:12px;margin-top:2px;">-</div>
           </div>
           <div>
@@ -1041,7 +877,6 @@
     </section>
   </section>
 </main>
-
 <!-- BAR NAVIGASI BAWAH (PAPAR DALAM MOD ADMIN) -->
 <nav class="bottom-nav no-print" id="admin-bottom-nav" style="display:none;" aria-label="Menu Admin">
   <button type="button" class="bnav-btn active" data-drawer="docs">Rekod &amp; Jadual</button>
@@ -1052,7 +887,6 @@
   <button type="button" class="bnav-btn" data-drawer="security">Keselamatan &amp; Password</button>
   <button type="button" class="bnav-btn" data-drawer="sheets">Google Sheets &amp; Code.gs</button>
 </nav>
-
 <!-- LACI KELUAR DARI KANAN (MOD ADMIN) -->
 <div id="drawer-backdrop" class="drawer-backdrop no-print">
   <div class="drawer-panel" role="dialog" aria-modal="true">
@@ -1065,7 +899,7 @@
         <div class="card-header">
           <div>
             <h3 class="card-title">Senarai Invois, Sebut Harga &amp; Jadual Tugasan</h3>
-            <p class="card-sub">Klik "Buka" untuk menyunting atau tekan butang WhatsApp / Email untuk hantar terus kepada pelanggan.</p>
+            <p class="card-sub">Klik "Buka" untuk menyunting atau memaparkan dokumen.</p>
           </div>
           <input type="text" id="doc-search-input" placeholder="Cari no. dokumen, pelanggan, tajuk..." style="min-height:38px;padding:6px 10px;border:1px solid var(--border);border-radius:8px;">
         </div>
@@ -1077,7 +911,7 @@
                 <th>Pelanggan</th>
                 <th>Tarikh</th>
                 <th class="num">Nilai / Info</th>
-                <th>Tindakan &amp; Hantar Terus</th>
+                <th>Tindakan</th>
               </tr>
             </thead>
             <tbody id="drawer-docs-tbody"></tbody>
@@ -1090,7 +924,7 @@
         <div class="card-header">
           <div>
             <h3 class="card-title">Tambah / Kemas Kini Pelanggan</h3>
-            <p class="card-sub">Rekod nama pelanggan, nombor telefon, email, alamat, dan jenis perkhidmatan.</p>
+            <p class="card-sub">Rekod nama pelanggan, nombor telefon, alamat, dan jenis perkhidmatan.</p>
           </div>
           <button type="button" class="btn-outline btn-sm" data-action="reset-client">Baru</button>
         </div>
@@ -1302,11 +1136,10 @@
     </div>
   </div>
 </div>
-
 <script>
 (function () {
   "use strict";
-  const STORAGE_KEY = "escod_enterprise_suite_v6";
+  const STORAGE_KEY = "escod_enterprise_suite_v4";
   const DEFAULT_TEMP_ADMIN_PASSWORD = "ESCOD-ADMIN-2026";
   const ADMIN_NOTIFY_EMAIL = "escodenterprise@gmail.com";
   const OFFICIAL_SVG_LOGO = `
@@ -1323,7 +1156,6 @@
       <text x="60" y="111" text-anchor="middle" font-family="Arial, sans-serif" font-weight="800" font-size="11" fill="#ffffff" letter-spacing="1.2">ESCOD</text>
     </svg>
   `;
-
   const GAS_SOURCE = `function getConfig() {
   const props = PropertiesService.getScriptProperties();
   return {
@@ -1453,7 +1285,7 @@ function doGet(e) {
     if (!adminToken || token !== adminToken) {
       return jsonResponse({ ok: false, error: "Token keselamatan Admin tidak sah." });
     }
-    const invSheet = getOrCreateSheet(ss, "Invoices", ["id","docType","docNumber","clientId","clientName","clientPhone","clientEmail","clientAddress","projectTitle","issueDate","dueDate","workTime","warrantyDate","nextServiceDate","status","amount","paidAmount","notes","itemsJson","updatedAt"]);
+    const invSheet = getOrCreateSheet(ss, "Invoices", ["id","docType","docNumber","clientId","clientName","clientPhone","clientAddress","projectTitle","issueDate","dueDate","workTime","warrantyDate","nextServiceDate","status","amount","paidAmount","notes","itemsJson","updatedAt"]);
     const cliSheet = getOrCreateSheet(ss, "Clients", ["id","companyName","phone","email","address","serviceType","remarks","updatedAt"]);
     return jsonResponse({
       ok: true,
@@ -1477,10 +1309,10 @@ function doPost(e) {
     }
     const ss = getSpreadsheet();
     if (body.action === "upsertInvoice") {
-      const s = getOrCreateSheet(ss, "Invoices", ["id","docType","docNumber","clientId","clientName","clientPhone","clientEmail","clientAddress","projectTitle","issueDate","dueDate","workTime","warrantyDate","nextServiceDate","status","amount","paidAmount","notes","itemsJson","updatedAt"]);
+      const s = getOrCreateSheet(ss, "Invoices", ["id","docType","docNumber","clientId","clientName","clientPhone","clientAddress","projectTitle","issueDate","dueDate","workTime","warrantyDate","nextServiceDate","status","amount","paidAmount","notes","itemsJson","updatedAt"]);
       upsertById(s, body.invoice);
     } else if (body.action === "deleteInvoice") {
-      const s = getOrCreateSheet(ss, "Invoices", ["id","docType","docNumber","clientId","clientName","clientPhone","clientEmail","clientAddress","projectTitle","issueDate","dueDate","workTime","warrantyDate","nextServiceDate","status","amount","paidAmount","notes","itemsJson","updatedAt"]);
+      const s = getOrCreateSheet(ss, "Invoices", ["id","docType","docNumber","clientId","clientName","clientPhone","clientAddress","projectTitle","issueDate","dueDate","workTime","warrantyDate","nextServiceDate","status","amount","paidAmount","notes","itemsJson","updatedAt"]);
       deleteById(s, body.id);
     } else if (body.action === "upsertClient") {
       const s = getOrCreateSheet(ss, "Clients", ["id","companyName","phone","email","address","serviceType","remarks","updatedAt"]);
@@ -1517,16 +1349,28 @@ function doPost(e) {
     return jsonResponse({ ok: false, error: String(err && err.message ? err.message : err) });
   }
 }`;
-
   const MONTH_NAMES = {
-    "01": "Januari", "02": "Februari", "03": "Mac", "04": "April",
-    "05": "Mei", "06": "Jun", "07": "Julai", "08": "Ogos",
-    "09": "September", "10": "Oktober", "11": "November", "12": "Disember"
+    "01": "Januari",
+    "02": "Februari",
+    "03": "Mac",
+    "04": "April",
+    "05": "Mei",
+    "06": "Jun",
+    "07": "Julai",
+    "08": "Ogos",
+    "09": "September",
+    "10": "Oktober",
+    "11": "November",
+    "12": "Disember"
   };
-
   function todayStr(addDays) {
     const d = new Date();
     if (addDays) d.setDate(d.getDate() + addDays);
+    return d.toISOString().slice(0, 10);
+  }
+  function addDaysStr(days) {
+    const d = new Date();
+    d.setDate(d.getDate() + Number(days || 0));
     return d.toISOString().slice(0, 10);
   }
   function addMonthsStr(months) {
@@ -1559,18 +1403,16 @@ function doPost(e) {
       numEl.value = generateDocNumber(docType);
     }
   }
-
   const defaultState = {
     profile: {
       name: "ESCOD ENTERPRISE",
-      ssm: "Berdaftar 2011 (Pembaharuan 2016) | Solar, EV Charger, SPD, Pendawaian & Alat Ganti",
+      ssm: "Berdaftar 2011 (Pembaharuan 2016) | Pendawaian Elektrik, Solar, EV Charger, SPD & Alat Ganti",
       phone: "60124765978",
       email: "escodenterprise@gmail.com",
       address: "No. 211, Kampung Jaya, Kuala Slim, 35800 Slim River, Perak",
       bank: ""
     },
     customLogo: "",
-    sendFormat: "TEXT",
     settings: {
       webAppUrl: "",
       adminPassword: DEFAULT_TEMP_ADMIN_PASSWORD
@@ -1594,14 +1436,13 @@ function doPost(e) {
         clientId: "CLI-1001",
         clientName: "Ladang Kelapa Sawit Kuala Slim",
         clientPhone: "0124765978",
-        clientEmail: "escodenterprise@gmail.com",
         clientAddress: "Kuala Slim, 35800 Slim River, Perak",
         projectTitle: "Kerja Pendawaian & Pemasangan SPD",
         issueDate: todayStr(0),
         dueDate: todayStr(14),
         workTime: "9.00 pagi - 5.00 petang",
-        warrantyDate: addMonthsStr(6),
-        nextServiceDate: addMonthsStr(6),
+        warrantyDate: addMonthsStr(1),
+        nextServiceDate: addMonthsStr(1),
         status: "Unpaid",
         paidAmount: 0,
         notes: "Terima kasih atas sokongan anda kepada ESCOD ENTERPRISE.",
@@ -1657,7 +1498,6 @@ function doPost(e) {
     selectedViewStaffId: "",
     itemsCollapsed: false
   };
-
   let state = loadState();
   let currentItems = makeDefaultItems();
   let draftStaffPhoto = "";
@@ -1666,12 +1506,6 @@ function doPost(e) {
   let adminAuthenticated = false;
   let matchedStaffRecords = [];
   let matchedPayrollRecords = [];
-  let dispatchContext = {
-    channel: "WHATSAPP",
-    format: state.sendFormat || "TEXT",
-    docData: null
-  };
-
   function loadState() {
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
@@ -1680,7 +1514,6 @@ function doPost(e) {
       return {
         ...JSON.parse(JSON.stringify(defaultState)),
         ...parsed,
-        sendFormat: (parsed.sendFormat === "PDF" || parsed.sendFormat === "TEXT") ? parsed.sendFormat : "TEXT",
         profile: { ...defaultState.profile, ...(parsed.profile || {}) },
         settings: {
           webAppUrl: (parsed.settings && parsed.settings.webAppUrl) || "",
@@ -1715,13 +1548,6 @@ function doPost(e) {
     if (d.startsWith("0")) return d.slice(1);
     return d;
   }
-  function formatWhatsAppNumber(rawPhone) {
-    const digits = String(rawPhone || "").replace(/\D/g, "");
-    if (!digits) return "";
-    if (digits.startsWith("60")) return digits;
-    if (digits.startsWith("0")) return "6" + digits;
-    return "60" + digits;
-  }
   function normName(v) {
     return String(v || "").toLowerCase().replace(/\s+/g, " ").trim();
   }
@@ -1738,64 +1564,6 @@ function doPost(e) {
   function maskSensitive(val) {
     return String(val || "").trim() ? "***" : "-";
   }
-  function copyTextSafe(text, successMsg) {
-    const val = String(text || "");
-    if (!val) {
-      showToast("Tiada teks untuk disalin.", "err");
-      return;
-    }
-    try {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(val).then(() => {
-          if (successMsg) showToast(successMsg, "ok");
-        }).catch(() => fallbackCopyPlain(val, successMsg));
-      } else {
-        fallbackCopyPlain(val, successMsg);
-      }
-    } catch (e) {
-      fallbackCopyPlain(val, successMsg);
-    }
-  }
-  function fallbackCopyPlain(text, successMsg) {
-    const ta = document.createElement("textarea");
-    ta.value = text;
-    ta.setAttribute("readonly", "");
-    ta.style.position = "fixed";
-    ta.style.opacity = "0";
-    document.body.appendChild(ta);
-    ta.select();
-    try {
-      document.execCommand("copy");
-      if (successMsg) showToast(successMsg, "ok");
-    } catch (e) {
-      showToast("Gagal menyalin teks secara automatik.", "err");
-    }
-    document.body.removeChild(ta);
-  }
-  function applySendFormatUI() {
-    const fmt = (state.sendFormat === "PDF") ? "PDF" : "TEXT";
-    const sel = $("doc-send-format");
-    if (sel && sel.value !== fmt) sel.value = fmt;
-    const btnText = $("fmt-btn-text");
-    const btnPdf = $("fmt-btn-pdf");
-    if (btnText) btnText.classList.toggle("active", fmt === "TEXT");
-    if (btnPdf) btnPdf.classList.toggle("active", fmt === "PDF");
-    const helper = $("pdf-format-helper-banner");
-    if (helper) helper.style.display = fmt === "PDF" ? "block" : "none";
-  }
-  function setSendFormat(fmt) {
-    state.sendFormat = (fmt === "PDF") ? "PDF" : "TEXT";
-    saveState();
-    applySendFormatUI();
-    if ($("dispatch-modal") && $("dispatch-modal").classList.contains("open")) {
-      dispatchContext.format = state.sendFormat;
-      renderDispatchModal();
-    }
-  }
-
-  // =========================================================================
-  // PENGESAHAN ADMIN & MOD PAPARAN
-  // =========================================================================
   function openAdminAuthModal() {
     $("admin-modal-token").value = sessionAdminToken || "";
     $("admin-modal-password").value = "";
@@ -1846,10 +1614,6 @@ function doPost(e) {
       renderDrawerPanels();
     }
   }
-
-  // =========================================================================
-  // MOD 1: SEMAK GAJI STAF
-  // =========================================================================
   async function verifyStaffNameAndIc() {
     const rawName = ($("staff-lookup-name") && $("staff-lookup-name").value || "").trim();
     const rawIc = ($("staff-lookup-ic") && $("staff-lookup-ic").value || "").trim();
@@ -2045,10 +1809,6 @@ function doPost(e) {
       </tr>
     `).join("");
   }
-
-  // =========================================================================
-  // LOGO & UTILITI GAMBAR
-  // =========================================================================
   function renderLogos() {
     const html = state.customLogo
       ? `<img src="${state.customLogo}" alt="Logo ESCOD ENTERPRISE">`
@@ -2075,10 +1835,6 @@ function doPost(e) {
     };
     reader.readAsDataURL(file);
   }
-
-  // =========================================================================
-  // LACI MENU ADMIN & DOKUMEN (INVOICE / QUOTATION / JADUAL TUGASAN)
-  // =========================================================================
   function openDrawer(name) {
     const titles = {
       docs: "Rekod Invois, Sebut Harga & Jadual Tugasan",
@@ -2157,48 +1913,6 @@ function doPost(e) {
   function calcTotal() {
     return currentItems.reduce((sum, it) => sum + ((Number(it.qty) || 0) * (Number(it.price) || 0)), 0);
   }
-  function resolveCustomerContact() {
-    const rawPhone = ($("doc-client-phone") && $("doc-client-phone").value || "").trim();
-    let email = ($("doc-client-email") && $("doc-client-email").value || "").trim();
-    const selClientId = ($("doc-client-select") && $("doc-client-select").value) || "";
-    const clientNameLow = ($("doc-client-name") && $("doc-client-name").value || "").trim().toLowerCase();
-    if (!email) {
-      const matchedClient = state.clients.find(c =>
-        (selClientId && c.id === selClientId) ||
-        (clientNameLow && String(c.companyName || "").trim().toLowerCase() === clientNameLow) ||
-        (rawPhone && normPhone(c.phone) === normPhone(rawPhone))
-      );
-      if (matchedClient && matchedClient.email) email = matchedClient.email.trim();
-    }
-    return {
-      rawPhone,
-      waPhone: formatWhatsAppNumber(rawPhone),
-      email
-    };
-  }
-  function updateTargetBadges() {
-    const { waPhone, email } = resolveCustomerContact();
-    const waBadge = $("target-wa-badge");
-    const emBadge = $("target-email-badge");
-    if (waBadge) {
-      if (waPhone) {
-        waBadge.textContent = `WhatsApp: +${waPhone}`;
-        waBadge.classList.remove("missing");
-      } else {
-        waBadge.textContent = "WhatsApp: Tiada No. Tel";
-        waBadge.classList.add("missing");
-      }
-    }
-    if (emBadge) {
-      if (email) {
-        emBadge.textContent = `Email: ${email}`;
-        emBadge.classList.remove("missing");
-      } else {
-        emBadge.textContent = "Email: Tiada Email";
-        emBadge.classList.add("missing");
-      }
-    }
-  }
   function updateTotalsAndPreview() {
     const sched = isScheduleMode();
     const total = calcTotal();
@@ -2231,11 +1945,7 @@ function doPost(e) {
       pill.className = "pill " + (st === "Paid" ? "pill-paid" : st === "Partial" ? "pill-partial" : st === "Draft" ? "pill-draft" : "pill-unpaid");
     }
     $("prev-client-name").textContent = $("doc-client-name").value || "-";
-    $("prev-client-phone").textContent = $("doc-client-phone").value ? "Tel / WhatsApp: " + $("doc-client-phone").value : "";
-    const emailVal = ($("doc-client-email") && $("doc-client-email").value.trim()) || "";
-    if ($("prev-client-email")) {
-      $("prev-client-email").textContent = emailVal ? "Email: " + emailVal : "";
-    }
+    $("prev-client-phone").textContent = $("doc-client-phone").value ? "Tel: " + $("doc-client-phone").value : "";
     $("prev-client-address").textContent = $("doc-client-address").value ? "Alamat: " + $("doc-client-address").value : "";
     const projTitle = sched
       ? (($("doc-project-title-sched") && $("doc-project-title-sched").value) || $("doc-project-title").value)
@@ -2266,7 +1976,6 @@ function doPost(e) {
     if ($("prev-grand-total")) $("prev-grand-total").textContent = fmtRM(total);
     if ($("prev-paid")) $("prev-paid").textContent = fmtRM(paid);
     if ($("prev-balance")) $("prev-balance").textContent = fmtRM(balance);
-    updateTargetBadges();
   }
   function populateClientDropdown() {
     const sel = $("doc-client-select");
@@ -2283,14 +1992,6 @@ function doPost(e) {
     $("doc-client-select").value = doc.clientId || "";
     $("doc-client-name").value = doc.clientName || "";
     $("doc-client-phone").value = doc.clientPhone || "";
-    if ($("doc-client-email")) {
-      let em = doc.clientEmail || "";
-      if (!em && doc.clientId) {
-        const cli = state.clients.find(c => c.id === doc.clientId);
-        if (cli && cli.email) em = cli.email;
-      }
-      $("doc-client-email").value = em;
-    }
     $("doc-client-address").value = doc.clientAddress || "";
     $("doc-issue-date").value = doc.issueDate || todayStr(0);
     $("doc-due-date").value = doc.dueDate || todayStr(14);
@@ -2317,14 +2018,13 @@ function doPost(e) {
       clientId: prefillClient ? prefillClient.id : "",
       clientName: prefillClient ? prefillClient.companyName : "",
       clientPhone: prefillClient ? prefillClient.phone : "",
-      clientEmail: prefillClient ? (prefillClient.email || "") : "",
       clientAddress: prefillClient ? (prefillClient.address || "") : "",
       projectTitle: prefillClient ? (prefillClient.serviceType || "") : "",
       issueDate: todayStr(0),
       dueDate: todayStr(14),
       workTime: "9.00 pagi - 5.00 petang",
-      warrantyDate: type === "INVOICE" ? addMonthsStr(6) : "",
-      nextServiceDate: type === "INVOICE" ? addMonthsStr(6) : "",
+      warrantyDate: type === "INVOICE" ? addMonthsStr(1) : "",
+      nextServiceDate: type === "INVOICE" ? addMonthsStr(1) : "",
       status: "Unpaid",
       paidAmount: 0,
       notes: type === "WORK_SCHEDULE"
@@ -2353,7 +2053,6 @@ function doPost(e) {
       clientId: $("doc-client-select").value || "",
       clientName,
       clientPhone: $("doc-client-phone").value.trim(),
-      clientEmail: ($("doc-client-email") && $("doc-client-email").value.trim()) || "",
       clientAddress: $("doc-client-address").value.trim(),
       projectTitle: projTitle,
       issueDate: $("doc-issue-date").value || todayStr(0),
@@ -2377,10 +2076,6 @@ function doPost(e) {
     pushToGas("upsertInvoice", { invoice: { ...record, itemsJson: JSON.stringify(record.items) } });
     showToast("Rekod " + record.docNumber + " disimpan!", "ok");
   }
-
-  // =========================================================================
-  // PENGURUSAN PELANGGAN
-  // =========================================================================
   function saveClient() {
     const companyName = $("cli-company").value.trim();
     const phone = $("cli-phone").value.trim();
@@ -2422,7 +2117,7 @@ function doPost(e) {
     const qDig = normPhone(rawQ);
     const list = state.clients.filter(c => {
       if (!rawQ) return true;
-      const byText = [c.companyName, c.email, c.address, c.serviceType, c.remarks].some(v => String(v || "").toLowerCase().includes(qLow));
+      const byText = [c.companyName, c.address, c.serviceType, c.remarks].some(v => String(v || "").toLowerCase().includes(qLow));
       const byPhone = String(c.phone || "").toLowerCase().includes(qLow) || (qDig.length >= 3 && normPhone(c.phone).includes(qDig));
       return byText || byPhone;
     });
@@ -2432,7 +2127,7 @@ function doPost(e) {
       box.innerHTML = list.map(c => `
         <div class="client-card ${state.selectedClientId === c.id ? "selected" : ""}">
           <div><strong>${escHtml(c.companyName)}</strong></div>
-          <div style="font-size:12px;color:#475569;">Tel: ${escHtml(c.phone || "-")} ${c.email ? "| Email: " + escHtml(c.email) : ""}</div>
+          <div style="font-size:12px;color:#475569;">Tel: ${escHtml(c.phone || "-")}</div>
           ${c.address ? `<div style="font-size:12px;color:#475569;">Alamat: ${escHtml(c.address)}</div>` : ""}
           ${c.serviceType ? `<div style="font-size:12px;color:#0369a1;">Skop: ${escHtml(c.serviceType)}</div>` : ""}
           <div class="client-card-actions">
@@ -2494,10 +2189,6 @@ function doPost(e) {
       `;
     }
   }
-
-  // =========================================================================
-  // PENGURUSAN STAFF & GAJI (ADMIN)
-  // =========================================================================
   function saveStaff() {
     const name = $("stf-name").value.trim();
     const icNo = ($("stf-ic") && $("stf-ic").value.trim()) || "";
@@ -2672,19 +2363,13 @@ function doPost(e) {
         : list.map(inv => `
           <tr>
             <td><strong>${escHtml(inv.docNumber)}</strong><br><span style="font-size:11px;color:#64748b;">${escHtml(inv.docType)}</span></td>
-            <td>
-              <strong>${escHtml(inv.clientName)}</strong>
-              ${inv.clientPhone ? `<br><span style="font-size:11px;color:#475569;">Tel: ${escHtml(inv.clientPhone)}</span>` : ""}
-              ${inv.clientEmail ? `<br><span style="font-size:11px;color:#0369a1;">${escHtml(inv.clientEmail)}</span>` : ""}
-            </td>
+            <td>${escHtml(inv.clientName)}</td>
             <td>${escHtml(inv.issueDate || "-")}</td>
             <td class="num">${inv.docType === "WORK_SCHEDULE" ? "<span class='pill pill-sched'>Jadual</span>" : fmtRM(inv.amount)}</td>
             <td>
               <div style="display:flex;gap:4px;flex-wrap:wrap;">
-                <button type="button" class="btn-primary btn-xs" data-action="open-doc" data-id="${inv.id}">Buka</button>
-                <button type="button" class="btn-whatsapp btn-xs" data-action="quick-wa-doc" data-id="${inv.id}">WA</button>
-                <button type="button" class="btn-email btn-xs" data-action="quick-email-doc" data-id="${inv.id}">Email</button>
-                <button type="button" class="btn-danger btn-xs" data-action="delete-doc" data-id="${inv.id}">Padam</button>
+                <button type="button" class="btn-primary btn-sm" data-action="open-doc" data-id="${inv.id}">Buka</button>
+                <button type="button" class="btn-danger btn-sm" data-action="delete-doc" data-id="${inv.id}">Padam</button>
               </div>
             </td>
           </tr>
@@ -2723,10 +2408,6 @@ function doPost(e) {
     if ($("cfg-admin-token")) $("cfg-admin-token").value = sessionAdminToken || "";
     if ($("gas-code-display")) $("gas-code-display").textContent = GAS_SOURCE;
   }
-
-  // =========================================================================
-  // TUKAR PASSWORD & NOTIFIKASI EMEL
-  // =========================================================================
   async function changeAdminPassword() {
     const cur = ($("pwd-current") && $("pwd-current").value || "").trim();
     const next = ($("pwd-new") && $("pwd-new").value || "").trim();
@@ -2753,254 +2434,39 @@ function doPost(e) {
       email: ADMIN_NOTIFY_EMAIL,
       newPassword: next
     });
-    const subject = "ESCOD ENTERPRISE - Notifikasi Pertukaran Password Admin";
-    const bodyText =
+    const subject = encodeURIComponent("ESCOD ENTERPRISE - Notifikasi Pertukaran Password Admin");
+    const body = encodeURIComponent(
       "Salam sejahtera,\n\n" +
       "Password Mode Admin bagi aplikasi ESCOD ENTERPRISE telah berjaya ditukar.\n" +
       "Password baharu anda adalah: " + next + "\n\n" +
       "Masa pertukaran: " + new Date().toLocaleString("ms-MY") + "\n" +
-      "Sila simpan rekod ini dengan selamat.";
-    copyTextSafe(bodyText, "Password baharu disimpan & notifikasi disalin ke clipboard untuk " + ADMIN_NOTIFY_EMAIL);
+      "Sila simpan rekod ini dengan selamat."
+    );
+    window.location.href = `mailto:${ADMIN_NOTIFY_EMAIL}?subject=${subject}&body=${body}`;
+    showToast("Password ditukar & notifikasi emel dihantar ke " + ADMIN_NOTIFY_EMAIL, "ok");
   }
-
-  // =========================================================================
-  // FUNGSI WHATSAPP TERUS & EMAIL TERUS BERDASARKAN MAKLUMAT PELANGGAN
-  // =========================================================================
-  function getEmailSubjectText(docData) {
-    const isSched = docData.docType === "WORK_SCHEDULE";
-    const docLabel = isSched ? "Jadual Tugasan" : (docData.docType === "QUOTATION" ? "Sebut Harga" : "Invois");
-    return `${docLabel} (${docData.docNumber}) - ${state.profile.name || "ESCOD ENTERPRISE"}`;
-  }
-  function resolveRecipientEmail(docData) {
-    let targetEmail = String(docData.clientEmail || "").trim();
-    if (!targetEmail && docData.clientName) {
-      const cli = state.clients.find(c =>
-        String(c.companyName || "").trim().toLowerCase() === docData.clientName.trim().toLowerCase() ||
-        (docData.clientPhone && normPhone(c.phone) === normPhone(docData.clientPhone))
-      );
-      if (cli && cli.email) targetEmail = cli.email.trim();
-    }
-    return targetEmail;
-  }
-  function buildDocumentMessage(docData, fmtMode) {
+  function buildShareText() {
+    const sched = isScheduleMode();
     const p = state.profile;
-    const isSched = docData.docType === "WORK_SCHEDULE";
-    const docLabel = isSched ? "JADUAL TUGASAN" : (docData.docType === "QUOTATION" ? "SEBUT HARGA (QUOTATION)" : "INVOIS (INVOICE)");
-    const mode = fmtMode || state.sendFormat || "TEXT";
-
-    if (mode === "PDF") {
-      const pdfLines = [
-        `${p.name || "ESCOD ENTERPRISE"}`,
-        `${docLabel} - LAMPIRAN PDF (${docData.docNumber || "-"})`,
-        `Kepada: ${docData.clientName || "-"}`,
-        `No. Telefon: ${docData.clientPhone || "-"}`,
-        `Email: ${resolveRecipientEmail(docData) || "-"}`,
-        `Alamat / Lokasi: ${docData.clientAddress || "-"}`,
-        `Skop / Tajuk: ${docData.projectTitle || "-"}`,
-        `Tarikh: ${docData.issueDate || "-"} | Tamat / Siap: ${docData.dueDate || "-"}`
-      ];
-      if (!isSched) {
-        const total = (docData.items || []).reduce((sum, it) => sum + ((Number(it.qty) || 0) * (Number(it.price) || 0)), 0);
-        const paid = Number(docData.paidAmount) || 0;
-        const balance = Math.max(0, total - paid);
-        pdfLines.push(`Jumlah: ${fmtRM(total)} | Dibayar: ${fmtRM(paid)} | Baki: ${fmtRM(balance)}`);
-        if (docData.warrantyDate) pdfLines.push(`Tamat Jaminan: ${docData.warrantyDate}`);
-        if (docData.nextServiceDate) pdfLines.push(`Semakan Berikutnya: ${docData.nextServiceDate}`);
-      }
-      pdfLines.push(`Sila rujuk fail PDF rasmi ${docData.docNumber || "dokumen"} yang dilampirkan. Terima kasih.`);
-      return pdfLines.join("\n");
-    }
-
     const lines = [
       `*${p.name || "ESCOD ENTERPRISE"}*`,
-      `${docLabel}`,
-      `No. Rujukan: *${docData.docNumber || "-"}*`,
-      `--------------------------------`,
-      `Kepada: *${docData.clientName || "-"}*`
+      `${sched ? "JADUAL TUGASAN" : $("doc-type").value} No: ${$("doc-number").value}`,
+      `Pelanggan: ${$("doc-client-name").value || "-"}`,
+      `No. Tel: ${$("doc-client-phone").value || "-"}`,
+      `Alamat: ${$("doc-client-address").value || "-"}`
     ];
-    if (docData.clientPhone) lines.push(`No. Tel: ${docData.clientPhone}`);
-    const resolvedEmail = resolveRecipientEmail(docData);
-    if (resolvedEmail) lines.push(`Email: ${resolvedEmail}`);
-    if (docData.clientAddress) lines.push(`Alamat / Lokasi: ${docData.clientAddress}`);
-    if (docData.projectTitle) lines.push(`Skop / Tajuk: ${docData.projectTitle}`);
-
-    if (isSched) {
-      lines.push(`Tarikh Mula: ${docData.issueDate || "-"}`);
-      lines.push(`Jangka Siap: ${docData.dueDate || "-"}`);
-      if (docData.workTime) lines.push(`Masa Tugasan: ${docData.workTime}`);
+    if (sched) {
+      lines.push(`Mula Kerja: ${$("doc-issue-date").value || "-"} | Jangka Siap: ${$("doc-due-date").value || "-"}`);
+      if ($("doc-work-time") && $("doc-work-time").value) lines.push(`Masa: ${$("doc-work-time").value}`);
     } else {
-      lines.push(`Tarikh Terbitan: ${docData.issueDate || "-"}`);
-      lines.push(`Tarikh Tamat / Siap: ${docData.dueDate || "-"}`);
-      lines.push(`Status Bayaran: ${docData.status || "Unpaid"}`);
+      lines.push(`Tarikh: ${$("doc-issue-date").value || "-"}`);
+      lines.push(`Jumlah: ${fmtRM(calcTotal())} | Dibayar: ${fmtRM(Number($("doc-paid-amount").value) || 0)} | Baki: ${fmtRM(Math.max(0, calcTotal() - (Number($("doc-paid-amount").value) || 0)))}`);
+      if ($("doc-warranty-date") && $("doc-warranty-date").value) lines.push(`Tamat Jaminan: ${$("doc-warranty-date").value}`);
+      if ($("doc-next-service-date") && $("doc-next-service-date").value) lines.push(`Semakan Berikutnya: ${$("doc-next-service-date").value}`);
     }
-
-    const activeItems = (docData.items || []).filter(it => String(it.desc || "").trim() !== "" || (!isSched && (Number(it.price) || 0) > 0));
-    if (activeItems.length > 0) {
-      lines.push(`--------------------------------`);
-      lines.push(isSched ? `*Senarai Tugasan / Aktiviti:*` : `*Butiran Kerja / Item:*`);
-      activeItems.forEach((it, idx) => {
-        if (isSched) {
-          lines.push(`${idx + 1}. ${it.desc || "-"} (${Number(it.qty) || 0} jam/hari)`);
-        } else {
-          const sub = (Number(it.qty) || 0) * (Number(it.price) || 0);
-          lines.push(`${idx + 1}. ${it.desc || "-"} x${Number(it.qty) || 0} = ${fmtRM(sub)}`);
-        }
-      });
-    }
-
-    if (!isSched) {
-      const total = activeItems.reduce((sum, it) => sum + ((Number(it.qty) || 0) * (Number(it.price) || 0)), 0);
-      const paid = Number(docData.paidAmount) || 0;
-      const balance = Math.max(0, total - paid);
-      lines.push(`--------------------------------`);
-      lines.push(`Jumlah Keseluruhan: *${fmtRM(total)}*`);
-      lines.push(`Telah Dibayar: ${fmtRM(paid)}`);
-      lines.push(`Baki Perlu Dibayar: *${fmtRM(balance)}*`);
-      if (docData.warrantyDate) lines.push(`Tamat Jaminan: ${docData.warrantyDate}`);
-      if (docData.nextServiceDate) lines.push(`Semakan Berikutnya: ${docData.nextServiceDate}`);
-      if (p.bank) lines.push(`Maklumat Bank: ${p.bank}`);
-    }
-
-    if (docData.notes) {
-      lines.push(`--------------------------------`);
-      lines.push(`Catatan: ${docData.notes}`);
-    }
-    lines.push(`--------------------------------`);
-    lines.push(`Terima kasih,\n${p.name || "ESCOD ENTERPRISE"}\nTel: ${p.phone || "-"}${p.email ? "\nEmail: " + p.email : ""}`);
+    lines.push(`Hubungi: ${p.phone || ""}`);
     return lines.join("\n");
   }
-
-  function getCurrentFormDocSnapshot() {
-    const sched = isScheduleMode();
-    const { email } = resolveCustomerContact();
-    return {
-      docType: $("doc-type").value,
-      docNumber: $("doc-number").value.trim() || "-",
-      clientName: $("doc-client-name").value.trim(),
-      clientPhone: $("doc-client-phone").value.trim(),
-      clientEmail: email,
-      clientAddress: $("doc-client-address").value.trim(),
-      projectTitle: sched
-        ? (($("doc-project-title-sched") && $("doc-project-title-sched").value.trim()) || $("doc-project-title").value.trim())
-        : $("doc-project-title").value.trim(),
-      issueDate: $("doc-issue-date").value,
-      dueDate: $("doc-due-date").value,
-      workTime: ($("doc-work-time") && $("doc-work-time").value.trim()) || "",
-      warrantyDate: ($("doc-warranty-date") && $("doc-warranty-date").value) || "",
-      nextServiceDate: ($("doc-next-service-date") && $("doc-next-service-date").value) || "",
-      status: $("doc-status").value,
-      paidAmount: Number($("doc-paid-amount").value) || 0,
-      notes: $("doc-notes").value.trim(),
-      items: currentItems
-    };
-  }
-
-  function openDispatchModal(channel, docData) {
-    const fmt = (state.sendFormat === "PDF") ? "PDF" : "TEXT";
-    if (channel === "WHATSAPP") {
-      const waPhone = formatWhatsAppNumber(docData.clientPhone);
-      if (!waPhone) {
-        showToast("Sila masukkan No. Telefon Pelanggan untuk WhatsApp terus.", "err");
-        if ($("doc-client-phone")) $("doc-client-phone").focus();
-        return;
-      }
-    } else {
-      const targetEmail = resolveRecipientEmail(docData);
-      if (!targetEmail) {
-        showToast("Sila masukkan Email Pelanggan untuk hantar email terus.", "err");
-        if ($("doc-client-email")) $("doc-client-email").focus();
-        return;
-      }
-    }
-    dispatchContext = {
-      channel,
-      format: fmt,
-      docData
-    };
-    renderDispatchModal();
-    $("dispatch-modal").classList.add("open");
-
-    if (fmt === "TEXT") {
-      const plainMsg = buildDocumentMessage(docData, "TEXT").replace(/\*/g, "");
-      copyTextSafe(plainMsg, "Teks dokumen disalin ke clipboard. Sedia dihantar!");
-    } else {
-      showToast("Format PDF Sahaja dipilih. Gunakan Cetak / Muat Turun PDF untuk menjana fail PDF.", "ok");
-    }
-  }
-
-  function closeDispatchModal() {
-    const m = $("dispatch-modal");
-    if (m) m.classList.remove("open");
-  }
-
-  function renderDispatchModal() {
-    const { channel, format, docData } = dispatchContext;
-    if (!docData) return;
-    const isWa = channel === "WHATSAPP";
-    const isPdf = format === "PDF";
-    const waPhone = formatWhatsAppNumber(docData.clientPhone);
-    const targetEmail = resolveRecipientEmail(docData);
-    const subject = getEmailSubjectText(docData);
-    const bodyText = buildDocumentMessage(docData, format);
-    const plainBody = bodyText.replace(/\*/g, "");
-
-    document.querySelectorAll("#dispatch-modal .format-opt-btn").forEach(btn => {
-      btn.classList.toggle("active", btn.getAttribute("data-fmt") === format);
-    });
-
-    if ($("dispatch-modal-title")) {
-      $("dispatch-modal-title").textContent = isWa ? "Hantar Terus ke WhatsApp Pelanggan" : "Hantar Terus ke Email Pelanggan";
-    }
-    if ($("dispatch-modal-sub")) {
-      $("dispatch-modal-sub").textContent = `Dokumen: ${docData.docNumber || "-"} | Format Semasa: ${isPdf ? "PDF Sahaja (PDF)" : "Teks Sahaja (TEXT)"}`;
-    }
-    if ($("dispatch-recipient-info")) {
-      $("dispatch-recipient-info").innerHTML = `
-        <div><strong>Pelanggan:</strong> ${escHtml(docData.clientName || "-")}</div>
-        <div><strong>No. WhatsApp:</strong> ${waPhone ? "+" + escHtml(waPhone) : "-"}</div>
-        <div><strong>Email Pelanggan:</strong> ${targetEmail ? escHtml(targetEmail) : "-"}</div>
-        ${!isWa ? `<div><strong>Subjek Email:</strong> ${escHtml(subject)}</div>` : ""}
-      `;
-    }
-    if ($("dispatch-text-section")) {
-      $("dispatch-text-section").style.display = isPdf ? "none" : "block";
-    }
-    if ($("dispatch-pdf-section")) {
-      $("dispatch-pdf-section").style.display = isPdf ? "block" : "none";
-    }
-    if ($("dispatch-text-preview")) {
-      $("dispatch-text-preview").textContent = plainBody;
-    }
-
-    const linksBox = $("dispatch-external-links");
-    if (linksBox) {
-      if (isWa) {
-        const waHref = `https://wa.me/${waPhone}?text=${encodeURIComponent(bodyText)}`;
-        linksBox.innerHTML = `
-          <a href="${escHtml(waHref)}" target="_blank" rel="noopener noreferrer" class="btn-whatsapp btn-sm">Buka WhatsApp (Tab Baru)</a>
-        `;
-      } else {
-        const gmailHref = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(targetEmail)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(plainBody)}`;
-        const mailtoHref = `mailto:${encodeURIComponent(targetEmail)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(plainBody)}`;
-        linksBox.innerHTML = `
-          <a href="${escHtml(gmailHref)}" target="_blank" rel="noopener noreferrer" class="btn-email btn-sm">Buka Gmail Web (Tab Baru)</a>
-          <a href="${escHtml(mailtoHref)}" target="_blank" rel="noopener noreferrer" class="btn-outline btn-sm">Buka Aplikasi Email (mailto)</a>
-        `;
-      }
-    }
-  }
-
-  function sendDirectWhatsApp(docData) {
-    openDispatchModal("WHATSAPP", docData);
-  }
-
-  function sendDirectEmail(docData) {
-    openDispatchModal("EMAIL", docData);
-  }
-
-  // =========================================================================
-  // PENYEGERAKAN GOOGLE APPS SCRIPT
-  // =========================================================================
   async function pushToGas(action, payload) {
     const url = (state.settings.webAppUrl || "").trim();
     const token = sessionAdminToken.trim();
@@ -3054,12 +2520,27 @@ function doPost(e) {
     }
   }
   function copyGasCode() {
-    copyTextSafe(GAS_SOURCE, "Kod Code.gs disalin!");
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(GAS_SOURCE).then(() => showToast("Kod Code.gs disalin!", "ok")).catch(() => {
+          fallbackCopy(GAS_SOURCE);
+        });
+      } else {
+        fallbackCopy(GAS_SOURCE);
+      }
+    } catch (e) {
+      fallbackCopy(GAS_SOURCE);
+    }
   }
-
-  // =========================================================================
-  // EVENT LISTENERS
-  // =========================================================================
+  function fallbackCopy(text) {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand("copy");
+    document.body.removeChild(ta);
+    showToast("Kod Code.gs disalin!", "ok");
+  }
   document.addEventListener("click", function (e) {
     const drawerBtn = e.target.closest("[data-drawer]");
     if (drawerBtn) {
@@ -3087,22 +2568,6 @@ function doPost(e) {
       closeAdminAuthModal();
     } else if (action === "confirm-admin-auth") {
       confirmAdminAuth();
-    } else if (action === "close-dispatch-modal") {
-      closeDispatchModal();
-    } else if (action === "set-doc-format" || action === "set-dispatch-format") {
-      setSendFormat(actBtn.getAttribute("data-fmt") || "TEXT");
-    } else if (action === "copy-dispatch-recipient") {
-      const d = dispatchContext.docData || {};
-      const val = dispatchContext.channel === "WHATSAPP"
-        ? (formatWhatsAppNumber(d.clientPhone) || d.clientPhone || "")
-        : (resolveRecipientEmail(d) || "");
-      copyTextSafe(val, "Maklumat penerima disalin!");
-    } else if (action === "copy-dispatch-subject") {
-      const subj = getEmailSubjectText(dispatchContext.docData || {});
-      copyTextSafe(subj, "Subjek email disalin!");
-    } else if (action === "copy-dispatch-text") {
-      const txt = buildDocumentMessage(dispatchContext.docData || {}, "TEXT").replace(/\*/g, "");
-      copyTextSafe(txt, "Teks sahaja disalin ke clipboard!");
     } else if (action === "verify-staff-identity") {
       verifyStaffNameAndIc();
     } else if (action === "clear-staff-lookup") {
@@ -3148,12 +2613,6 @@ function doPost(e) {
         window.scrollTo({ top: 0, behavior: "smooth" });
         showToast("Rekod " + doc.docNumber + " dimuatkan.");
       }
-    } else if (action === "quick-wa-doc") {
-      const doc = state.invoices.find(x => x.id === actBtn.getAttribute("data-id"));
-      if (doc) sendDirectWhatsApp(doc);
-    } else if (action === "quick-email-doc") {
-      const doc = state.invoices.find(x => x.id === actBtn.getAttribute("data-id"));
-      if (doc) sendDirectEmail(doc);
     } else if (action === "delete-doc") {
       const id = actBtn.getAttribute("data-id");
       state.invoices = state.invoices.filter(x => x.id !== id);
@@ -3174,27 +2633,42 @@ function doPost(e) {
       if (currentItems.length <= 1) currentItems[0] = { desc: "", qty: 1, price: 0 };
       else currentItems.splice(idx, 1);
       renderItemRows();
-      updateTotalsAndPreview();
     } else if (action === "toggle-items") {
       state.itemsCollapsed = !state.itemsCollapsed;
       saveState();
       renderItemRows();
     } else if (action === "preset-warranty") {
-      const m = Number(actBtn.getAttribute("data-months")) || 6;
-      const dt = addMonthsStr(m);
-      if ($("doc-warranty-date")) $("doc-warranty-date").value = dt;
-      if ($("doc-next-service-date")) $("doc-next-service-date").value = dt;
-      updateTotalsAndPreview();
-      showToast(`Tarikh jaminan & semakan ditetapkan +${m} bulan.`);
+      if (actBtn.hasAttribute("data-days")) {
+        const days = Number(actBtn.getAttribute("data-days")) || 0;
+        const dt = addDaysStr(days);
+        if ($("doc-warranty-date")) $("doc-warranty-date").value = dt;
+        if ($("doc-next-service-date")) $("doc-next-service-date").value = dt;
+        updateTotalsAndPreview();
+        showToast(`Tarikh jaminan & semakan ditetapkan +${days} hari.`);
+      } else {
+        const m = Number(actBtn.getAttribute("data-months")) || 1;
+        const dt = addMonthsStr(m);
+        if ($("doc-warranty-date")) $("doc-warranty-date").value = dt;
+        if ($("doc-next-service-date")) $("doc-next-service-date").value = dt;
+        updateTotalsAndPreview();
+        showToast(`Tarikh jaminan & semakan ditetapkan +${m} bulan.`);
+      }
     } else if (action === "scroll-preview") {
       $("preview-section").scrollIntoView({ behavior: "smooth" });
     } else if (action === "print-doc") {
       updateTotalsAndPreview();
       window.print();
     } else if (action === "share-whatsapp") {
-      sendDirectWhatsApp(getCurrentFormDocSnapshot());
+      const raw = ($("doc-client-phone").value || "").replace(/\D/g, "");
+      const wa = raw.startsWith("60") ? raw : (raw.startsWith("0") ? "6" + raw : "");
+      const txt = encodeURIComponent(buildShareText());
+      const url = wa ? `https://api.whatsapp.com/send?phone=${wa}&text=${txt}` : `https://api.whatsapp.com/send?text=${txt}`;
+      const win = window.open(url, "_blank", "noopener,noreferrer");
+      if (!win) window.location.href = url;
     } else if (action === "share-email") {
-      sendDirectEmail(getCurrentFormDocSnapshot());
+      const subj = encodeURIComponent(`${$("doc-number").value} - ${state.profile.name}`);
+      const body = encodeURIComponent(buildShareText());
+      window.location.href = `mailto:?subject=${subj}&body=${body}`;
     } else if (action === "save-client") {
       saveClient();
     } else if (action === "reset-client") {
@@ -3229,7 +2703,6 @@ function doPost(e) {
         $("doc-client-select").value = c.id;
         $("doc-client-name").value = c.companyName || "";
         $("doc-client-phone").value = c.phone || "";
-        if ($("doc-client-email")) $("doc-client-email").value = c.email || "";
         $("doc-client-address").value = c.address || "";
         if (!$("doc-project-title").value.trim() && c.serviceType) {
           $("doc-project-title").value = c.serviceType;
@@ -3330,7 +2803,6 @@ function doPost(e) {
       copyGasCode();
     }
   });
-
   document.addEventListener("keydown", function (e) {
     if (e.key === "Enter" && $("admin-auth-modal") && $("admin-auth-modal").classList.contains("open")) {
       e.preventDefault();
@@ -3340,7 +2812,6 @@ function doPost(e) {
       verifyStaffNameAndIc();
     }
   });
-
   document.addEventListener("input", function (e) {
     const t = e.target;
     if (t.hasAttribute("data-item-idx")) {
@@ -3355,7 +2826,7 @@ function doPost(e) {
       }
       return;
     }
-    if (["doc-number","doc-client-name","doc-client-phone","doc-client-email","doc-client-address","doc-project-title","doc-project-title-sched","doc-work-time","doc-paid-amount","doc-notes"].includes(t.id)) {
+    if (["doc-number","doc-client-name","doc-client-phone","doc-client-address","doc-project-title","doc-project-title-sched","doc-work-time","doc-paid-amount","doc-notes"].includes(t.id)) {
       if (t.id === "doc-project-title" && $("doc-project-title-sched")) $("doc-project-title-sched").value = t.value;
       if (t.id === "doc-project-title-sched" && $("doc-project-title")) $("doc-project-title").value = t.value;
       updateTotalsAndPreview();
@@ -3365,12 +2836,9 @@ function doPost(e) {
       renderClientsPanel();
     }
   });
-
   document.addEventListener("change", function (e) {
     const t = e.target;
-    if (t.id === "doc-send-format") {
-      setSendFormat(t.value);
-    } else if (t.id === "view-staff-select") {
+    if (t.id === "view-staff-select") {
       state.selectedViewStaffId = t.value;
       renderStaffCheckView();
     } else if (t.id === "view-payroll-year" || t.id === "view-payroll-month" || t.id === "view-payroll-filter") {
@@ -3400,7 +2868,6 @@ function doPost(e) {
       if (c) {
         $("doc-client-name").value = c.companyName || "";
         $("doc-client-phone").value = c.phone || "";
-        if ($("doc-client-email")) $("doc-client-email").value = c.email || "";
         $("doc-client-address").value = c.address || "";
         if (!$("doc-project-title").value.trim() && c.serviceType) {
           $("doc-project-title").value = c.serviceType;
@@ -3417,9 +2884,7 @@ function doPost(e) {
       updateTotalsAndPreview();
     }
   });
-
   renderLogos();
-  applySendFormatUI();
   populateClientDropdown();
   if ($("pay-date")) $("pay-date").value = todayStr(0);
   if (state.invoices.length > 0) loadDocToForm(state.invoices[0]);
@@ -3429,4 +2894,4 @@ function doPost(e) {
 </script>
 </body>
 </html>
-```
+
